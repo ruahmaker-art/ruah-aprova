@@ -19,6 +19,18 @@ button,input,select,textarea{font:inherit}
 .chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
 input,select,textarea{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;font-size:15px}
 .tag{font-size:12px;color:var(--sub)}
+#col.colfull{position:fixed;inset:0;z-index:90;background:rgba(10,14,40,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.colbox{background:#fff;border-radius:22px;width:min(980px,100%);max-height:96vh;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px rgba(10,14,40,.3)}
+#col.colmin{position:fixed;right:18px;bottom:18px;z-index:90}#col.colmin button{display:flex;align-items:center;gap:10px;background:#16181d;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.3)}#col.colmin span:last-child{opacity:.7}
+.colctl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f5f6f9;border-radius:16px;padding:12px 14px}
+.coltimer{display:flex;align-items:center;gap:10px}.coltimer b{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.coltimer small{color:#777}
+.rdot{width:12px;height:12px;border-radius:50%;background:#bbb;display:inline-block}.rdot.on{background:#e5484d;animation:rp 1.2s infinite}@keyframes rp{50%{opacity:.3}}
+.btn.big{min-height:48px;font-size:15px;padding:0 22px}.btn.sm{padding:4px 10px;font-size:12px;min-height:0}
+.colfeed{flex:1;min-height:180px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:8px}
+.cl{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:14px}.cl:hover{background:#f7f7fa}.cl.dec{background:#fff7e0}.cl.nota{background:#eef3ff}.cl.interim{color:#999;font-style:italic}
+.cl .ct{flex:0 0 52px;color:#999;font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px}.cl .cx2{flex:1}.cl .cs{border:0;background:none;cursor:pointer;font-size:16px;color:#c9a227}
+.gsec{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.gsec>.row b{font-size:14px}
+.gi{display:flex;gap:8px;align-items:flex-start}.gi.off{opacity:.4}.gi .gc{width:auto;margin-top:8px}.gi .gx{flex:1;resize:none;overflow:hidden;min-height:34px;font:inherit;font-size:13px}.gi .gr{width:140px}.gi .gd{width:140px}.gi small{color:#999;font-size:11px;padding-top:9px}
 </style></head><body>
 
 <style>
@@ -344,26 +356,186 @@ const etapa=t=>t?(["aprovado","concluído"].includes(t.s)?3:t.s=="aprovação"||
 function criarCardPedido(p){const t={id:Date.now()+Math.floor(Math.random()*999),n:`[${p.c.toUpperCase()}] ${p.t}`.toUpperCase(),s:"entrada",r:[],c:p.c,p:"alta",d:p.d||"",desc:`Pedido de ${p.quem} pelo ${p.canal}.${p.brief?"\n"+p.brief:""}`,drive:"",cm:[],tg:["Pedido do cliente",...(TAGS[p.f]?[p.f]:[])],fl:[],by:p.canal=="App"?"Cliente":eu||"Equipe",pedido:p.id};T.unshift(t);p.card=t.id;return t}
 function migrarPedidos(){PEDIDOS.forEach(p=>{if(!p.card||!T.find(x=>x.id==p.card))criarCardPedido(p)})}
 const PCOR={"Recebido":"#3e63dd","Aguardando cliente":"#d98a00","Em produção":"#ff7a1a","Em aprovação":"#ab4aba","Entregue":"#1fb45a"};
+// ===== Coletor de reunião + Gerador de documento =====
+let COL=null;
+const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")};
+const RX_DEC=/(ficou (decidido|definido|combinado|acertado)|fica (decidido|definido|combinado|assim)|fechado|combinad[oa]|decid|aprovad|bate(r)? o martelo|vamos (fazer|seguir|com|manter|usar)|a gente vai (fazer|seguir|com|usar)|o certo é|ficou assim|definimos|escolhemos|vai ser (o|a|assim))/i;
+const RX_TAR=/(precisa(mos)?|tem que|temos que|vai (fazer|gravar|editar|mandar|enviar|criar|montar|preparar|entregar|subir|postar|ver)|fica com|responsável|entregar|até (o )?dia|até (segunda|terça|quarta|quinta|sexta|sábado|domingo|amanhã)|prazo|me manda|manda pra|próximo passo|deixa comigo|eu faço|eu vejo)/i;
+const RX_PEN=/(\?|confirmar|ver com|verificar|checar|pendente|depende|falta (definir|ver|decidir)|não sei|a definir|em aberto|pensar melhor|dúvida)/i;
+const RX_VAL=/(r\$|reais|\bmil\b|orçamento|valor|investimento|custo|cachê|cache)/i;
+const RX_DAT=/(dia \d{1,2}|\d{1,2}\/\d{1,2}|segunda|terça|quarta|quinta|sexta|sábado|domingo|amanhã|semana que vem|mês que vem|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)/i;
+
+function coletor(){
+  if(COL){COL.min=false;colDraw();return}
+  let rasc=null;try{rasc=JSON.parse(localStorage.getItem("ruah_coletor")||"null")}catch(e){}
+  COL={c:"Pib Cuiabá",t:"",part:"",linhas:[],interim:"",rod:false,pau:false,ini:0,acum:0,min:false,mr:null,rec:null,stream:null,partes:[],mime:"",fim:false};
+  if(rasc&&rasc.linhas&&rasc.linhas.length&&confirm(`Existe uma reunião gravada que não foi salva ("${rasc.t||"sem título"}", ${rasc.linhas.length} trechos). Recuperar a transcrição?`)){Object.assign(COL,{c:rasc.c,t:rasc.t,part:rasc.part,linhas:rasc.linhas,acum:rasc.acum||0,fim:true})}
+  colDraw()}
+
+function colTempo(){return COL.acum+(COL.rod&&!COL.pau?(Date.now()-COL.ini)/1000:0)}
+function colSalvarRasc(){try{localStorage.setItem("ruah_coletor",JSON.stringify({c:COL.c,t:COL.t,part:COL.part,linhas:COL.linhas,acum:colTempo()}))}catch(e){}}
+
+function colDraw(){
+  let el=$("#col");if(!el){el=document.createElement("div");el.id="col";document.body.appendChild(el)}
+  if(COL.min){el.className="colmin";el.innerHTML=`<button id="colmax"><span class="rdot ${COL.rod&&!COL.pau?"on":""}"></span><b id="coltm">${hms(colTempo())}</b><span>${COL.rod?(COL.pau?"Pausado":"Coletando reunião"):"Reunião"} · abrir</span></button>`;$("#colmax").onclick=()=>{COL.min=false;colDraw()};return}
+  el.className="colfull";
+  el.innerHTML=`<div class="colbox">
+  <div class="mh"><div><h2 style="margin:0">🎧 Coletor de reunião</h2><span class="tag">Deixe o app aberto perto de quem fala. Ele escuta, escreve tudo e guarda o áudio. Pode durar horas.</span></div>
+  <div class="row"><button class="btn cx" id="colmin" title="Continuar usando o app enquanto grava">— Minimizar</button>${COL.rod?"":`<button class="close" id="colx">✕</button>`}</div></div>
+  <div class="mgrid"><label>Cliente<select id="colc">${Object.keys(CL).map(c=>`<option ${c==COL.c?"selected":""}>${c}</option>`).join("")}</select></label>
+  <label>Assunto da reunião<input id="colt" value="${esc(COL.t)}" placeholder="Ex.: Planejamento campanha de Natal"></label>
+  <label class="full">Quem está na reunião<input id="colp" value="${esc(COL.part)}" placeholder="Ex.: Vinícius, Pr. José Júnior, Silvio"></label></div>
+  <div class="colctl"><div class="coltimer"><span class="rdot ${COL.rod&&!COL.pau?"on":""}"></span><b id="coltm">${hms(colTempo())}</b><small id="colst">${COL.rod?(COL.pau?"Pausado":"Escutando…"):COL.fim?"Reunião encerrada":"Pronto para começar"}</small></div>
+  <div class="row">${!COL.rod&&!COL.fim?`<button class="btn pri big" id="colgo">● Começar a coletar</button>`:""}
+  ${COL.rod?`<button class="btn cx" id="colpa">${COL.pau?"▶ Continuar":"❚❚ Pausar"}</button><button class="btn cx" id="colstar" title="Marca o último trecho como decisão">⭐ Marcar decisão</button><button class="btn no" id="colstop">■ Encerrar reunião</button>`:""}
+  ${COL.fim?`<button class="btn cx" id="colnova">Nova reunião</button><button class="btn pri big" id="colsave">Salvar e gerar documento →</button>`:""}</div></div>
+  ${!(window.SpeechRecognition||window.webkitSpeechRecognition)?'<div class="alert">Este navegador não transcreve. Use o Google Chrome no computador para o coletor escrever sozinho. O áudio é gravado do mesmo jeito.</div>':""}
+  <div class="row"><input id="colnota" placeholder="Anotar algo agora (enter) — ex.: orçamento aprovado em R$ 6 mil" style="flex:1"><button class="btn cx" id="coladd">Anotar</button></div>
+  <div class="colfeed" id="colfeed">${COL.linhas.length?"":`<p class="tag" style="text-align:center;padding:30px 0">A transcrição aparece aqui enquanto as pessoas falam.<br>Clique na ⭐ de qualquer trecho para marcar como decisão.</p>`}</div></div>`;
+  const f=$("#colfeed");COL.linhas.forEach((l,i)=>f.appendChild(colLinha(l,i)));const it=document.createElement("div");it.className="cl interim";it.id="colint";it.textContent=COL.interim;f.appendChild(it);f.scrollTop=f.scrollHeight;
+  $("#colc").onchange=e=>COL.c=e.target.value;$("#colt").oninput=e=>COL.t=e.target.value;$("#colp").oninput=e=>COL.part=e.target.value;
+  $("#colmin").onclick=()=>{COL.min=true;colDraw()};
+  const x=$("#colx");if(x)x.onclick=()=>{if(COL.linhas.length&&!COL.salvo&&!confirm("Fechar sem salvar? A transcrição fica guardada neste computador para recuperar depois."))return;$("#col").remove();COL=null};
+  const go=$("#colgo");if(go)go.onclick=colStart;
+  const pa=$("#colpa");if(pa)pa.onclick=colPausa;
+  const st=$("#colstop");if(st)st.onclick=()=>{if(confirm("Encerrar a reunião?"))colStop()};
+  const sr=$("#colstar");if(sr)sr.onclick=()=>{const l=COL.linhas[COL.linhas.length-1];if(!l)return toast("Ainda não tem trecho para marcar");l.d=true;colDraw();toast("Marcado como decisão ⭐")};
+  const nota=()=>{const v=$("#colnota").value.trim();if(!v)return;COL.linhas.push({s:colTempo(),x:v,n:true});$("#colnota").value="";colSalvarRasc();colDraw();$("#colnota").focus()};
+  $("#coladd").onclick=nota;$("#colnota").onkeydown=e=>{if(e.key=="Enter")nota()};
+  const nv=$("#colnova");if(nv)nv.onclick=()=>{if(!COL.salvo&&!confirm("Começar outra? Esta reunião ainda não foi salva."))return;try{localStorage.removeItem("ruah_coletor")}catch(e){}COL=null;$("#col").remove();coletor()};
+  const sv=$("#colsave");if(sv)sv.onclick=colSalvar}
+
+function colLinha(l,i){const d=document.createElement("div");d.className="cl"+(l.d?" dec":"")+(l.n?" nota":"");d.innerHTML=`<span class="ct">${hms(l.s)}</span><span class="cx2">${l.n?"📝 ":""}${esc(l.x)}</span><button class="cs" title="Marcar como decisão">${l.d?"⭐":"☆"}</button>`;d.querySelector(".cs").onclick=()=>{l.d=!l.d;colSalvarRasc();colDraw()};return d}
+
+async function colStart(){
+  try{COL.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return toast("Libere o microfone para coletar a reunião")}
+  COL.partes=[];try{COL.mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";COL.mr=new MediaRecorder(COL.stream,COL.mime?{mimeType:COL.mime,audioBitsPerSecond:32000}:{});COL.mr.ondataavailable=e=>{if(e.data&&e.data.size)COL.partes.push(e.data)};COL.mr.start(30000)}catch(e){COL.mr=null}
+  COL.rod=true;COL.pau=false;COL.ini=Date.now();COL.acum=0;colRec();
+  COL.tick=setInterval(()=>{const t=$("#coltm");if(t)t.textContent=hms(colTempo())},1000);
+  COL.save=setInterval(colSalvarRasc,15000);
+  window.onbeforeunload=()=>"A reunião ainda está sendo coletada.";
+  if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>COL.wl=w).catch(()=>{});
+  colDraw()}
+
+function colRec(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  const r=new SR();r.lang="pt-BR";r.continuous=true;r.interimResults=true;COL.rec=r;
+  r.onresult=ev=>{let it="";for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i][0].transcript.trim();if(ev.results[i].isFinal){if(x){COL.linhas.push({s:colTempo(),x:x.charAt(0).toUpperCase()+x.slice(1)});const f=$("#colfeed");if(f&&!COL.min){const p=f.querySelector(".tag");if(p)p.remove();f.insertBefore(colLinha(COL.linhas[COL.linhas.length-1],COL.linhas.length-1),$("#colint"));f.scrollTop=f.scrollHeight}}}else it+=x+" "}
+    COL.interim=it;const e=$("#colint");if(e)e.textContent=it};
+  r.onerror=e=>{if(e.error=="not-allowed"||e.error=="service-not-allowed"){toast("O navegador bloqueou a transcrição. O áudio segue gravando.");COL.semSR=true}};
+  r.onend=()=>{if(COL&&COL.rod&&!COL.pau&&!COL.semSR)setTimeout(()=>{try{COL.rec===r&&r.start()}catch(e){}},250)};
+  try{r.start()}catch(e){}}
+
+function colPausa(){if(!COL.rod)return;if(COL.pau){COL.pau=false;COL.ini=Date.now();COL.mr&&COL.mr.state=="paused"&&COL.mr.resume();colRec()}else{COL.acum=colTempo();COL.pau=true;COL.mr&&COL.mr.state=="recording"&&COL.mr.pause();try{COL.rec&&COL.rec.stop()}catch(e){}}colDraw()}
+
+function colStop(){COL.acum=colTempo();COL.rod=false;COL.pau=false;COL.fim=true;clearInterval(COL.tick);clearInterval(COL.save);window.onbeforeunload=null;
+  try{COL.rec&&COL.rec.stop()}catch(e){}COL.rec=null;try{COL.wl&&COL.wl.release()}catch(e){}
+  if(COL.interim.trim()){COL.linhas.push({s:COL.acum,x:COL.interim.trim()});COL.interim=""}
+  colSalvarRasc();
+  if(COL.mr&&COL.mr.state!="inactive"){COL.mr.onstop=()=>{COL.stream.getTracks().forEach(t=>t.stop());COL.blob=new Blob(COL.partes,{type:COL.mime||"audio/webm"});colDraw()};COL.mr.stop()}else{COL.stream&&COL.stream.getTracks().forEach(t=>t.stop());colDraw()}
+  colDraw()}
+
+async function colSalvar(){
+  if(!COL.linhas.length&&!COL.blob)return toast("Nada foi coletado nessa reunião");
+  const b=$("#colsave");if(b){b.disabled=true;b.textContent="Salvando…"}
+  const anx=[];if(COL.blob&&COL.blob.size){const ext=(COL.mime||"").includes("mp4")?"m4a":"webm";const f=new File([COL.blob],`reuniao-${iso(new Date())}.${ext}`,{type:COL.blob.type});await lerArquivos({files:[f]},anx,()=>{})}
+  const tx=COL.linhas.map(l=>l.x).join(". ");const r=lerTexto(tx);
+  const p={id:Date.now(),c:COL.c,quem:COL.part||eu||"Equipe",canal:"Reunião",interno:"1",t:COL.t||("Reunião "+COL.c+" · "+new Date().toLocaleDateString("pt-BR")),f:r.tg[0]||"Outro",d:"",brief:`Reunião de ${hms(COL.acum)} coletada pelo app. ${COL.linhas.filter(l=>l.d).length} decisão(ões) marcada(s).`,anx,st:"",rec:new Date().toISOString(),card:null,msgs:[],tr:COL.linhas,dur:Math.round(COL.acum),part:COL.part};
+  PEDIDOS.unshift(p);criarCardPedido(p);COL.salvo=true;try{localStorage.removeItem("ruah_coletor")}catch(e){}
+  $("#col").remove();COL=null;if(view=="pedidos")Pedidos();toast("Reunião salva · card criado na Entrada");gerarDoc(p.id)}
+
+// ---------- Gerador de documento ----------
+function extrair(p){const L=(p.tr&&p.tr.length)?p.tr:String(p.brief||"").split(/(?<=[.!?\n])\s+/).filter(x=>x.trim()).map(x=>({s:0,x:x.trim()}));
+  const out={dec:[],tar:[],pen:[],val:[],dat:[]};const usa=new Set();
+  L.forEach((l,i)=>{const x=l.x;if(x.length<8&&!l.d)return;
+    if(l.d||RX_DEC.test(x)){out.dec.push({x,on:true,s:l.s});usa.add(i)}
+    if(RX_TAR.test(x)){const r=lerTexto(x);out.tar.push({x,on:true,r:r.r,d:r.d,s:l.s})}
+    if(RX_PEN.test(x))out.pen.push({x,on:true,s:l.s});
+    if(RX_VAL.test(x))out.val.push({x,on:true,s:l.s});
+    else if(RX_DAT.test(x)&&!RX_TAR.test(x))out.dat.push({x,on:true,s:l.s})});
+  return {L,...out}}
+
+function gerarDoc(id){const p=PEDIDOS.find(x=>x.id==id);if(!p)return;
+  const ex=extrair(p);const D0=p.docd||{tit:p.t,obj:"",res:"",dec:ex.dec,tar:ex.tar,pen:ex.pen,val:ex.val,dat:ex.dat,trx:!!(p.tr&&p.tr.length)};
+  const st=JSON.parse(JSON.stringify(D0));
+  const SEC=[["dec","Decisões","O que ficou deliberado"],["tar","Tarefas e responsáveis","Quem faz o quê e até quando"],["dat","Datas e prazos citados",""],["val","Valores e orçamento",""],["pen","Pendências e dúvidas","O que ainda precisa ser confirmado"]];
+  const keep=()=>{st.tit=$("#gdt").value;st.obj=$("#gdo").value;st.res=$("#gdr").value;st.trx=$("#gdx")?$("#gdx").checked:false;
+    SEC.forEach(([k])=>st[k].forEach((it,i)=>{const e=$(`[data-gk="${k}"][data-gi="${i}"]`);if(!e)return;it.x=e.querySelector(".gx").value;it.on=e.querySelector(".gc").checked;const r=e.querySelector(".gr"),d=e.querySelector(".gd");if(r)it.r=r.value;if(d)it.d=d.value}))};
+  const item=(k,it,i)=>`<div class="gi ${it.on?"":"off"}" data-gk="${k}" data-gi="${i}"><input type="checkbox" class="gc" ${it.on?"checked":""}><textarea class="gx" rows="1">${esc(it.x)}</textarea>${k=="tar"?`<select class="gr"><option value="">Responsável</option>${TEAM.map(t=>`<option ${t[0]==it.r?"selected":""}>${t[0]}</option>`).join("")}<option ${it.r=="Cliente"?"selected":""}>Cliente</option></select><input type="date" class="gd" value="${it.d||""}">`:""}${it.s?`<small>${hms(it.s)}</small>`:""}</div>`;
+  const draw=()=>{modal(`<div class="mh"><div><h2 style="margin:0">📄 Gerar documento</h2><span class="tag">${esc(p.c)} · ${p.canal=="Reunião"?"reunião de "+hms(p.dur||0):"pedido de "+esc(p.quem)} · o app já separou o que encontrou. Revise, desmarque o que não entra e ajuste o texto.</span></div><button class="close" data-x>✕</button></div>
+  <div class="mgrid"><label class="full">Título do documento<input id="gdt" value="${esc(st.tit)}"></label>
+  <label class="full">Objetivo / contexto<textarea id="gdo" rows="2" placeholder="Ex.: Alinhar a campanha de Natal da PIB e definir entregas até 20/dez">${esc(st.obj)}</textarea></label>
+  <label class="full">Resumo do que foi conversado<textarea id="gdr" rows="3" placeholder="Escreva em 3 ou 4 linhas, ou use o botão “Resumo com o Claude”">${esc(st.res)}</textarea></label></div>
+  ${SEC.map(([k,t,s])=>`<div class="gsec"><div class="row"><b>${t}</b><span class="tag">${s}${s?" · ":""}${st[k].filter(x=>x.on).length} item(ns)</span><button class="btn cx sm" data-ga="${k}" style="margin-left:auto">+ adicionar</button></div>${st[k].map((it,i)=>item(k,it,i)).join("")||'<p class="tag">Nada encontrado. Adicione se precisar.</p>'}</div>`).join("")}
+  ${p.tr&&p.tr.length?`<label class="row" style="gap:8px"><input type="checkbox" id="gdx" style="width:auto" ${st.trx?"checked":""}> Incluir a transcrição completa no final (${p.tr.length} trechos)</label>`:""}
+  <div class="mf" style="flex-wrap:wrap"><button class="btn cx" id="gdia">✨ Resumo com o Claude</button><button class="btn cx" id="gdcards">Criar cards das tarefas</button><button class="btn pri" id="gdok">Gerar documento →</button></div>`,"wide");
+    $("#md").querySelectorAll("textarea.gx").forEach(a=>{a.style.height=a.scrollHeight+"px";a.oninput=()=>{a.style.height="auto";a.style.height=a.scrollHeight+"px"}});
+    $("#md").querySelectorAll(".gc").forEach(c=>c.onchange=()=>c.parentNode.classList.toggle("off",!c.checked));
+    $("#md").querySelectorAll("[data-ga]").forEach(b=>b.onclick=()=>{keep();st[b.dataset.ga].push({x:"",on:true});draw();const a=[...$("#md").querySelectorAll(`[data-gk="${b.dataset.ga}"] .gx`)].pop();a&&a.focus()});
+    $("#gdia").onclick=async()=>{keep();const tx=(p.tr&&p.tr.length?p.tr.map(l=>`[${hms(l.s)}] ${l.d?"⭐ ":""}${l.x}`).join("\n"):p.brief);const pr=`Transforme a reunião abaixo em um documento de demanda da Ruah. Cliente: ${p.c}. Assunto: ${st.tit}. Participantes: ${p.part||p.quem}.\nQuero: 1) objetivo em 1 frase, 2) resumo em 4 linhas, 3) decisões tomadas, 4) tarefas com responsável e prazo, 5) pendências. Trechos com ⭐ foram marcados como decisão.\n\nTRANSCRIÇÃO:\n${tx}`;try{await navigator.clipboard.writeText(pr);toast("Copiado! Cole no Claude e traga o resumo de volta")}catch(e){toast("Não consegui copiar")}};
+    $("#gdcards").onclick=()=>{keep();const ts=st.tar.filter(t=>t.on&&t.x.trim());if(!ts.length)return toast("Nenhuma tarefa marcada");if(!confirm(`Criar ${ts.length} card(s) na Entrada do Quadro?`))return;ts.forEach((t,i)=>{const r=lerTexto(t.x);T.unshift({id:Date.now()+i,n:t.x.length>90?t.x.slice(0,87)+"…":t.x,s:"entrada",r:t.r&&t.r!="Cliente"?[t.r]:[],c:p.c,p:"normal",d:t.d||"",desc:`Saiu do documento: ${st.tit}`,drive:"",cm:[],tg:r.tg,fl:[],by:eu||"Equipe",pedido:p.id})});p.docd=st;toast(`${ts.length} card(s) criados na Entrada`)};
+    $("#gdok").onclick=()=>{keep();p.docd=st;p.docem=new Date().toISOString();abrirDoc(p,st)}};
+  draw()}
+
+function docHTML(p,st){const sec=(t,arr,f)=>{const a=arr.filter(x=>x.on&&String(x.x).trim());return a.length?`<h2>${t}</h2>${f(a)}`:""};
+  const li=a=>`<ul>${a.map(x=>`<li>${esc(x.x)}</li>`).join("")}</ul>`;
+  const dt=new Date(p.rec);
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(st.tit)}</title><style>
+  @page{size:A4;margin:18mm 18mm 16mm}body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#16181d;font-size:11pt;line-height:1.5;max-width:780px;margin:0 auto;padding:28px}
+  .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #16181d;padding-bottom:12px}.brand{font-weight:800;font-size:15pt;letter-spacing:-.02em}.brand span{font-weight:300}
+  .k{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:#777;font-weight:700}h1{font-size:22pt;line-height:1.15;margin:22px 0 6px;letter-spacing:-.02em}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px;padding:12px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.meta b{display:block;font-size:10pt}
+  h2{font-size:12pt;margin:24px 0 8px;padding-bottom:4px;border-bottom:1px solid #e5e5e5}ul{margin:0;padding-left:18px}li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;font-size:10pt}th{text-align:left;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:#777;border-bottom:1px solid #16181d;padding:6px 4px}td{border-bottom:1px solid #eee;padding:7px 4px;vertical-align:top}
+  .box{background:#f5f5f7;border-radius:10px;padding:12px 14px}.tr p{margin:3px 0;font-size:9pt;color:#444}.tr i{color:#999;font-style:normal;margin-right:6px}
+  .foot{margin-top:36px;font-size:8pt;color:#999;border-top:1px solid #eee;padding-top:8px}.bar{position:sticky;top:0;background:#16181d;padding:10px;display:flex;gap:8px;justify-content:center;margin:-28px -28px 20px}.bar button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}@media print{.bar{display:none}body{padding:0}}
+  </style></head><body><div class="bar"><button onclick="print()">Imprimir / salvar PDF</button><button id="w">Baixar Word (.doc)</button></div>
+  <div class="top"><div class="brand">Ruah <span>Aprova</span></div><div class="k">Documento de demanda</div></div>
+  <div class="k" style="margin-top:22px">${esc(p.c)}</div><h1>${esc(st.tit)}</h1>
+  <div class="meta"><div><span class="k">Data</span><b>${dt.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})}</b></div><div><span class="k">Origem</span><b>${p.canal=="Reunião"?"Reunião · "+hms(p.dur||0):"Pedido · "+esc(p.canal)}</b></div><div style="grid-column:span 2"><span class="k">Participantes</span><b>${esc(p.part||p.quem||"—")}</b></div></div>
+  ${st.obj.trim()?`<h2>Objetivo</h2><p>${esc(st.obj)}</p>`:""}${st.res.trim()?`<h2>Resumo</h2><div class="box">${esc(st.res).replace(/\n/g,"<br>")}</div>`:""}
+  ${sec("Decisões",st.dec,li)}
+  ${sec("Tarefas e responsáveis",st.tar,a=>`<table><tr><th>Tarefa</th><th style="width:130px">Responsável</th><th style="width:90px">Prazo</th></tr>${a.map(x=>`<tr><td>${esc(x.x)}</td><td>${esc(x.r||"—")}</td><td>${x.d?fmt(x.d):"—"}</td></tr>`).join("")}</table>`)}
+  ${sec("Datas e prazos citados",st.dat,li)}${sec("Valores e orçamento",st.val,li)}${sec("Pendências e dúvidas",st.pen,li)}
+  ${st.trx&&p.tr?`<h2>Transcrição completa</h2><div class="tr">${p.tr.map(l=>`<p><i>${hms(l.s)}</i>${l.d?"⭐ ":""}${esc(l.x)}</p>`).join("")}</div>`:""}
+  <div class="foot">Gerado no Ruah Aprova em ${new Date().toLocaleString("pt-BR")}${eu?" por "+esc(eu):""}.</div></body></html>`}
+
+function abrirDoc(p,st){const h=docHTML(p,st);const nome=(st.tit||"documento").normalize("NFD").replace(/[^\w]+/g,"-").slice(0,60);
+  const w=window.open("","_blank");
+  if(w){w.document.open();w.document.write(h);w.document.close();const b=w.document.getElementById("w");if(b)b.onclick=()=>baixarDoc(h,nome,w)}else baixarDoc(h,nome,window);
+  toast("Documento gerado e salvo no pedido")}
+function baixarDoc(h,nome,w){const html=h.replace(/<div class="bar">[\s\S]*?<\/div>/,"");const b=new Blob(["\ufeff"+html],{type:"application/msword"});const a=w.document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome+".doc";w.document.body.appendChild(a);a.click();a.remove()}
+
+function abrirReuniao(p){const t=cardDe(p);
+  modal(`<div class="mh"><div class="row">${logo(p.c,22)}<div><h2 style="margin:0">🎧 ${esc(p.t)}</h2><span class="tag">${p.c} · reunião de ${hms(p.dur||0)} · ${new Date(p.rec).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})} · interno, o cliente não vê</span></div></div><button class="close" data-x>✕</button></div>
+  <div class="pgrid"><div><span class="flab">Participantes</span><b>${esc(p.part||"—")}</b></div><div><span class="flab">Decisões marcadas</span><b>${(p.tr||[]).filter(l=>l.d).length}</b></div><div><span class="flab">Documento</span><b>${p.docem?"Gerado em "+new Date(p.docem).toLocaleDateString("pt-BR"):"Ainda não"}</b></div></div>
+  ${(p.anx||[]).filter(f=>/audio|webm|m4a/.test(f.type+f.name)).map(f=>`<audio controls src="${f.url}" style="width:100%"></audio>`).join("")}
+  <span class="flab">Transcrição</span><div class="colfeed" style="max-height:300px">${(p.tr||[]).map(l=>`<div class="cl ${l.d?"dec":""} ${l.n?"nota":""}"><span class="ct">${hms(l.s)}</span><span class="cx2">${l.n?"📝 ":""}${esc(l.x)}</span>${l.d?"⭐":""}</div>`).join("")||'<p class="tag">Sem transcrição.</p>'}</div>
+  <div class="mf">${t?`<button class="btn cx" id="vq">Abrir o card no Quadro</button>`:""}<button class="btn cx" id="px">Apagar reunião</button><button class="btn pri" id="gd">📄 ${p.docem?"Abrir / editar documento":"Gerar documento"}</button></div>`,"wide");
+  const vq=$("#vq");if(vq)vq.onclick=()=>{fecharM();irCard(t.id)};
+  $("#gd").onclick=()=>gerarDoc(p.id);
+  $("#px").onclick=()=>{if(!confirm("Apagar esta reunião e a transcrição?"))return;if(t&&t.s=="entrada"){const i=T.indexOf(t);if(i>=0)T.splice(i,1)}PEDIDOS.splice(PEDIDOS.indexOf(p),1);fecharM();Pedidos();toast("Reunião apagada")}}
+
 function Pedidos(){const m=$("#main");m.className="wrap";migrarPedidos();const abertos=PEDIDOS.filter(p=>pstat(p)!="Entregue"),feitos=PEDIDOS.filter(p=>pstat(p)=="Entregue");const semResp=abertos.filter(p=>pstat(p)=="Recebido"&&!p.msgs.length&&hrs(p.rec)>24).length;
-const linha=p=>{const t=cardDe(p),k=pstat(p),h=hrs(p.rec);return `<button class="pitem" data-p="${p.id}"><span>${logo(p.c,18)}</span><span style="flex:1"><small style="color:${PCOR[k]||"#888"}">● ${k}${t&&t.r.length?" · com "+t.r.join(", "):""}</small><b>${esc(p.t)}</b><span class="tag" style="display:block">${p.c} · ${esc(p.quem)} · ${p.canal=="WhatsApp"?"🟢 WhatsApp":p.canal=="Áudio"?"🎙 Áudio":"📱 App"} · ${h<24?`há ${h}h`:`há ${Math.floor(h/24)}d`}${p.d?" · para "+fmt(p.d):""}</span></span><i>→</i></button>`};
-m.innerHTML=`<div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h1>Pedidos</h1><p class="lead" style="margin:0">Todo pedido já vira um card na <b>Entrada</b> do Quadro. Aqui você acompanha e conversa com o cliente.</p></div><div class="row" style="margin-left:auto"><button class="btn pri" id="pau">🎙 Demanda por áudio</button><button class="btn cx" id="pw">+ Pedido que chegou no WhatsApp</button></div></div>
+const linha=p=>{const t=cardDe(p),k=pstat(p),h=hrs(p.rec);return `<button class="pitem" data-p="${p.id}"><span>${logo(p.c,18)}</span><span style="flex:1"><small style="color:${PCOR[k]||"#888"}">● ${k}${t&&t.r.length?" · com "+t.r.join(", "):""}</small><b>${esc(p.t)}</b><span class="tag" style="display:block">${p.c} · ${esc(p.quem)} · ${p.canal=="WhatsApp"?"🟢 WhatsApp":p.canal=="Áudio"?"🎙 Áudio":p.canal=="Reunião"?"🎧 Reunião":"📱 App"} · ${h<24?`há ${h}h`:`há ${Math.floor(h/24)}d`}${p.d?" · para "+fmt(p.d):""}</span></span><i>→</i></button>`};
+m.innerHTML=`<div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h1>Pedidos</h1><p class="lead" style="margin:0">Todo pedido já vira um card na <b>Entrada</b> do Quadro. Aqui você acompanha e conversa com o cliente.</p></div><div class="row" style="margin-left:auto;flex-wrap:wrap;justify-content:flex-end"><button class="btn pri" id="pcol">🎧 Coletor de reunião</button><button class="btn cx" id="pdoc">📄 Gerar documento</button><button class="btn cx" id="pau">🎙 Demanda por áudio</button><button class="btn cx" id="pw">+ Pedido que chegou no WhatsApp</button></div></div>
 <div class="flow">${["Recebido","Em produção","Em aprovação","Entregue"].map((k,i)=>`<div class="fstep"><b style="background:${PCOR[k]}">${i+1}</b><span>${k}</span><em>${PEDIDOS.filter(p=>pstat(p)==k).length}</em></div>${i<3?'<i class="farr">→</i>':""}`).join("")}</div>
 ${semResp?`<div class="alert">⚠ ${semResp} pedido(s) há mais de 24h sem resposta ao cliente.</div>`:""}
 <div class="c360"><div class="box"><h3>Em andamento · ${abertos.length}</h3>${abertos.map(linha).join("")||'<p class="tag">Nenhum pedido aberto.</p>'}</div><div class="box"><h3>Entregues · ${feitos.length}</h3>${feitos.slice(0,20).map(linha).join("")||'<p class="tag">Nada entregue ainda.</p>'}</div></div>`;
-m.querySelectorAll("[data-p]").forEach(c=>c.onclick=()=>abrirPedido(+c.dataset.p));$("#pw").onclick=registrarPedido;$("#pau").onclick=()=>demandaAudio()}
-function abrirPedido(id){const p=PEDIDOS.find(x=>x.id==id);if(!p)return;const t=cardDe(p),k=pstat(p);
+m.querySelectorAll("[data-p]").forEach(c=>c.onclick=()=>abrirPedido(+c.dataset.p));$("#pw").onclick=registrarPedido;$("#pau").onclick=()=>demandaAudio();$("#pcol").onclick=coletor;$("#pdoc").onclick=escolherDoc}
+function escolherDoc(){if(!PEDIDOS.length)return toast("Nenhum pedido ou reunião ainda");modal(`<div class="mh"><h2>📄 Gerar documento de qual demanda?</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Escolha uma reunião ou um pedido. O app separa decisões, tarefas, prazos e pendências para você revisar.</p><div style="max-height:60vh;overflow:auto">${PEDIDOS.slice(0,40).map(p=>`<button class="pitem" data-gd="${p.id}"><span>${logo(p.c,18)}</span><span style="flex:1"><b>${p.canal=="Reunião"?"🎧 ":""}${esc(p.t)}</b><span class="tag" style="display:block">${p.c} · ${new Date(p.rec).toLocaleDateString("pt-BR")}${p.docem?" · documento já gerado":""}</span></span><i>→</i></button>`).join("")}</div>`);$("#md").querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>gerarDoc(+b.dataset.gd))}
+function abrirPedido(id){const p=PEDIDOS.find(x=>x.id==id);if(!p)return;if(p.canal=="Reunião")return abrirReuniao(p);const t=cardDe(p),k=pstat(p);
 modal(`<div class="mh"><div class="row">${logo(p.c,22)}<div><h2 style="margin:0">${esc(p.t)}</h2><span class="tag">${p.c} · pedido por ${esc(p.quem)} pelo ${p.canal} · ${new Date(p.rec).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</span></div></div><button class="close" data-x>✕</button></div>
 <div class="pgrid"><div><span class="flab">Formato</span><b>${esc(p.f)}</b></div><div><span class="flab">Para quando</span><b>${fmt(p.d)||"—"}</b></div><div><span class="flab">Status</span><b style="color:${PCOR[k]}">${k}</b></div></div>
 <span class="flab">O que o cliente pediu</span><div class="cmt">${esc(p.brief)||'<span class="tag">Sem detalhes. Vale pedir mais informação.</span>'}</div>
 ${t?`<span class="flab">Andamento no Quadro</span><div class="prog big">${FLUXO.map((f,i)=>`<div class="${i<=etapa(t)?"on":""}"><i></i><small>${f}</small></div>`).join("")}</div><button class="btn cx" id="vq">Abrir o card no Quadro →</button>`:""}
 <span class="flab">Conversa com o cliente</span><div class="chat">${p.msgs.map(x=>`<div class="msg ${x[0]=="Ruah"?"me":""}"><b>${x[0]}</b>${esc(x[1])}</div>`).join("")||'<span class="tag">Nenhuma mensagem ainda. O cliente vê a resposta no app dele.</span>'}</div>
 <div class="row"><input id="pm" placeholder="Responder o cliente…" style="flex:1"><button class="btn cx" id="pr">Enviar</button></div>
-<div class="mf"><button class="btn cx" id="px">Cancelar pedido</button>${k!="Entregue"?`<button class="btn cx" id="pi">Pedir mais informação</button>`:""}<button class="btn pri" data-x>Fechar</button></div>`,"wide");
+<div class="mf"><button class="btn cx" id="pdg">📄 Documento</button><button class="btn cx" id="px">Cancelar pedido</button>${k!="Entregue"?`<button class="btn cx" id="pi">Pedir mais informação</button>`:""}<button class="btn pri" data-x>Fechar</button></div>`,"wide");
 const pr=()=>{const v=$("#pm").value.trim();if(!v)return false;p.msgs.push(["Ruah",v]);if(p.st=="aguardando")p.st="";return true};
 $("#pr").onclick=()=>{if(pr()){toast("Resposta enviada ao cliente");abrirPedido(id)}};
 const vq=$("#vq");if(vq)vq.onclick=()=>{fecharM();irCard(t.id)};
 const pi=$("#pi");if(pi)pi.onclick=()=>{if(!pr())p.msgs.push(["Ruah","Pode mandar mais detalhes e referências? Assim a gente já começa certo."]);p.st="aguardando";if(t&&!t.tg.includes("Aguardando cliente"))t.tg.push("Aguardando cliente");fecharM();Pedidos();toast("Pedido de informação enviado")};
-$("#px").onclick=()=>{if(t){const i=T.indexOf(t);if(i>=0&&t.s=="entrada")T.splice(i,1)}PEDIDOS.splice(PEDIDOS.indexOf(p),1);fecharM();Pedidos();toast("Pedido cancelado")}}
+$("#pdg").onclick=()=>gerarDoc(p.id);$("#px").onclick=()=>{if(t){const i=T.indexOf(t);if(i>=0&&t.s=="entrada")T.splice(i,1)}PEDIDOS.splice(PEDIDOS.indexOf(p),1);fecharM();Pedidos();toast("Pedido cancelado")}}
 function registrarPedido(){modal(`<div class="mh"><h2>Pedido que chegou no WhatsApp</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">O cliente pediu pelo WhatsApp? Registre aqui: vira um card na Entrada do Quadro e fica no histórico do cliente.</p>
 <div class="mgrid"><label>Cliente<select id="rc">${Object.keys(CL).filter(c=>c!="RUAH").map(c=>`<option>${c}</option>`).join("")}</select></label><label>Quem pediu<input id="rq" placeholder="Nome de quem pediu"></label>
 <label class="full">O que pediu<input id="rt" placeholder="Ex.: Stories da promoção"></label><label>Formato<select id="rf">${FORMATOS.map(f=>`<option>${f}</option>`).join("")}</select></label><label>Para quando<input type="date" id="rd"></label>
@@ -506,7 +678,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-09c";setInterval(async()=>{try{if(document.hidden)return;const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>location.reload(),1200)}}catch(e){}},120000);
+const APPV="2026-12-09d";setInterval(async()=>{try{if(document.hidden)return;const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>location.reload(),1200)}}catch(e){}},120000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
