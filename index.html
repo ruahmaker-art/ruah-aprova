@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruah Aprova</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Ruah Aprova</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300..800&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="claude:search" content="Protótipo navegável do Ruah Aprova, o app interno de uma produtora audiovisual. Mostra a visão da equipe (quadro de demandas em colunas, aprovações, pedidos, clientes, agenda do studio e novidades) e a visão do cliente num celular (aprovar posts, aprovados, pedir, agendar studio). Visual branco com azul royal, amarelo, laranja e verde.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,36 @@ input,select,textarea{border:1px solid var(--line);border-radius:12px;padding:9p
 .cl .ct{flex:0 0 52px;color:#999;font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px}.cl .cx2{flex:1}.cl .cs{border:0;background:none;cursor:pointer;font-size:16px;color:#c9a227}
 .gsec{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.gsec>.row b{font-size:14px}
 .gi{display:flex;gap:8px;align-items:flex-start}.gi.off{opacity:.4}.gi .gc{width:auto;margin-top:8px}.gi .gx{flex:1;resize:none;overflow:hidden;min-height:34px;font:inherit;font-size:13px}.gi .gr{width:140px}.gi .gd{width:140px}.gi small{color:#999;font-size:11px;padding-top:9px}
+.otpl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}@media(max-width:820px){.otpl{grid-template-columns:1fr}}
+.otc{text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font:inherit;transition:.15s}.otc:hover{border-color:#16181d;transform:translateY(-2px)}.otc b{font-size:17px}.otc span{color:#6b7080;font-size:13px;line-height:1.4}.otc em{font-style:normal;font-weight:700;margin-top:6px;color:#2541d4}
+.oic{font-size:26px}.oic.sm{font-size:18px}
+.mbox.xl{width:min(1240px,100%);max-height:94vh}
+.oed{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;min-height:0;overflow:hidden}.oform{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:68vh;padding-right:6px}
+.oprev{overflow:auto;max-height:68vh;background:#ecebe8;border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;justify-content:center}
+.opw{width:225px;height:400px;overflow:hidden;flex:0 0 auto;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.opw .zp{transform:scale(.4);transform-origin:0 0}
+@media(max-width:900px){.oed{grid-template-columns:1fr}.oprev{max-height:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chipb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.chipb.on{background:#16181d;color:#fff;border-color:#16181d}
+.orender{position:fixed;left:-3000px;top:0}
+.zp{width:562.5px;height:1000px;position:relative;overflow:hidden;font-family:"DM Sans",sans-serif;color:#efe8dc;padding:0 46px;box-sizing:border-box;display:flex;flex-direction:column}
+.zck{position:absolute;left:0;width:574px;height:14px;display:grid;grid-template-columns:repeat(81,7px);grid-auto-rows:7px;z-index:2}.zck.t{top:0}.zck.b{bottom:0}.zck i{background:#f3efe7}.zck i.k{background:#111}
+.zp.zdark{background:#171412}.zp.zbrown{background:#5a3d2b}.zp.zivory{background:#e9e3d8;color:#231a14}
+.zh,.zf{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.22em;font-weight:600;opacity:.75}.zh{margin-top:52px}.zf{position:absolute;left:46px;right:46px;bottom:36px}
+.zb{flex:1;display:flex;flex-direction:column;justify-content:center}.zb.ztop{justify-content:flex-start;padding-top:56px}
+.zk{font-size:8.5px;letter-spacing:.24em;font-weight:700;color:#c9a27a;margin-bottom:14px}.zk.d{color:#8a6a4e}
+.zT{font-size:66px;line-height:.95;font-weight:800;letter-spacing:-.03em;margin:0}.zT em{font-family:"Crimson Text",serif;font-weight:400;font-style:italic;color:#c9a27a;letter-spacing:-.01em}
+.zS{font-family:"Crimson Text",serif;font-weight:400;font-size:44px;line-height:1.02;margin:0}.zS em{color:#8a6a4e}.zp.zdark .zS em,.zp.zbrown .zS em{color:#d8b48e}.zS.b{font-family:"DM Sans";font-weight:800;letter-spacing:-.03em}.zS.b em{font-family:"Crimson Text";font-weight:400}.zS.l{font-size:15px;font-family:"DM Sans";letter-spacing:.2em;text-transform:uppercase;font-weight:600;opacity:.8;margin-bottom:8px}
+.zl{width:40px;height:1.5px;background:#c9a27a;margin:26px 0}.zl.d{background:#8a6a4e}
+.zi{font-family:"Crimson Text",serif;font-style:italic;font-size:19px;line-height:1.35;opacity:.9;margin:0}.zm{font-size:11px;letter-spacing:.06em;opacity:.7;margin:14px 0 0}.zm.d{color:#5a4332;opacity:1}
+.zpa{font-size:14px;line-height:1.6;margin:0 0 14px;color:#3a2c22}.zpa em{font-family:"Crimson Text";font-size:18px}
+.zg{font-size:38px;font-weight:800;letter-spacing:-.04em;margin-bottom:96px}.zg i{font-family:"Crimson Text",serif;font-weight:400;letter-spacing:0}.zg.d{color:#231a14;margin:0;font-size:30px}.zg.zpm{font-size:34px;font-weight:700;letter-spacing:-.03em}
+.zli{display:flex;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(35,26,20,.15)}.zli i{font-family:"Crimson Text";color:#8a6a4e;font-size:16px}.zli b{font-size:15px;font-weight:700}
+.zv{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 8px}.zv small{font-size:22px;font-weight:600;vertical-align:top;margin-right:8px;position:relative;top:12px}
+.zr{display:flex;justify-content:space-between;font-size:12.5px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.18)}.zr:first-of-type{margin-top:34px;border-top:1px solid rgba(255,255,255,.18)}
+.zs{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid rgba(35,26,20,.15)}.zs i{font-style:normal;font-size:24px;font-weight:700;color:#8a6a4e;width:20px}.zs b{display:block;font-size:14px}.zs small{display:block;font-size:11.5px;color:#6a5646;line-height:1.45;margin-top:3px}
+.ze{position:absolute;left:46px;right:46px;bottom:80px;display:flex;align-items:center;justify-content:space-between}.zpi{border:1px solid #231a14;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:600}
+.zo{display:flex;justify-content:space-between;align-items:center;padding:18px 16px;border:1px solid rgba(35,26,20,.18);border-radius:14px;margin-bottom:10px}.zo.sel{background:#231a14;color:#efe8dc}.zo b{font-size:16px}.zo small{display:block;font-size:11px;opacity:.7;margin-top:3px}.zo span{text-align:right}.zo span b{font-size:22px}
+.zgr{display:grid;gap:8px;margin-top:8px;height:700px}.zgr div{background-size:cover;background-position:center;border-radius:4px}.zgr.g6,.zgr.g5{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.zgr.g4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.zgr.g3{grid-template-columns:1fr 1fr}.zgr.g3 div:first-child{grid-row:span 2}.zgr.g2{grid-template-rows:1fr 1fr}
+body.oprint .zp{margin:0}
 </style></head><body>
 
 <style>
@@ -260,7 +290,7 @@ let WEEK=[],semOff=0;const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).pad
 const BOOK=[{dia:1,h:2,l:2,c:"Ensaio Relíquias",cor:"#ffc83d"},{dia:2,h:1,l:3,c:"TalkCast Concept",cor:"#2541d4"},{dia:3,h:4,l:2,c:"Ensaio família",cor:"#ff7a1a"},{dia:5,h:0,l:8,c:"Diária · editorial",cor:"#1fb45a"}];
 const HRS=["8h","10h","12h","14h","16h","18h","20h"],DIAS=["Seg 7","Ter 8","Qua 9","Qui 10","Sex 11","Sáb 12"];
 let mode="equipe",view="quadro",cview="aprovar",aberto=null;
-const ET=[["painel","Painel ao vivo"],["quadro","Quadro"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["clientes","Clientes"],["agenda","Agenda do studio"]];
+const ET=[["painel","Painel ao vivo"],["quadro","Quadro"],["aprovacoes","Aprovações"],["pedidos","Pedidos"],["orcamentos","Orçamentos"],["clientes","Clientes"],["agenda","Agenda do studio"]];
 const CT=[["aprovar","Aprovar"],["aprovados","Aprovados"],["pedir","Pedir"],["agenda","Studio"]];
 
 function tabs(){$("#tabs").innerHTML=mode=="equipe"?ET.map(([k,l])=>`<a href="#${k}" class="${k==view?"on":""}">${l}</a>`).join(""):"";$("#mE").classList.toggle("on",mode=="equipe");$("#mC").classList.toggle("on",mode=="cliente")}
@@ -515,6 +545,123 @@ function abrirReuniao(p){const t=cardDe(p);
   $("#gd").onclick=()=>gerarDoc(p.id);
   $("#px").onclick=()=>{if(!confirm("Apagar esta reunião e a transcrição?"))return;if(t&&t.s=="entrada"){const i=T.indexOf(t);if(i>=0)T.splice(i,1)}PEDIDOS.splice(PEDIDOS.indexOf(p),1);fecharM();Pedidos();toast("Reunião apagada")}}
 
+// ===== Orçamentos =====
+const ORC=[];
+const OTPL={
+ evento:{nome:"Evento e captação",ic:"🎬",sub:"Cobertura de evento, captação audiovisual, gravação, conteúdo. O dia a dia da produtora.",tit:"Cobertura completa",desc:"Cobertura do seu evento com olhar de cinema.",itens:"Equipe com 2 profissionais\nCaptação em foto e vídeo\nMelhores momentos do evento\n2 pílulas para stories\n1 aftermovie\nFotos editadas",passos:[["Aprovação","Você aprova a proposta e o sinal reserva a data na agenda."],["Briefing","Alinhamos os momentos-chave, as pessoas importantes e a narrativa."],["Dia do evento","Nossa equipe chega antes, capta tudo e acompanha até o fim."],["Entrega final","Material entregue e quitação dos 50% restantes."]]},
+ casamento:{nome:"Casamento · palermo.mv",ic:"💍",sub:"Cobertura de stories do casamento, com a marca palermo.mv, o portfólio e o jeito de vocês trabalharem.",tit:"Cobertura de stories",desc:"Stories como um registro vivo. Do jeito que foi.",itens:"Planejamento do fluxo, dos tempos e dos momentos-chave\nMaking of da noiva e do noivo\nCerimônia completa\nRecepção e festa\nStories em tempo real, do jeito que acontece\nTodo o material entregue para vocês",passos:[["Reserva da data","Vocês aprovam a proposta e o sinal garante a data de vocês."],["Conversa com os noivos","A gente planeja o fluxo, os tempos e os momentos-chave junto com vocês."],["O grande dia","A gente não encena e não pede pra repetir. A gente observa."],["Entrega","Tudo o que foi vivido, registrado do jeito que foi."]]},
+ estudio:{nome:"Estúdio Ruah Lab",ic:"📷",sub:"Locação do estúdio para fotógrafos e videomakers: hora do espaço, hora com o time Ruah ou diária.",tit:"Locação do estúdio",desc:"Seu próximo ensaio no Ruah Lab.",itens:"Espaço do Ruah Lab reservado só para você\nAcesso à estrutura do estúdio\nHorário marcado com antecedência",passos:[["Escolha o formato","Hora do espaço, hora com o time Ruah ou diária de 4 horas."],["Reserva","Confirmamos data e horário e o sinal garante a sua reserva."],["No dia","Estúdio pronto quando você chegar."],["Pós","Quitação do restante no dia da locação."]]}};
+const ESTV=[["espaco","Só o espaço",150,"por hora"],["time","Com o time Ruah",280,"por hora"],["diaria","Diária · 4 horas",690,"4 horas"]];
+const brl=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:Number(v)%1?2:0,maximumFractionDigits:2});
+const brn=v=>Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:Number(v)%1?2:0,maximumFractionDigits:2});
+const nomeArq=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"");
+function novoOrc(tpl,pre){const b=OTPL[tpl];return Object.assign({id:Date.now(),tpl,cli:"",data:"",local:"",tit:b.tit,desc:b.desc,itens:b.itens,valor:tpl=="estudio"?150:"",sinal:50,pag:"Pix ou cartão",val:"7 dias",st:"rascunho",criado:new Date().toISOString(),por:eu||"",mod:"espaco",hrs:1,obs:""},pre||{})}
+function estTotal(o){const m=ESTV.find(x=>x[0]==o.mod)||ESTV[0];return m[0]=="diaria"?m[2]*Math.max(1,+o.hrs||1):m[2]*Math.max(1,+o.hrs||1)}
+
+function Orcamentos(){const m=$("#main");m.className="wrap";
+ const lista=[...ORC].sort((a,b)=>b.id-a.id);const stc={rascunho:"#8a8f98",enviado:"#2541d4",aprovado:"#1fb45a",recusado:"#e5484d"};
+ m.innerHTML=`<div class="row" style="align-items:flex-end;margin-bottom:8px"><div><h1>Orçamentos</h1><p class="lead" style="margin:0">Escolha o modelo, mude o cliente, a descrição e o valor, e baixe o PDF no padrão Ruah. Ou mande um áudio que o app monta pra você.</p></div><div class="row" style="margin-left:auto"><button class="btn pri big" id="oau">🎙 Orçamento por áudio</button></div></div>
+ <div class="otpl">${Object.entries(OTPL).map(([k,t])=>`<button class="otc" data-nt="${k}"><span class="oic">${t.ic}</span><b>${t.nome}</b><span>${t.sub}</span><em>+ Novo orçamento</em></button>`).join("")}</div>
+ <div class="box" style="margin-top:16px"><h3>Orçamentos feitos · ${lista.length}</h3>${lista.map(o=>`<button class="pitem" data-oe="${o.id}"><span class="oic sm">${OTPL[o.tpl].ic}</span><span style="flex:1"><b>${esc(o.cli||"Sem cliente")} · ${esc(o.tit)}</b><span class="tag" style="display:block">${OTPL[o.tpl].nome} · ${brl(o.tpl=="estudio"?estTotal(o):o.valor)}${o.data?" · "+fmt(o.data):""} · criado ${new Date(o.criado).toLocaleDateString("pt-BR")}${o.por?" por "+esc(o.por):""}</span></span><span class="chip" style="background:${stc[o.st]}22;color:${stc[o.st]}">${o.st}</span><i>→</i></button>`).join("")||'<p class="tag">Nenhum orçamento ainda. Comece por um dos modelos acima.</p>'}</div>`;
+ m.querySelectorAll("[data-nt]").forEach(b=>b.onclick=()=>editarOrc(novoOrc(b.dataset.nt),true));
+ m.querySelectorAll("[data-oe]").forEach(b=>b.onclick=()=>editarOrc(ORC.find(o=>o.id==b.dataset.oe)));
+ $("#oau").onclick=orcAudio}
+
+// ---------- páginas do PDF ----------
+const ZCK=(()=>{let h="";for(let r=0;r<2;r++)for(let c=0;c<81;c++)h+=`<i class="${(r+c)%2?"k":""}"></i>`;return h})();
+function orcPages(o){const t=OTPL[o.tpl];const v=o.tpl=="estudio"?estTotal(o):(+o.valor||0);const sin=Math.round(v*(+o.sinal||0))/100,rest=v-sin;
+ const mes=new Date().toLocaleDateString("pt-BR",{month:"short",year:"numeric"}).replace(".","").replace(" de "," ").toUpperCase();
+ const nm=esc(o.cli||"Cliente").trim().split(/\s+/);const n1=nm.slice(0,Math.ceil(nm.length/2)).join(" ")||"Cliente",n2=nm.slice(Math.ceil(nm.length/2)).join(" ");
+ const head=(l,r)=>`<div class="zh"><span>${l}</span><span>${r}</span></div>`;const N=o.tpl=="casamento"&&(CFG.port&&CFG.port.casamento||[]).length?6:5;
+ const foot=(i,l)=>`<div class="zf"><span>${l||(o.tpl=="casamento"?"@PALERMO.MV":"@RUAH_LAB")}</span><span>${String(i).padStart(2,"0")} / ${String(N).padStart(2,"0")}</span></div>`;
+ const PM=o.tpl=="casamento";const logo=PM?`<div class="zg zpm">palermo<i>.mv</i></div>`:`<div class="zg">ruah<i>.lab</i></div>`;const cli=esc((o.cli||"Cliente").toUpperCase());
+ const pg=[];
+ // 1 capa
+ pg.push(`<div class="zp zdark">${head("ORÇAMENTO",o.tpl=="estudio"?"RUAH LAB":cli)}<div class="zb"><div class="zk">${o.tpl=="casamento"?"PROPOSTA PARA OS NOIVOS":"PROPOSTA PERSONALIZADA"} · ${mes}</div><h1 class="zT">${n2?n1:"Olá,"}<br><em>${n2?n2:n1}.</em></h1><div class="zl"></div><p class="zi">${esc(o.desc)}</p>${o.data||o.local?`<p class="zm">${o.data?D(o.data).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}):""}${o.data&&o.local?" · ":""}${esc(o.local)}</p>`:""}</div>${logo}${foot(1,"CUIABÁ · MT")}</div>`);
+ // casamento: manifesto + portfólio
+ if(o.tpl=="casamento"){pg.push(`<div class="zp zivory">${head("ORÇAMENTO",cli)}<div class="zb"><div class="zk d">⌁ CRIAMOS AQUILO QUE GOSTARÍAMOS DE VIVER</div><h2 class="zS">Real. Organizado.<br><em>Verdadeiro.</em></h2><div class="zl d"></div><p class="zpa">A gente se planeja, organiza cada detalhe e pensa no fluxo, nos tempos e nos momentos-chave. E no dia, a gente deixa a vida acontecer.</p><p class="zpa">Ser documental não é falta de preparo. É preparo suficiente pra não precisar interferir. A gente não pede pra repetir, não encena, não dirige sentimentos. A gente observa: os olhares que dizem tudo, o riso nervoso antes do sim, o abraço que chega sem aviso.</p><p class="zpa"><em>Stories como um registro vivo. Do jeito que foi.</em></p></div>${foot(2)}</div>`);
+  const ph=(CFG.port&&CFG.port.casamento||[]).slice(0,6);if(ph.length)pg.push(`<div class="zp zdark">${head("PORTFÓLIO",cli)}<div class="zb ztop"><div class="zk">⌁ ALGUNS CASAMENTOS QUE VIVEMOS JUNTO</div><div class="zgr g${ph.length}">${ph.map(u=>`<div style="background-image:url('${u}')"></div>`).join("")}</div></div>${foot(3)}</div>`)}
+ // incluso
+ const it=String(o.itens||"").split("\n").map(x=>x.trim()).filter(Boolean);const pi=pg.length+1;
+ if(o.tpl=="estudio")pg.push(`<div class="zp zivory">${head("ORÇAMENTO","VALORES")}<div class="zb ztop"><div class="zk d">LOCAÇÃO DO ESTÚDIO</div><h2 class="zS">Escolha o seu<br><em>formato.</em></h2><div class="zl d"></div>${ESTV.map(e=>`<div class="zo ${e[0]==o.mod?"sel":""}"><div><b>${e[1]}</b><small>${e[0]=="espaco"?"Para fotógrafos e videomakers com equipe própria":e[0]=="time"?"Espaço + apoio do time Ruah na produção":"Pacote de 4 horas de estúdio"}</small></div><span><b>${brl(e[2])}</b><small>${e[3]}</small></span></div>`).join("")}<p class="zm d" style="margin-top:26px">R. Corsino Amarante, 830 · Quilombo · Cuiabá</p></div>${foot(pi)}</div>`);
+ else pg.push(`<div class="zp zivory">${head("ORÇAMENTO",cli)}<div class="zb ztop"><h2 class="zS">O que está<br><em>incluso.</em></h2><div class="zl d"></div>${it.map((x,i)=>`<div class="zli"><i>${String(i+1).padStart(2,"0")}</i><b>${esc(x)}</b></div>`).join("")}</div>${foot(pi)}</div>`);
+ // investimento
+ const lin=o.tpl=="estudio"?[["Formato",(ESTV.find(e=>e[0]==o.mod)||ESTV[0])[1]],[o.mod=="diaria"?"Diárias":"Horas",String(Math.max(1,+o.hrs||1))],["Sinal para reservar a data",`${o.sinal}% · ${brl(sin)}`],["Restante no dia",brl(rest)],["Pagamento",o.pag],["Validade da proposta",o.val]]:[["Sinal para garantir a data",`${o.sinal}% · ${brl(sin)}`],["Restante na entrega",`${100-o.sinal}% · ${brl(rest)}`],["Forma de pagamento",o.pag],["Validade da proposta",o.val]];
+ pg.push(`<div class="zp zbrown">${head("ORÇAMENTO",cli)}<div class="zb ztop"><div class="zk">INVESTIMENTO</div><h2 class="zS l">${esc(o.tit)}</h2><div class="zv"><small>R$</small>${brn(v)}</div><p class="zi">Valor fechado, sem custos escondidos.</p>${lin.map(([a,b])=>`<div class="zr"><span>${a}</span><b>${esc(b)}</b></div>`).join("")}${o.obs?`<p class="zm" style="margin-top:22px">${esc(o.obs)}</p>`:""}</div>${foot(pg.length+1)}</div>`);
+ // próximos passos
+ pg.push(`<div class="zp zivory">${head("ORÇAMENTO",cli)}<div class="zb ztop"><div class="zk d">PRÓXIMOS PASSOS</div><h2 class="zS b">Vamos<br><em>começar?</em></h2><div class="zl d"></div>${t.passos.map((p,i)=>`<div class="zs"><i>${i+1}</i><div><b>${p[0]}</b><small>${p[1]}</small></div></div>`).join("")}</div><div class="ze">${PM?`<div class="zg d zpm">palermo<i>.mv</i></div><span class="zpi">Fale com a gente · w.app/palermomv</span>`:`<div class="zg d">ruah<i>.lab</i></div><span class="zpi">Fale com a gente · (65) 99805-5007</span>`}</div><div class="zf"><span>${PM?"⌁ AUTENTICIDADE & ESTÉTICA · CUIABÁ":"R. CORSINO AMARANTE, 830 · QUILOMBO"}</span><span>${String(pg.length+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}</span></div></div>`);
+  return pg.map(h=>h.replace(/^(<div class="zp [^"]*">)/,`$1<div class="zck t">${ZCK}</div><div class="zck b">${ZCK}</div>`))}
+
+// ---------- editor ----------
+function editarOrc(o,novo){if(!o)return;const st=JSON.parse(JSON.stringify(o));
+ const keep=()=>{const g=id=>{const e=$("#"+id);return e?e.value:undefined};["cli","data","local","tit","desc","itens","valor","pag","val","obs","hrs"].forEach(k=>{const v=g("o_"+k);if(v!==undefined)st[k]=v});const s=g("o_sinal");if(s!==undefined)st.sinal=+s;};
+ const prev=()=>{const p=$("#oprev");if(p)p.innerHTML=orcPages(st).map(h=>`<div class="opw">${h}</div>`).join("")};
+ const draw=()=>{const t=OTPL[st.tpl];modal(`<div class="mh"><div><h2 style="margin:0">${t.ic} Orçamento · ${t.nome}</h2><span class="tag">Mude o que precisar. A prévia ao lado atualiza na hora.</span></div><button class="close" data-x>✕</button></div>
+ <div class="oed"><div class="oform">
+ <div class="chips">${Object.entries(OTPL).map(([k,x])=>`<button class="chipb ${k==st.tpl?"on":""}" data-tp="${k}">${x.ic} ${x.nome}</button>`).join("")}</div>
+ <label class="flab">${st.tpl=="casamento"?"Nome dos noivos":"Cliente"}</label><input id="o_cli" value="${esc(st.cli)}" placeholder="${st.tpl=="casamento"?"Ex.: Ana & Lucas":"Ex.: Pedro Dotoli"}">
+ <div class="mgrid"><label>Data${st.tpl=="estudio"?" da locação":" do evento"}<input type="date" id="o_data" value="${st.data||""}"></label><label>Local<input id="o_local" value="${esc(st.local)}" placeholder="${st.tpl=="estudio"?"Ruah Lab":"Ex.: Espaço Villa"}"></label></div>
+ <label class="flab">Frase da capa</label><input id="o_desc" value="${esc(st.desc)}">
+ ${st.tpl=="estudio"?`<label class="flab">Formato</label><div class="chips">${ESTV.map(e=>`<button class="chipb ${e[0]==st.mod?"on":""}" data-md="${e[0]}">${e[1]} · ${brl(e[2])}</button>`).join("")}</div><div class="mgrid"><label>${st.mod=="diaria"?"Quantas diárias":"Quantas horas"}<input type="number" min="1" id="o_hrs" value="${st.hrs||1}"></label><label>Total<input disabled value="${brl(estTotal(st))}" id="o_tot"></label></div>`
+ :`<label class="flab">Serviço (título do valor)</label><input id="o_tit" value="${esc(st.tit)}"><label class="flab">O que está incluso (um por linha)</label><textarea id="o_itens" rows="6">${esc(st.itens)}</textarea>
+ <div class="mgrid"><label>Valor (R$)<input type="number" id="o_valor" value="${st.valor}" placeholder="2000"></label><label>Sinal (%)<input type="number" id="o_sinal" value="${st.sinal}"></label></div>`}
+ <div class="mgrid"><label>Pagamento<input id="o_pag" value="${esc(st.pag)}"></label><label>Validade<input id="o_val" value="${esc(st.val)}"></label></div>
+ <label class="flab">Observação (opcional)</label><input id="o_obs" value="${esc(st.obs)}" placeholder="Ex.: deslocamento fora de Cuiabá à parte">
+ ${st.tpl=="casamento"?`<label class="flab">Fotos do portfólio (${(CFG.port&&CFG.port.casamento||[]).length}/6)</label><div class="row"><label class="btn cx" style="cursor:pointer">+ Subir fotos<input type="file" id="o_port" accept="image/*" multiple hidden></label>${(CFG.port&&CFG.port.casamento||[]).length?`<button class="btn cx" id="o_portx">Limpar fotos</button>`:""}</div>`:""}
+ <label class="flab">Status</label><div class="chips">${["rascunho","enviado","aprovado","recusado"].map(s=>`<button class="chipb ${s==st.st?"on":""}" data-st="${s}">${s}</button>`).join("")}</div>
+ </div><div class="oprev" id="oprev"></div></div>
+ <div class="mf" style="flex-wrap:wrap">${novo?"":`<button class="btn cx" id="odel">Apagar</button><button class="btn cx" id="odup">Duplicar</button>`}<button class="btn cx" id="osave">Salvar</button><button class="btn pri" id="opdf">⬇ Baixar PDF</button></div>`,"xl");
+  prev();
+  $("#md").querySelectorAll(".oform input,.oform textarea").forEach(e=>e.oninput=()=>{keep();if(e.id=="o_hrs"){const t=$("#o_tot");if(t)t.value=brl(estTotal(st))}prev()});
+  $("#md").querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{keep();const n=b.dataset.tp;if(n==st.tpl)return;const base=OTPL[n];Object.assign(st,{tpl:n,tit:base.tit,desc:base.desc,itens:base.itens});if(n=="estudio")st.valor=estTotal(st);draw()});
+  $("#md").querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{keep();st.mod=b.dataset.md;st.hrs=1;draw()});
+  $("#md").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{keep();st.st=b.dataset.st;draw()});
+  const pf=$("#o_port");if(pf)pf.onchange=async()=>{keep();CFG.port=CFG.port||{casamento:[]};CFG.port.casamento=CFG.port.casamento||[];const arr=[];await lerArquivos(pf,arr,()=>{});CFG.port.casamento=[...CFG.port.casamento,...arr.map(f=>f.url)].slice(-6);draw()};
+  const px=$("#o_portx");if(px)px.onclick=()=>{keep();if(confirm("Tirar as fotos do portfólio?")){CFG.port.casamento=[];draw()}};
+  const salvar=()=>{keep();if(st.tpl=="estudio")st.valor=estTotal(st);const i=ORC.findIndex(x=>x.id==st.id);if(i>=0)ORC[i]=JSON.parse(JSON.stringify(st));else ORC.push(JSON.parse(JSON.stringify(st)));novo=false};
+  $("#osave").onclick=()=>{salvar();toast("Orçamento salvo");fecharM();if(view=="orcamentos")Orcamentos()};
+  $("#opdf").onclick=async()=>{salvar();await baixarOrcPDF(st)};
+  const od=$("#odel");if(od)od.onclick=()=>{if(!confirm("Apagar este orçamento?"))return;const i=ORC.findIndex(x=>x.id==st.id);if(i>=0)ORC.splice(i,1);fecharM();Orcamentos()};
+  const du=$("#odup");if(du)du.onclick=()=>{keep();editarOrc(Object.assign(JSON.parse(JSON.stringify(st)),{id:Date.now(),cli:"",st:"rascunho",criado:new Date().toISOString()}),true)}};
+ draw()}
+
+function carregaScript(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function baixarOrcPDF(o){toast("Gerando o PDF…");
+ try{await carregaScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await carregaScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(e){return orcImprimir(o)}
+ try{await document.fonts.ready}catch(e){}
+ const box=document.createElement("div");box.className="orender";document.body.appendChild(box);
+ const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"pt",format:[562.5,1000],orientation:"portrait"});const pages=orcPages(o);
+ try{for(let i=0;i<pages.length;i++){box.innerHTML=pages[i];const el=box.firstElementChild;await Promise.all([...el.querySelectorAll(".zgr div")].map(d=>new Promise(r=>{const u=(d.style.backgroundImage.match(/url\("?(.*?)"?\)/)||[])[1];if(!u)return r();const im=new Image();im.crossOrigin="anonymous";im.onload=im.onerror=r;im.src=u})));
+   const c=await html2canvas(el,{scale:2.2,useCORS:true,backgroundColor:null,width:562.5,height:1000});if(i)pdf.addPage([562.5,1000],"portrait");pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,562.5,1000)}
+  pdf.save(`Orcamento_${nomeArq(o.cli)||"Cliente"}_${o.tpl=="estudio"?"RuahLab":o.tpl=="casamento"?"PalermoMV":"Ruah"}.pdf`);toast("PDF baixado")}
+ catch(e){console.error(e);orcImprimir(o)}finally{box.remove()}}
+function orcImprimir(o){const w=window.open("","_blank");if(!w)return toast("Libere pop-ups para gerar o PDF");const css=[...document.querySelectorAll("style")].map(s=>s.outerHTML).join("");w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Orcamento_${nomeArq(o.cli)}</title>${document.querySelector('link[href*="fonts.googleapis"]')?.outerHTML||""}${css}<style>@page{size:562.5px 1000px;margin:0}body{margin:0;background:#fff}.zp{page-break-after:always}</style></head><body class="oprint">${orcPages(o).join("")}<script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))<\/script></body></html>`);w.document.close()}
+
+// ---------- por áudio ----------
+const NUMW={um:1,uma:1,dois:2,duas:2,"três":3,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,quinze:15,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900};
+function lerValor(t){t=t.toLowerCase();let m=t.match(/r\$\s*([\d.]+(?:,\d{1,2})?)/)||t.match(/([\d.]+(?:,\d{1,2})?)\s*(?:mil\s*)?reais/)||t.match(/(?:valor|preço|investimento|cobrar|fica|fechado em|por)\s*(?:de|em|é)?\s*([\d.]+(?:,\d{1,2})?)\s*(mil)?/);
+ if(m){let n=parseFloat(m[1].replace(/\./g,"").replace(",","."));if(/mil/.test(m[0])&&n<1000)n*=1000;return n}
+ m=t.match(/((?:(?:um|uma|dois|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil|e)\s*)+)\s*reais/);
+ if(m){let tot=0,cur=0;m[1].trim().split(/\s+/).forEach(w=>{if(w=="e")return;if(w=="mil"){tot+=(cur||1)*1000;cur=0}else if(NUMW[w])cur+=NUMW[w]});return tot+cur}
+ m=t.match(/(\d+)\s*mil(?:\s*e\s*(\d+))?/);if(m)return +m[1]*1000+(+m[2]||0);return ""}
+function lerOrc(tx){const t=" "+tx.toLowerCase()+" ";const tpl=/casamento|noiv|wedding|casal/.test(t)?"casamento":/estúdio|estudio|lab\b|locação|locar|aluguel do|fotógrafo|videomaker/.test(t)?"estudio":"evento";
+ let cli="";const m=tx.match(/(?:cliente|para (?:o|a)|pro|pra|noivos?|nome)\s*(?:é|:)?\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+(?:\s+(?:e|&)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+|\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+){0,2})/);if(m)cli=m[1].replace(/\s+e\s+/," & ");
+ if(!cli){const STOP=/^(Orçamento|Ruah|Lab|Estúdio|Espaço|Dia|Valor|Casamento|Evento|Cliente|Cuiabá|Pix|Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro)$/;const ws=tx.match(/[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+(?:\s+(?:e|&|de|da|do|dos)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+)*/g)||[];const c=ws.find((w,i)=>!STOP.test(w.split(/\s+/)[0])&&(i>0||tx.indexOf(w)>0));if(c)cli=c.replace(/\s+e\s+/," & ")}
+ const r=lerTexto(tx);const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];const mm=t.match(/dia\s+(\d{1,2})\s+de\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(?:\s+de\s+(\d{4}))?/);if(mm){const hj=new Date();const mi=MES.indexOf(mm[2].replace("marco","março"))+1;let y=mm[3]?+mm[3]:hj.getFullYear();if(!mm[3]&&(mi<hj.getMonth()+1||(mi==hj.getMonth()+1&&+mm[1]<hj.getDate())))y++;r.d=y+"-"+String(mi).padStart(2,"0")+"-"+String(+mm[1]).padStart(2,"0")}const val=lerValor(tx);const o=novoOrc(tpl,{cli,data:r.d||"",valor:val});
+ const desc=tx.match(/(?:descrição|serviço|é (?:uma|um)|vai ser|trabalho de)\s*(?:é|:)?\s*([^.]+)/i);if(desc&&tpl!="estudio"){const d=desc[1].trim();o.tit=d.length<40?d.charAt(0).toUpperCase()+d.slice(1):o.tit;if(d.length>=40)o.itens=d.split(/,| e |;/).map(x=>x.trim()).filter(x=>x.length>2).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("\n")||o.itens}
+ const loc=tx.match(/(?:local|no|na|em)\s+((?:espaço|salão|igreja|buffet|chácara|fazenda|hotel|teatro|centro)\s+[^,.]+)/i);if(loc)o.local=loc[1].trim();
+ if(tpl=="estudio"){if(/diária|diaria/.test(t))o.mod="diaria";else if(/time|equipe|com a ruah|com o pessoal/.test(t))o.mod="time";const h=t.match(/(\d+)\s*(?:horas|hora|h\b|diárias)/);if(h)o.hrs=+h[1];o.valor=estTotal(o)}
+ o.obs="";o._tx=tx;return o}
+function orcAudio(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,txt="",ouv=false;
+ const draw=()=>{modal(`<div class="mh"><h2>🎙 Orçamento por áudio</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Fale como se mandasse um áudio: <b>o cliente, o tipo (evento, casamento ou estúdio), a data, a descrição do serviço e o valor</b>. Ex.: “Orçamento pro cliente Pedro Dotoli, gravação do artista no evento dia 20 de dezembro, valor 800 reais.”</p>
+ <button class="btn ${ouv?"no":"pri"}" id="ogr" style="min-height:56px;font-size:17px">${ouv?"⏹ Parar":"🎙 Falar o orçamento"}</button>${!SR?'<div class="alert">Use o Google Chrome para o app escrever o que você fala.</div>':""}
+ <label class="flab">O que entendi (pode corrigir)</label><textarea id="otx" rows="5" placeholder="A transcrição aparece aqui…">${esc(txt)}</textarea>
+ <div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="omk" ${txt.trim()?"":"disabled"}>Montar orçamento →</button></div>`)
+  $("#otx").oninput=e=>{txt=e.target.value;$("#omk").disabled=!txt.trim()};
+  $("#ogr").onclick=()=>{if(ouv){ouv=false;try{rec.stop()}catch(e){}draw();return}if(!SR)return toast("Use o Chrome para falar");rec=new SR();rec.lang="pt-BR";rec.continuous=true;rec.interimResults=true;const base=txt?txt+" ":"";let fin="";rec.onresult=ev=>{let it="";for(let i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)fin+=ev.results[i][0].transcript+" ";else it+=ev.results[i][0].transcript}txt=(base+fin+it).trim();const a=$("#otx");if(a)a.value=txt;const b=$("#omk");if(b)b.disabled=!txt.trim()};rec.onend=()=>{if(ouv)try{rec.start()}catch(e){}};rec.start();ouv=true;draw()};
+  $("#omk").onclick=()=>{ouv=false;try{rec&&rec.stop()}catch(e){}txt=$("#otx").value;const o=lerOrc(txt);editarOrc(o,true);toast(`Montei: ${OTPL[o.tpl].nome}${o.cli?" · "+o.cli:""}${o.valor?" · "+brl(o.valor):""}. Confira e baixe o PDF.`)}};
+ draw()}
+
 function Pedidos(){const m=$("#main");m.className="wrap";migrarPedidos();const abertos=PEDIDOS.filter(p=>pstat(p)!="Entregue"),feitos=PEDIDOS.filter(p=>pstat(p)=="Entregue");const semResp=abertos.filter(p=>pstat(p)=="Recebido"&&!p.msgs.length&&hrs(p.rec)>24).length;
 const linha=p=>{const t=cardDe(p),k=pstat(p),h=hrs(p.rec);return `<button class="pitem" data-p="${p.id}"><span>${logo(p.c,18)}</span><span style="flex:1"><small style="color:${PCOR[k]||"#888"}">● ${k}${t&&t.r.length?" · com "+t.r.join(", "):""}</small><b>${esc(p.t)}</b><span class="tag" style="display:block">${p.c} · ${esc(p.quem)} · ${p.canal=="WhatsApp"?"🟢 WhatsApp":p.canal=="Áudio"?"🎙 Áudio":p.canal=="Reunião"?"🎧 Reunião":"📱 App"} · ${h<24?`há ${h}h`:`há ${Math.floor(h/24)}d`}${p.d?" · para "+fmt(p.d):""}</span></span><i>→</i></button>`};
 m.innerHTML=`<div class="row" style="align-items:flex-end;margin-bottom:6px"><div><h1>Pedidos</h1><p class="lead" style="margin:0">Todo pedido já vira um card na <b>Entrada</b> do Quadro. Aqui você acompanha e conversa com o cliente.</p></div><div class="row" style="margin-left:auto;flex-wrap:wrap;justify-content:flex-end"><button class="btn pri" id="pcol">🎧 Coletor de reunião</button><button class="btn cx" id="pdoc">📄 Gerar documento</button><button class="btn cx" id="pau">🎙 Demanda por áudio</button><button class="btn cx" id="pw">+ Pedido que chegou no WhatsApp</button></div></div>
@@ -663,22 +810,22 @@ m.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{if(!b.classList.contain
 const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
 const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 
-function go(){tabs();document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,clientes:Clientes,agenda:Agenda}[view]||Quadro)()}
+function go(){tabs();document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,clientes:Clientes,agenda:Agenda}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
 const SB_URL="https://gtinjbhjhsowadqktqyp.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0aW5qYmhqaHNvd2FkcWt0cXlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NDM1NjksImV4cCI6MjExMTExOTU2OX0.IceVAq_FDuO93xOFC954Vq35MzTVC_PjRR9YUr4oN0E";const sb=supabase.createClient(SB_URL,SB_KEY);
 const TOKC=new URLSearchParams(location.search).get("c");let eu="",pronto=false;const snap={};
 window.SYM_W=SYMD;window.SYM_B=SYMD;
-const COLS={demanda:()=>T,post:()=>POSTS,pedido:()=>PEDIDOS,evento:()=>EV};
-const CFG={tel:TEL,prod:PROD,tags:TAGS,tok:{}};
+const COLS={demanda:()=>T,post:()=>POSTS,pedido:()=>PEDIDOS,evento:()=>EV,orc:()=>ORC};
+const CFG={tel:TEL,prod:PROD,tags:TAGS,tok:{},port:{casamento:[]}};
 function serial(){const o={};for(const k in COLS)COLS[k]().forEach(x=>{if(x.id==null)x.id=Date.now()+Math.floor(Math.random()*999);o[k+":"+x.id]={tipo:k,dados:x}});for(const k in CFG)o["cfg:"+k]={tipo:"cfg",dados:{id:k,v:CFG[k]}};return o}
 let salvando=false;
 async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const cur=serial(),up=[],del=[];for(const k in cur){const j=JSON.stringify(cur[k].dados);if(snap[k]!==j)up.push([k,cur[k],j])}for(const k in snap)if(!cur[k])del.push(k);
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-09d";setInterval(async()=>{try{if(document.hidden)return;const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>location.reload(),1200)}}catch(e){}},120000);
+const APPV="2026-12-09f";setInterval(async()=>{try{if(document.hidden)return;const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>location.reload(),1200)}}catch(e){}},120000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
