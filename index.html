@@ -501,6 +501,7 @@ body.finmode:not(.tvmode){background:#e9f1ec}
 .igon{display:flex;align-items:center;gap:8px;font-weight:800}.igon i{width:10px;height:10px;border-radius:50%;background:#1fb45a;box-shadow:0 0 0 0 #1fb45a88;animation:igp 1.8s infinite}@keyframes igp{70%{box-shadow:0 0 0 10px #1fb45a00}100%{box-shadow:0 0 0 0 #1fb45a00}}
 .igoff{font-weight:700;color:#5b6070}.igerr{color:#b26b00!important;cursor:help}
 .igpas{padding-left:20px;line-height:1.55;font-size:14px}.igpas li{margin:6px 0}#igTok{width:100%;font-family:monospace;font-size:12px}
+.igman{margin-top:4px;font-size:13px;color:#5b6070}.igman summary{cursor:pointer}.igman textarea{margin:8px 0}
 </style></head><body>
 
 <style>
@@ -1558,7 +1559,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-11h";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-11j";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -2112,13 +2113,21 @@ function igBarra(){const b=$("#mlive");if(!b||!IGS.st)return;const c=IGS.st[metC
  b.innerHTML=`<span class="igon"><i></i>Ao vivo · @${esc(c.username||"")}</span><small>${pux?"atualizando…":u?"atualizado às "+new Date(u.em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · atualiza a cada 5 min":"conectado"}</small>${u&&u.erros&&u.erros.length?`<small class="igerr" title="${esc(u.erros.join("\n"))}">⚠ ${u.erros.length} métrica(s) indisponível(is)</small>`:""}<button class="btn cx" id="igUp" ${pux?"disabled":""}>↻ Atualizar agora</button><button class="btn cx" id="igDes" title="Desconectar">✕</button>`;
  $("#igUp").onclick=()=>igPuxar(metConta,metMes);$("#igDes").onclick=async()=>{if(!confirm("Desligar o Instagram de "+metConta+"? Os números já salvos continuam no app."))return;await igCall("desconectar",{conta:metConta});await igStatus(true);igBarra()}}
 function igConectar(conta){modal(`<div class="mh"><h2>Conectar o Instagram · ${esc(conta)}</h2><button class="close" data-x>✕</button></div>
- <ol class="igpas"><li><b>Aceite o convite de testador</b> no Instagram do cliente (uma vez só): Configurações › Apps e sites › Convites de testador › Aceitar "Ruah Metricas".</li>
- <li><b>Gere a chave de acesso:</b> abra o <a href="${META_TOK}" target="_blank" rel="noopener">painel do app na Meta ↗</a>, vá em <b>"2. Gerar tokens de acesso" › Adicionar conta</b>, entre com o Instagram do cliente e copie o token que aparecer.</li>
- <li><b>Cole aqui</b> e clique em Conectar. O app guarda a chave no servidor (ninguém vê depois) e renova sozinho.</li></ol>
- <textarea id="igTok" rows="3" placeholder="Cole o token aqui (começa com IG… ou EAA…)"></textarea><div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="igOk">Conectar</button></div>`);
- $("#igOk").onclick=async()=>{const t=$("#igTok").value.trim();if(t.length<20)return toast("Cole o token completo");$("#igOk").disabled=true;$("#igOk").textContent="Conectando…";const r=await igCall("conectar",{conta,token:t});if(!r.ok){$("#igOk").disabled=false;$("#igOk").textContent="Conectar";return toast("Não conectou: "+r.erro)}
-  $("#igTok").value="";fecharM();festa();toast("Instagram @"+r.username+" conectado ✓");const C=CFG.met.contas.find(c=>c.nome==conta);if(C&&!C.ig){C.ig=r.username;salvarJa()}await igStatus(true);igPuxar(conta,metMes)}}
-async function igIniciar(){const st=await igStatus();igBarra();const c=st[metConta];if(c){const u=IGS.ult[metConta];if(!u||Date.now()-u.em>5*6e4)igPuxar(metConta,metMes,true)}
+ <p class="tag" style="margin-top:0">Você vai para a tela da Meta, entra com a conta que administra o Instagram de <b>${esc(conta)}</b>, autoriza e volta sozinho para cá, já ligado. Não precisa copiar nada.</p>
+ <div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="igOk">Continuar para a Meta →</button></div>
+ <details class="igman"><summary>Tenho uma chave (token) para colar</summary><textarea id="igTok" rows="3" placeholder="Cole o token aqui"></textarea><button class="btn cx" id="igTokOk">Conectar com a chave</button></details>`);
+ $("#igOk").onclick=async()=>{$("#igOk").disabled=true;$("#igOk").textContent="Abrindo a Meta…";const C=CFG.met.contas.find(c=>c.nome==conta);const r=await igCall("iniciar",{conta,ig_hint:C&&C.ig_id||""});if(!r.ok||!r.url){$("#igOk").disabled=false;$("#igOk").textContent="Continuar para a Meta →";return toast("Não abriu: "+(r.erro||""))}location.href=r.url};
+ $("#igTokOk").onclick=async()=>{const t=$("#igTok").value.trim();if(t.length<20)return toast("Cole o token completo");const r=await igCall("conectar",{conta,token:t});if(!r.ok)return toast("Não conectou: "+r.erro);$("#igTok").value="";fecharM();festa();toast("Instagram @"+r.username+" conectado ✓");await igStatus(true);igPuxar(conta,metMes)}}
+function igRetorno(){const P=new URLSearchParams(location.search);const code=P.get("code"),st=P.get("state"),q=P.get("ig");
+ if(code&&st){try{sessionStorage.setItem("ra_igcode",JSON.stringify({code,st}))}catch(e){}history.replaceState(null,"",location.pathname+"#metricas");if(location.hash!="#metricas")location.hash="metricas";return}
+ if(P.get("error")){history.replaceState(null,"",location.pathname+"#metricas");setTimeout(()=>toast("Instagram: autorização cancelada"),800);return}
+ if(!q)return;history.replaceState(null,"",location.pathname+location.hash);
+ if(q.startsWith("ok:")){setTimeout(()=>{festa();toast("Instagram @"+q.slice(3)+" conectado ✓")},600);IGS.stEm=0}else toast("Instagram: "+q.replace(/^erro:/,"não conectou · "))}
+igRetorno();
+async function igTrocaPendente(){let p=null;try{p=JSON.parse(sessionStorage.getItem("ra_igcode")||"null")}catch(e){}if(!p)return;try{sessionStorage.removeItem("ra_igcode")}catch(e){}
+ const b=$("#mlive");if(b)b.innerHTML='<span class="igoff">Ligando o Instagram…</span>';const r=await igCall("trocar",{code:p.code,state:p.st});
+ if(!r.ok){toast("Instagram não conectou: "+r.erro);return}festa();toast("Instagram @"+r.username+" conectado ✓ · puxando os números…");if(r.conta)metConta=r.conta;IGS.stEm=0;await igStatus(true);igPuxar(metConta,metMes)}
+async function igIniciar(){await igTrocaPendente();const st=await igStatus();igBarra();const c=st[metConta];if(c){const u=IGS.ult[metConta];if(!u||Date.now()-u.em>5*6e4)igPuxar(metConta,metMes,true)}
  if(!IGS.timer)IGS.timer=setInterval(()=>{if(view!="metricas"||document.hidden||!IGS.st)return;if(IGS.st[metConta])igPuxar(metConta,metMes,true)},5*6e4)}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
