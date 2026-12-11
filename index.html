@@ -502,6 +502,53 @@ body.finmode:not(.tvmode){background:#e9f1ec}
 .igoff{font-weight:700;color:#5b6070}.igerr{color:#b26b00!important;cursor:help}
 .igpas{padding-left:20px;line-height:1.55;font-size:14px}.igpas li{margin:6px 0}#igTok{width:100%;font-family:monospace;font-size:12px}
 .igman{margin-top:4px;font-size:13px;color:#5b6070}.igman summary{cursor:pointer}.igman textarea{margin:8px 0}
+/* Publicar no Instagram */
+.pubg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.pubf{display:flex;flex-direction:column;gap:14px}
+.pubtipos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pubt{border:2px solid #ececf1;background:#fff;border-radius:16px;padding:12px 10px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px;transition:.15s}
+.pubt span{font-size:22px}.pubt b{font-size:14.5px}.pubt small{color:#6b7080;font-size:11.5px;line-height:1.3}
+.pubt:hover{border-color:#cfd2dc}.pubt.on{border-color:#151515;background:#151515;color:#fff}.pubt.on small{color:#c9cbd3}
+.pubdrop{border:2px dashed #cfd2dc;border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fafafc;transition:.15s}
+.pubdrop:hover,.pubdrop.on{border-color:var(--blue,#4a5be8);background:#f2f4ff}.pubdrop small{color:#6b7080}
+.pubdrop.mini{padding:10px;flex-direction:row;justify-content:center;gap:8px}.pubdrop.mini .pubdi,.pubdrop.mini small{display:none}
+.pubdi{width:42px;height:42px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:20px;font-weight:900;margin-bottom:4px}
+.publista{display:flex;flex-direction:column;gap:8px}.publista:empty{display:none}
+.pubit{display:flex;align-items:center;gap:10px;background:#f6f6f9;border-radius:14px;padding:8px}
+.pubit img,.pubit video{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#ddd;flex:none}
+.pubn{width:22px;height:22px;border-radius:50%;background:#151515;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.pubin{flex:1;min-width:0;display:flex;flex-direction:column}.pubin b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pubin small{color:#6b7080;font-size:12px}
+.pubib{display:flex;gap:4px}.pubib button{border:0;background:#fff;border-radius:9px;width:30px;height:30px;cursor:pointer;font-weight:800}.pubib button:disabled{opacity:.3;cursor:default}
+.publ{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px}.publ small{font-weight:500;color:#6b7080}
+.publ textarea,.publ input{font:inherit;font-weight:400;border:1.5px solid #e2e4ea;border-radius:12px;padding:10px 12px;resize:vertical;background:#fff}
+.publ textarea:focus,.publ input:focus{outline:none;border-color:#151515}
+.pubcnt{align-self:flex-end}.pubcnt.neg{color:#d33}
+.pubck{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.pubst{margin:0;background:#fff8d6;border-radius:12px;padding:10px 12px}
+.pubav{display:flex;flex-direction:column;gap:4px}.pubav:empty{display:none}.pubav div{background:#fff4e5;color:#8a4b00;border-radius:10px;padding:8px 10px;font-size:13px}
+.pubacts{display:flex;gap:8px;justify-content:flex-end}.pubacts .btn.pri{min-width:220px}.pubacts .btn.pri:disabled{opacity:.55;cursor:not-allowed}
+.pubspin{display:inline-block;width:13px;height:13px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:pubsp .8s linear infinite}@keyframes pubsp{to{transform:rotate(360deg)}}
+.pubside{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+.pubcel{background:#fff;border-radius:26px;padding:12px 0 14px;box-shadow:0 10px 30px #0000000f;border:8px solid #151515;overflow:hidden}
+.pubtop{display:flex;align-items:center;gap:8px;padding:0 12px 10px;font-size:13.5px}.pubtop small{color:#888}
+.pubavt img,.pubavt span{border-radius:50%}
+.pubm{position:relative;background:#eef0f4}.pubm.q{aspect-ratio:4/5}.pubm img,.pubm video{width:100%;height:100%;object-fit:cover;display:block}
+.pubvz{height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;color:#9aa0ad}.pubvz small{font-size:12px;margin-top:6px}
+.pubcc{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-size:11.5px;border-radius:99px;padding:3px 8px}
+.pubar{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:#fffd;cursor:pointer;font-weight:900}.pubar.l{left:8px}.pubar.r{right:8px}
+.pubdots{display:flex;justify-content:center;gap:4px;padding-top:8px}.pubdots i{width:6px;height:6px;border-radius:50%;background:#d0d3da}.pubdots i.on{background:#4a5be8}
+.pubacz{padding:8px 14px 4px;font-size:17px;display:flex;gap:4px}.pubacz span{margin-left:auto}
+.publeg{padding:0 14px;font-size:13px;line-height:1.45;max-height:110px;overflow:auto}.publeg i{color:#2b4fa8;font-style:normal}
+.pubcel.v{padding:0}.pubcel.v .pubm{aspect-ratio:9/16;max-height:520px}.pubcel.v .pubtop{position:absolute;top:0;left:0;right:0;padding:12px;color:#fff;background:linear-gradient(#0008,#0000)}
+.pubrl{position:absolute;left:0;right:0;bottom:0;padding:14px 12px;color:#fff;font-size:12.5px;line-height:1.4;background:linear-gradient(#0000,#000a);max-height:40%;overflow:hidden}.pubrl i{color:#fff;font-style:normal;font-weight:700}
+.pubh{padding:14px}.pubhh{display:flex;align-items:center;justify-content:space-between}.pubhh h3{margin:0;font-size:15px}.pubhh .btn{padding:5px 10px}
+.pubhi{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #f0f0f4}.pubhi:first-child{border-top:0}
+.pubhi>div:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pubhi b{font-size:13.5px}.pubhi small{color:#6b7080;font-size:12px;overflow:hidden;text-overflow:ellipsis}.pubhi small.neg{color:#c33}
+.pubhic{font-size:20px}.pubhs{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px}.pubhs .btn{padding:3px 8px;font-size:11.5px}
+.pubbd{border-radius:99px;padding:2px 8px;font-weight:800;font-size:11px}.pubbd.ok{background:#dcf5e5;color:#157a3b}.pubbd.pend{background:#fff1cc;color:#8a6200}.pubbd.err{background:#ffe0e0;color:#b32020}
+.pubcf{display:flex;flex-direction:column;gap:6px;background:#f6f6f9;border-radius:14px;padding:12px 14px;margin-bottom:10px}.pubcf div{display:flex;gap:10px}.pubcf span{width:96px;color:#6b7080;flex:none}
+.pubvaz{text-align:center;padding:40px 20px}.pubico{font-size:40px}
+@media(max-width:900px){.pubg{grid-template-columns:1fr}.pubside{position:static}.pubtipos{grid-template-columns:1fr 1fr}.pubcel{max-width:360px;margin:0 auto;width:100%}.pubacts .btn.pri{flex:1;min-width:0}}
 </style></head><body>
 
 <style>
@@ -1559,7 +1606,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-11j";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-11k";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -1698,7 +1745,7 @@ const FTYPES={
  cliente:{t:"Clientes",ic:"👥",cor:"var(--sky)",f:[["nome","Cliente","text"],["contato","WhatsApp","text"],["servico","Serviço","text"],["valor","Valor mensal","money"],["dia","Vence dia","day"],["inicio","Desde","month"],["ativo","Ativo","check"]]},
  fixo:{t:"Custos fixos",ic:"🏠",cor:"var(--peach)",f:[["nome","Custo","text"],["categoria","Categoria","sel:Aluguel|Energia|Internet|Água|Equipe|Impostos|Contador|Equipamento|Outros"],["valor","Valor","money"],["dia","Vence dia","day"],["ativo","Ativo","check"]]},
  software:{t:"Softwares",ic:"💻",cor:"var(--lav)",f:[["nome","Software / IA","text"],["valor","Valor","money"],["ciclo","Ciclo","sel:Mensal|Anual"],["dia","Cobra dia","day"],["ativo","Ativo","check"]]},
- extra:{t:"Gastos extras",ic:"🧾",cor:"var(--pink)",mes:true,f:[["data","Data","date"],["desc","Descrição","text"],["categoria","Categoria","sel:Studio|Limpeza|Insumos para clientes|Café e copa|Transporte|Equipamento|Alimentação|Outros"],["valor","Valor","money"]]},
+ extra:{t:"Gastos extras",ic:"🧾",cor:"var(--pink)",mes:true,f:[["data","Data","date"],["desc","Descrição","text"],["categoria","Categoria","sel:Studio|Limpeza|Insumos para clientes|Café e copa|Transporte|Equipamento|Alimentação|Comissão|Outros"],["valor","Valor","money"]]},
  entrada:{t:"Clientes avulsos",ic:"🙋",cor:"var(--mint)",mes:true,mk:"venc",f:[["nome","Cliente","text"],["empresa","Empresa","text"],["contato","WhatsApp","text"],["desc","Serviço","text"],["data","Data do serviço","date"],["valor","Valor","money"],["venc","Vence em","date"]]}};
 /* clientes avulsos viram cobrança, sem entrar na lista de clientes fixos */
 const avNome=x=>x.nome||x.cliente||"";
@@ -2035,7 +2082,7 @@ const metSnap=(c,m)=>MET.find(x=>x.conta==c&&x.mes==m);
 const metPadrao=()=>{const h=hojeISO().slice(0,7);const ms=MET.filter(x=>x.conta==metConta).map(x=>x.mes).sort();return h};
 function engaj(s){return s&&+s.alcance?(+s.interacoes||0)/(+s.alcance)*100:null}
 function Metricas(){const m=$("#main");m.className="wrap metw";if(!metMes)metMes=metPadrao();const C=CFG.met.contas;if(!C.some(c=>c.nome==metConta))metConta=C[0].nome;const ct=C.find(c=>c.nome==metConta);
- const A=[["painel","Painel","📈"],["posts","Backup de posts","🗂"],["agentes","Agentes","🤖"]];
+ const A=[["painel","Painel","📈"],["publicar","Publicar","📤"],["posts","Backup de posts","🗂"],["agentes","Agentes","🤖"]];
  m.innerHTML=`<div class="mhead"><div class="mcts">${C.map(c=>`<button class="mct ${c.nome==metConta?"on":""}" data-ct="${esc(c.nome)}">${logo(c.nome,22)}<span><b>${esc(c.nome)}</b><small>${c.ig?"@"+esc(c.ig):"definir @"}</small></span></button>`).join("")}<button class="mct add" id="mAddC">+ conta</button></div>
  <div class="fmes mmes"><button class="fmb" id="mA">‹</button><b>${nomeMes(metMes)}</b><button class="fmb" id="mP">›</button></div></div>
  <div id="mlive" class="mlive"><span class="igoff">Verificando conexão com o Instagram…</span></div>
@@ -2045,7 +2092,7 @@ function Metricas(){const m=$("#main");m.className="wrap metw";if(!metMes)metMes
  $("#mA").onclick=()=>{metMes=mesMais(metMes,-1);Metricas()};$("#mP").onclick=()=>{metMes=mesMais(metMes,1);Metricas()};
  $("#mAddC").onclick=()=>{const n=prompt("Nome do cliente (igual ao do app, ex.: GT Urbanismo):");if(!n)return;const ig=(prompt("@ do Instagram (sem @):")||"").replace("@","").trim();C.push({nome:n.trim(),ig});metConta=n.trim();salvarJa();Metricas()};
  $("#mLan").onclick=()=>metLancar();$("#mRel").onclick=()=>metRelatorio();
- ({painel:mPainel,posts:mPosts,agentes:mAgentes}[metAba]||mPainel)($("#mbody"),ct);igIniciar().catch(()=>{})}
+ ({painel:mPainel,publicar:mPublicar,posts:mPosts,agentes:mAgentes}[metAba]||mPainel)($("#mbody"),ct);igIniciar().catch(()=>{})}
 function mPainel(B,ct){const s=metSnap(metConta,metMes),p=metSnap(metConta,mesMais(metMes,-1));
  if(!ct.ig){B.innerHTML=`<div class="cvaz"><b>Qual é o @ do Instagram da ${esc(metConta)}?</b><br><input id="mIg" placeholder="usuario" style="max-width:260px;margin:10px auto;display:block"><button class="btn pri" id="mIgOk">Salvar</button></div>`;$("#mIgOk").onclick=()=>{ct.ig=$("#mIg").value.replace("@","").trim();salvarJa();Metricas()};return}
  const dl=(k)=>{if(!s||!p||s[k]==null||p[k]==null||!+p[k])return"";const d=(s[k]-p[k])/p[k]*100;return `<em class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${Math.abs(d).toFixed(0)}%</em>`};
@@ -2106,7 +2153,7 @@ async function igCall(acao,b){const {data,error}=await sb.functions.invoke(IG_FN
 async function igStatus(f){if(!f&&IGS.st&&Date.now()-IGS.stEm<6e4)return IGS.st;const r=await igCall("status");if(r.ok){IGS.st={};(r.contas||[]).forEach(c=>IGS.st[c.conta]=c);IGS.stEm=Date.now()}return IGS.st||{}}
 function igAplicar(conta,mes,r){let o=metSnap(conta,mes);if(!o){o={id:conta+"|"+mes,conta,mes};MET.push(o)}for(const k in r.snap){if(r.snap[k]!=null)o[k]=r.snap[k]}o.fonte="instagram";o.atual=r.em;
  (r.posts||[]).forEach(p=>{let x=MPOST.find(y=>y.link==p.link);if(!x){x={id:Date.now()+Math.floor(Math.random()*99999),conta,link:p.link};MPOST.push(x)}Object.assign(x,p,{conta,atual:r.em})});salvarJa()}
-async function igPuxar(conta,mes,quieto){if(IGS.puxando[conta])return;IGS.puxando[conta]=true;igBarra();try{const r=await igCall("dados",{conta,mes});if(r.ok){igAplicar(conta,mes,r);IGS.ult[conta]={em:Date.now(),erros:r.erros||[]};if(view=="metricas"&&metConta==conta)Metricas()}else if(!quieto)toast("Instagram: "+r.erro)}finally{IGS.puxando[conta]=false;igBarra()}}
+async function igPuxar(conta,mes,quieto){if(IGS.puxando[conta])return;IGS.puxando[conta]=true;igBarra();try{const r=await igCall("dados",{conta,mes});if(r.ok){igAplicar(conta,mes,r);IGS.ult[conta]={em:Date.now(),erros:r.erros||[]};if(view=="metricas"&&metConta==conta&&metAba!="publicar")Metricas()}else if(!quieto)toast("Instagram: "+r.erro)}finally{IGS.puxando[conta]=false;igBarra()}}
 function igBarra(){const b=$("#mlive");if(!b||!IGS.st)return;const c=IGS.st[metConta];
  if(!c){b.innerHTML=`<span class="igoff">⚪ ${esc(metConta)} ainda não está ligado ao Instagram</span><button class="btn pri" id="igCon">🔗 Conectar Instagram</button>`;$("#igCon").onclick=()=>igConectar(metConta);return}
  const u=IGS.ult[metConta],pux=IGS.puxando[metConta];
@@ -2129,6 +2176,119 @@ async function igTrocaPendente(){let p=null;try{p=JSON.parse(sessionStorage.getI
  if(!r.ok){toast("Instagram não conectou: "+r.erro);return}festa();toast("Instagram @"+r.username+" conectado ✓ · puxando os números…");if(r.conta)metConta=r.conta;IGS.stEm=0;await igStatus(true);igPuxar(metConta,metMes)}
 async function igIniciar(){await igTrocaPendente();const st=await igStatus();igBarra();const c=st[metConta];if(c){const u=IGS.ult[metConta];if(!u||Date.now()-u.em>5*6e4)igPuxar(metConta,metMes,true)}
  if(!IGS.timer)IGS.timer=setInterval(()=>{if(view!="metricas"||document.hidden||!IGS.st)return;if(IGS.st[metConta])igPuxar(metConta,metMes,true)},5*6e4)}
+
+/* ===== Publicar no Instagram direto do app (Feed, Carrossel, Reels, Stories) ===== */
+const PUB={tipo:"FEED",itens:[],legenda:"",colab:"",noFeed:true,capa:null,enviando:false,etapa:"",hist:null,histConta:""};
+const PUB_T={
+ FEED:{l:"Feed",ic:"🖼",d:"1 foto (ou 1 vídeo, que entra como Reels)",max:1,aceita:"image/*,video/mp4,video/quicktime"},
+ CARROSSEL:{l:"Carrossel",ic:"🎞",d:"2 a 10 fotos ou vídeos",max:10,aceita:"image/*,video/mp4,video/quicktime"},
+ REELS:{l:"Reels",ic:"🎬",d:"1 vídeo vertical 9:16, de 3 s a 15 min",max:1,aceita:"video/mp4,video/quicktime"},
+ STORIES:{l:"Stories",ic:"⭕",d:"1 foto ou vídeo vertical 9:16 (vídeo até 60 s)",max:1,aceita:"image/*,video/mp4,video/quicktime"}};
+const PUB_MB=50;
+function pubSlug(t){return String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"-").toLowerCase()}
+function pubLimpar(){PUB.itens.forEach(i=>{try{URL.revokeObjectURL(i.prev)}catch(e){}});PUB.itens=[];PUB.legenda="";PUB.colab="";PUB.capa=null;PUB.noFeed=true}
+function pubLerVideo(f){return new Promise(r=>{const v=document.createElement("video");v.preload="metadata";v.muted=true;v.onloadedmetadata=()=>r({dur:v.duration||0,w:v.videoWidth,h:v.videoHeight});v.onerror=()=>r({dur:0,w:0,h:0});v.src=URL.createObjectURL(f)})}
+function pubLerImg(f){return new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(f)})}
+async function pubAdd(files){const T=PUB_T[PUB.tipo];for(const f of files){if(PUB.itens.length>=T.max){toast(`${T.l}: no máximo ${T.max} arquivo${T.max>1?"s":""}`);break}
+  const video=/^video\//.test(f.type);if(!video&&!/^image\//.test(f.type)){toast(f.name+": formato não aceito");continue}
+  if(PUB.tipo=="REELS"&&!video){toast("Reels precisa de vídeo");continue}
+  const it={id:Math.random().toString(36).slice(2),f,video,prev:URL.createObjectURL(f),nome:f.name,mb:f.size/1048576};
+  if(video){const m=await pubLerVideo(f);Object.assign(it,m)}else{try{const im=await pubLerImg(f);it.w=im.naturalWidth;it.h=im.naturalHeight}catch(e){toast(f.name+": não abriu");continue}}
+  PUB.itens.push(it)}pubDesenhar()}
+function pubAvisos(){const A=[],t=PUB.tipo,I=PUB.itens;
+ if(t=="CARROSSEL"&&I.length==1)A.push("Carrossel precisa de pelo menos 2 itens.");
+ I.forEach((i,n)=>{const q=`${I.length>1?"Item "+(n+1)+": ":""}`;
+  if(i.video&&i.mb>PUB_MB)A.push(q+`vídeo com ${i.mb.toFixed(0)} MB. O limite aqui é ${PUB_MB} MB; exporte mais leve (1080p, H.264).`);
+  if(i.video&&t=="REELS"&&i.dur&&(i.dur<3||i.dur>900))A.push(q+"Reels precisa ter entre 3 s e 15 min.");
+  if(i.video&&t=="STORIES"&&i.dur>60)A.push(q+"vídeo de Stories precisa ter até 60 s.");
+  if(i.video&&t=="CARROSSEL"&&i.dur>60)A.push(q+"vídeo de carrossel precisa ter até 60 s.");
+  if(!i.video&&(t=="FEED"||t=="CARROSSEL")){const r=i.w/i.h;if(r<0.8)A.push(q+"foto mais alta que 4:5; o app corta o excesso no centro.");if(r>1.91)A.push(q+"foto muito larga; o app corta as laterais.")}});
+ if(PUB.legenda.length>2200)A.push("Legenda passou de 2.200 caracteres.");
+ if((PUB.legenda.match(/#[^\s#]+/g)||[]).length>30)A.push("Mais de 30 hashtags: o Instagram recusa.");
+ return A}
+function pubPronto(){const t=PUB.tipo,I=PUB.itens;if(!I.length)return false;if(t=="CARROSSEL"&&I.length<2)return false;if(t=="REELS"&&!I[0].video)return false;
+ return !pubAvisos().some(a=>/limite|precisa|recusa|passou/.test(a))}
+function mPublicar(B,ct){const st=IGS.st||{},c=st[metConta];
+ if(PUB.histConta!=metConta){PUB.hist=null;PUB.histConta=metConta}
+ if(!c){B.innerHTML=`<div class="box pubvaz"><div class="pubico">📤</div><h3>Ligue o Instagram de ${esc(metConta)} para publicar daqui</h3><p class="tag">Depois de ligado, você posta Feed, Carrossel, Reels e Stories direto do app.</p><button class="btn pri" id="pubCon">🔗 Conectar Instagram</button></div>`;$("#pubCon").onclick=()=>igConectar(metConta);return}
+ B.innerHTML=`<div class="pubg"><div class="box pubf">
+  <div class="pubtipos">${Object.entries(PUB_T).map(([k,v])=>`<button class="pubt ${k==PUB.tipo?"on":""}" data-pt="${k}"><span>${v.ic}</span><b>${v.l}</b><small>${v.d}</small></button>`).join("")}</div>
+  <div id="pubDrop" class="pubdrop"><input type="file" id="pubIn" accept="${PUB_T[PUB.tipo].aceita}" ${PUB_T[PUB.tipo].max>1?"multiple":""} hidden><div class="pubdi">⬆</div><b>Arraste aqui ou clique para escolher</b><small>${PUB.tipo=="CARROSSEL"?"Escolha vários de uma vez · a ordem pode ser mudada abaixo":"Foto em JPG/PNG · vídeo em MP4/MOV até "+PUB_MB+" MB"}</small></div>
+  <div id="pubLista" class="publista"></div>
+  ${PUB.tipo!="STORIES"?`<label class="publ">Legenda<textarea id="pubLeg" rows="6" placeholder="Escreva a legenda… (emojis, quebras de linha e #hashtags valem)">${esc(PUB.legenda)}</textarea><small id="pubCnt" class="pubcnt"></small></label>
+  <label class="publ">Colaborador <small>(opcional · @ de quem divide o post)</small><input id="pubColab" placeholder="ex.: @ruah.comp" value="${esc(PUB.colab)}"></label>`:`<p class="tag pubst">Stories pela API não levam legenda nem figurinhas: publique a arte já pronta.</p>`}
+  ${PUB.tipo=="REELS"?`<label class="pubck"><input type="checkbox" id="pubNoFeed" ${PUB.noFeed?"checked":""}> Mostrar o Reels também no feed</label>
+  <label class="publ">Capa do Reels <small>(opcional · imagem)</small><input type="file" id="pubCapa" accept="image/*"></label>`:""}
+  <div id="pubAv" class="pubav"></div>
+  <div class="pubacts"><button class="btn cx" id="pubZera">Limpar</button><button class="btn pri" id="pubGo">Publicar agora no @${esc(c.username||"")}</button></div>
+ </div>
+ <div class="pubside"><div class="pubcel" id="pubCel"></div><div class="box pubh"><div class="pubhh"><h3>Publicados pelo app</h3><button class="btn cx" id="pubHUp">↻</button></div><div id="pubHist"><p class="tag">Carregando…</p></div></div></div></div>`;
+ B.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{if(PUB.enviando)return;const n=b.dataset.pt;if(n==PUB.tipo)return;const T=PUB_T[n];
+  if(PUB.itens.length>T.max||(n=="REELS"&&PUB.itens.some(i=>!i.video))){if(PUB.itens.length&&!confirm("Os arquivos escolhidos não servem para "+T.l+". Limpar e trocar?"))return;PUB.itens.forEach(i=>{try{URL.revokeObjectURL(i.prev)}catch(e){}});PUB.itens=[]}
+  PUB.tipo=n;Metricas()});
+ const dz=$("#pubDrop"),inp=$("#pubIn");dz.onclick=()=>inp.click();inp.onchange=()=>{pubAdd([...inp.files]);inp.value=""};
+ dz.ondragover=e=>{e.preventDefault();dz.classList.add("on")};dz.ondragleave=()=>dz.classList.remove("on");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");pubAdd([...e.dataTransfer.files])};
+ const lg=$("#pubLeg");if(lg)lg.oninput=()=>{PUB.legenda=lg.value;pubCont();pubCel();pubAvis()};
+ const cb=$("#pubColab");if(cb)cb.oninput=()=>PUB.colab=cb.value;
+ const nf=$("#pubNoFeed");if(nf)nf.onchange=()=>PUB.noFeed=nf.checked;
+ const cp=$("#pubCapa");if(cp)cp.onchange=()=>{PUB.capa=cp.files[0]||null};
+ $("#pubZera").onclick=()=>{if(PUB.enviando)return;pubLimpar();Metricas()};
+ $("#pubGo").onclick=()=>pubConfirmar(c);$("#pubHUp").onclick=()=>pubHistorico(true);
+ pubDesenhar();pubHistorico()}
+function pubCont(){const e=$("#pubCnt");if(!e)return;const n=PUB.legenda.length,h=(PUB.legenda.match(/#[^\s#]+/g)||[]).length;e.textContent=`${n.toLocaleString("pt-BR")}/2.200 caracteres · ${h}/30 hashtags`;e.classList.toggle("neg",n>2200||h>30)}
+function pubAvis(){const e=$("#pubAv");if(!e)return;const A=pubAvisos();e.innerHTML=A.map(a=>`<div>⚠ ${esc(a)}</div>`).join("");const g=$("#pubGo");if(g)g.disabled=PUB.enviando||!pubPronto()}
+function pubDesenhar(){const L=$("#pubLista");if(!L)return;const I=PUB.itens;
+ L.innerHTML=I.map((i,n)=>`<div class="pubit"><span class="pubn">${n+1}</span>${i.video?`<video src="${i.prev}" muted></video>`:`<img src="${i.prev}" alt="">`}<div class="pubin"><b>${esc(i.nome)}</b><small>${i.video?"Vídeo · "+(i.dur?Math.round(i.dur)+" s · ":""):"Foto · "}${i.w&&i.h?i.w+"×"+i.h+" · ":""}${i.mb.toFixed(1)} MB</small></div><div class="pubib">${I.length>1?`<button data-up="${n}" ${n==0?"disabled":""} title="Subir">↑</button><button data-dn="${n}" ${n==I.length-1?"disabled":""} title="Descer">↓</button>`:""}<button data-rm="${n}" title="Tirar">✕</button></div></div>`).join("");
+ L.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{const n=+b.dataset.up;[I[n-1],I[n]]=[I[n],I[n-1]];pubDesenhar()});
+ L.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{const n=+b.dataset.dn;[I[n+1],I[n]]=[I[n],I[n+1]];pubDesenhar()});
+ L.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const n=+b.dataset.rm;try{URL.revokeObjectURL(I[n].prev)}catch(e){}I.splice(n,1);pubDesenhar()});
+ const dz=$("#pubDrop");if(dz)dz.classList.toggle("mini",I.length>=PUB_T[PUB.tipo].max);
+ pubCont();pubCel();pubAvis()}
+let pubSlide=0;
+function pubCel(){const C=$("#pubCel");if(!C)return;const st=IGS.st||{},c=st[metConta]||{},u=c.username||"",I=PUB.itens,t=PUB.tipo;if(pubSlide>=I.length)pubSlide=0;const i=I[pubSlide];
+ const med=i?(i.video?`<video src="${i.prev}" muted loop autoplay playsinline></video>`:`<img src="${i.prev}" alt="">`):`<div class="pubvz">${PUB_T[t].ic}<small>a prévia aparece aqui</small></div>`;
+ const leg=esc(PUB.legenda).replace(/(#[^\s#<]+)/g,'<i>$1</i>').replace(/\n/g,"<br>");
+ if(t=="STORIES"||t=="REELS"){C.className="pubcel v";C.innerHTML=`<div class="pubm">${med}<div class="pubtop"><span class="pubavt">${logo(metConta,24)}</span><b>${esc(u)}</b>${t=="REELS"?"<small>· Reels</small>":""}</div>${t=="REELS"&&PUB.legenda?`<div class="pubrl"><b>${esc(u)}</b> ${leg}</div>`:""}</div>`;return}
+ C.className="pubcel";C.innerHTML=`<div class="pubtop"><span class="pubavt">${logo(metConta,26)}</span><b>${esc(u)}</b></div><div class="pubm q">${med}${I.length>1?`<span class="pubcc">${pubSlide+1}/${I.length}</span><button class="pubar l" id="pubL">‹</button><button class="pubar r" id="pubR">›</button>`:""}</div>
+  ${I.length>1?`<div class="pubdots">${I.map((x,n)=>`<i class="${n==pubSlide?"on":""}"></i>`).join("")}</div>`:""}<div class="pubacz">♡ &nbsp;💬 &nbsp;➤<span>🔖</span></div><div class="publeg">${PUB.legenda?`<b>${esc(u)}</b> ${leg}`:'<span class="tag">a legenda aparece aqui</span>'}</div>`;
+ const l=$("#pubL"),r=$("#pubR");if(l)l.onclick=()=>{pubSlide=(pubSlide-1+I.length)%I.length;pubCel()};if(r)r.onclick=()=>{pubSlide=(pubSlide+1)%I.length;pubCel()}}
+/* prepara a foto: JPEG (o Instagram só aceita JPEG pela API), proporção dentro do permitido */
+async function pubJpeg(it,alvo){const im=await pubLerImg(it.f);let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0,sw=w,sh=h;
+ if(alvo){const r=w/h;if(r>alvo){sw=Math.round(h*alvo);sx=Math.round((w-sw)/2)}else if(r<alvo){sh=Math.round(w/alvo);sy=Math.round((h-sh)/2)}}
+ const maxW=1440,esc_=Math.min(1,maxW/sw),cw=Math.round(sw*esc_),ch=Math.round(sh*esc_);const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cw,ch);g.imageSmoothingQuality="high";g.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);
+ return await new Promise(r=>cv.toBlob(r,"image/jpeg",0.92))}
+function pubAlvo(){const t=PUB.tipo;if(t=="STORIES"||t=="REELS")return null;const fotos=PUB.itens.filter(i=>!i.video);if(!fotos.length)return null;
+ const cl=r=>Math.min(1.91,Math.max(0.8,r));if(t=="CARROSSEL"){const p=PUB.itens[0];return cl(p.w/p.h)}return null}
+function pubConfirmar(c){if(PUB.enviando||!pubPronto())return;const T=PUB_T[PUB.tipo];
+ modal(`<div class="mh"><h2>Publicar agora?</h2><button class="close" data-x>✕</button></div>
+ <div class="pubcf"><div><span>Conta</span><b>@${esc(c.username||metConta)}</b></div><div><span>Formato</span><b>${T.ic} ${T.l}${PUB.tipo=="REELS"&&PUB.noFeed?" (também no feed)":""}</b></div><div><span>Arquivos</span><b>${PUB.itens.length}</b></div>${PUB.tipo!="STORIES"?`<div><span>Legenda</span><b>${PUB.legenda?esc(PUB.legenda.slice(0,90))+(PUB.legenda.length>90?"…":""):"sem legenda"}</b></div>`:""}${PUB.colab?`<div><span>Colaborador</span><b>${esc(PUB.colab)}</b></div>`:""}</div>
+ <p class="tag">Vai direto para o Instagram, aberto ao público. Depois de publicado, só dá para apagar pelo próprio Instagram.</p>
+ <div class="mf"><button class="btn cx" data-x>Voltar</button><button class="btn pri" id="pubSim">Sim, publicar</button></div>`);
+ $("#pubSim").onclick=()=>{fecharM();pubEnviar(c)}}
+function pubProg(et,pct){PUB.etapa=et;const g=$("#pubGo");if(g){g.disabled=true;g.innerHTML=`<span class="pubspin"></span>${esc(et)}${pct!=null?" · "+pct+"%":""}`}}
+async function pubEnviar(c){if(PUB.enviando)return;PUB.enviando=true;const conta=metConta,base=pubSlug(conta)+"/"+Date.now();const midias=[];const enviados=[];
+ try{const alvo=pubAlvo();const I=PUB.itens.slice();
+  for(let n=0;n<I.length;n++){const it=I[n];pubProg(`Preparando e enviando ${n+1} de ${I.length}`,Math.round(n/I.length*100));
+   let blob=it.f,ext=(it.f.name.split(".").pop()||"mp4").toLowerCase(),ctp=it.f.type;
+   if(!it.video){blob=await pubJpeg(it,PUB.tipo=="FEED"?Math.min(1.91,Math.max(0.8,it.w/it.h)):alvo);ext="jpg";ctp="image/jpeg"}
+   const path=`${base}-${n+1}.${ext}`;const {error}=await sb.storage.from("insta-pub").upload(path,blob,{contentType:ctp,upsert:false});
+   if(error)throw new Error("não consegui enviar o arquivo "+(n+1)+": "+error.message);enviados.push(path);
+   midias.push({url:sb.storage.from("insta-pub").getPublicUrl(path).data.publicUrl,path,video:!!it.video})}
+  if(PUB.tipo=="REELS"&&PUB.capa){const cb=await pubJpeg({f:PUB.capa},null);const path=`${base}-capa.jpg`;const {error}=await sb.storage.from("insta-pub").upload(path,cb,{contentType:"image/jpeg"});if(!error){enviados.push(path);midias[0].capa=sb.storage.from("insta-pub").getPublicUrl(path).data.publicUrl;midias[0].capa_path=path}}
+  pubProg(I.some(i=>i.video)?"O Instagram está processando o vídeo…":"Publicando no Instagram…");
+  let r=await igCall("publicar",{conta,tipo:PUB.tipo,midias,legenda:PUB.tipo=="STORIES"?"":PUB.legenda,colab:PUB.colab,no_feed:PUB.noFeed,por:eu});
+  let voltas=0;while(r.ok&&r.status=="processando"&&voltas<12){voltas++;pubProg("O Instagram ainda está processando o vídeo…");r=await igCall("pub_status",{id:r.id})}
+  if(!r.ok)throw new Error(r.erro||"o Instagram recusou");
+  if(r.status=="publicado"){festa();pubLimpar();toast("Publicado no Instagram ✓");pubSucesso(r)}
+  else toast("Enviado. O Instagram ainda está processando; acompanhe em “Publicados pelo app”.");
+ }catch(e){toast("Não publicou: "+e.message);if(enviados.length)sb.storage.from("insta-pub").remove(enviados).catch(()=>{})}
+ finally{PUB.enviando=false;PUB.etapa="";PUB.hist=null;if(view=="metricas"&&metAba=="publicar"&&metConta==conta)Metricas();else pubHistorico(true)}}
+function pubSucesso(r){modal(`<div class="mh"><h2>Publicado ✓</h2><button class="close" data-x>✕</button></div><p>O post já está no Instagram.</p><div class="mf">${r.permalink?`<a class="btn pri" href="${esc(r.permalink)}" target="_blank" rel="noopener">Ver no Instagram ↗</a>`:""}<button class="btn cx" data-x>Fechar</button></div>`)}
+async function pubHistorico(forca){const H=$("#pubHist");if(!H)return;if(!PUB.hist||forca){const r=await igCall("publicacoes",{conta:metConta});PUB.hist=r.ok?r.pubs||[]:[];if(!r.ok){H.innerHTML=`<p class="tag">Não carregou: ${esc(r.erro||"")}</p>`;return}}
+ const L=PUB.hist;if(!$("#pubHist"))return;
+ $("#pubHist").innerHTML=L.length?L.map(p=>{const T=PUB_T[p.tipo]||{ic:"•",l:p.tipo};const s={publicado:["ok","Publicado"],processando:["pend","Processando"],criando:["pend","Enviando"],erro:["err","Erro"]}[p.status]||["pend",p.status];
+  return`<div class="pubhi"><span class="pubhic">${T.ic}</span><div><b>${T.l}${p.midias>1?" · "+p.midias+" itens":""}</b><small>${esc((p.legenda||"").slice(0,70))||"sem legenda"}</small><small>${fmtq(p.publicado||p.criado)}${p.por?" · "+esc(p.por):""}</small>${p.status=="erro"&&p.erro?`<small class="neg">${esc(p.erro)}</small>`:""}</div><div class="pubhs"><span class="pubbd ${s[0]}">${s[1]}</span>${p.permalink?`<a href="${esc(p.permalink)}" target="_blank" rel="noopener">ver ↗</a>`:""}${p.status=="processando"||p.status=="criando"?`<button class="btn cx" data-ver="${p.id}">verificar</button>`:""}</div></div>`}).join(""):`<p class="tag">Nada publicado pelo app ainda.</p>`;
+ $("#pubHist").querySelectorAll("[data-ver]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="…";const r=await igCall("pub_status",{id:b.dataset.ver});if(!r.ok)toast("Instagram: "+r.erro);else if(r.status=="publicado"){festa();toast("Publicado ✓")}pubHistorico(true)})}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
