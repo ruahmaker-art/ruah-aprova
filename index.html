@@ -826,6 +826,30 @@ label.drop{transition:all .15s}
 .pxqr{width:150px;margin:10px auto 6px}.pxqr svg{width:100%;height:auto;display:block}.pxcard em{font-style:normal;font-size:10.5px;color:#8a8f9e}
 .pxbub{background:#d9fdd3;border-radius:12px 0 12px 12px;padding:9px 11px 18px;font-size:13px;line-height:1.45;color:#111b21;max-width:88%;word-break:break-word;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}.pxbub i{position:absolute;right:8px;bottom:3px;font-style:normal;font-size:10px;color:#53bdeb}
 .pxvz{align-self:center;margin:auto;color:#6b655b;font-size:13px;text-align:center;max-width:240px}
+/* barra de abas do Financeiro: no computador quebra em linhas (sem rolar), no celular rola suave */
+@media(min-width:900px){.fnav{flex-wrap:wrap;overflow:visible!important;padding-bottom:12px}}
+@media(max-width:899px){.fnav{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:none}}
+.fnav button{transform:none}.fnav button:hover{transform:translateY(-1px)}
+.gltipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.gltipos{grid-template-columns:1fr}}
+.gltipos button{border:1px solid #e8eaf0;background:#fff;border-radius:18px;padding:18px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}.gltipos button:hover{border-color:#16181d;box-shadow:0 10px 24px rgba(20,30,80,.08)}
+.gltipos span{width:42px;height:42px;border-radius:12px;background:#eef1fd;color:#2541d4;display:flex;align-items:center;justify-content:center;font-size:20px}.gltipos button:last-child span{background:#fff6dc;color:#8a5a00}.gltipos b{font-size:16px}.gltipos small{color:#6b7180;font-size:12.5px;line-height:1.45}
+.gldr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.gldr>div{flex:1;min-width:220px}.gldr small{display:block;color:#6b7180;font-size:12px}
+.gl-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:20px;backdrop-filter:blur(4px)}
+.gl.ent .gl-t{aspect-ratio:3/4}.gl.ent .gl-t.on{box-shadow:0 0 0 3px #ff4d6d}.gl.ent .gl-t.on .gl-h{background:#ff4d6d;color:#fff}
+.gl-ba a.gl-b1{text-decoration:none;display:inline-flex;align-items:center}
+a.glb-h{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* CRM · caixa de entrada */
+.cxin{background:#fff;border:1px solid #e8eaf0;border-radius:22px;padding:18px;margin:14px 0}
+.cxin-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}.cxin-h h2{margin:0 0 4px}.cxin-h .tag{max-width:560px;margin:0}
+.cxin-k{display:flex;gap:8px}.cxin-k>div{background:#f6f7fb;border-radius:14px;padding:10px 14px;min-width:86px}.cxin-k b{display:block;font-size:24px;letter-spacing:-.02em}.cxin-k small{font-size:11px;color:#6b7180}
+.cxin-k .q{background:#eef1fd;color:#2541d4}.cxin-k .r{background:#fdeeee;color:#e5484d}
+.cxin-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:14px}
+.cxi{border-radius:16px;padding:12px 14px;background:var(--b);border-left:4px solid var(--c);display:flex;flex-direction:column;gap:6px;animation:fin .4s both;animation-delay:calc(var(--j)*35ms)}
+.cxi.u-alta{box-shadow:0 0 0 2px #e5484d inset}
+.cxi-t{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cxi-t span{font-size:15px}.cxi-t b{color:var(--c);font-size:13px}.cxi-t .u{font-style:normal;background:#e5484d;color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px}.cxi-t small{width:100%;color:#6b7180;font-size:11.5px}
+.cxi p{margin:0;font-size:13.5px;line-height:1.45;color:#16181d}.cxi-a{color:#3a3f4c!important;font-size:12.5px!important}
+.cxi-b{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}.cxi-b .btn{padding:7px 12px;font-size:12.5px}
+.cxin-z{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px;color:#6b7180}.cxin-z span{width:46px;height:46px;border-radius:50%;background:#e9f8ef;color:#137a3c;display:flex;align-items:center;justify-content:center;font-size:20px}.cxin-z b{color:#16181d}
 </style></head><body>
 
 <style>
@@ -1868,7 +1892,7 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
  const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 let _lv=null;function _vin(){const m=$("#main");if(!m||view===_lv)return;_lv=view;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");setTimeout(()=>m.classList.remove("vin"),1600)}
-function go(){setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias}[view]||Quadro)()}
+function go(){const _sc=guardarScroll();setTimeout(()=>{try{restaurarScroll(_sc)}catch(e){}},0);setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia,galerias:Galerias}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
@@ -1883,10 +1907,10 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14e";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14h";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
-let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
+let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
 setInterval(()=>{if(pend)rerender()},2000);
 async function carregar(){const {data,error}=await sb.from("itens").select("id,tipo,dados");if(error){toast("Erro ao carregar: "+error.message);return false}data.forEach(r=>aplicarRow(r));ordenar();return true}
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);let QT=0;function tempoReal(){sb.channel("itens").on("postgres_changes",{event:"*",schema:"public",table:"itens"},p=>{if(p.eventType=="DELETE")aplicarRow({id:p.old.id,tipo:(p.old.id||"").split(":")[0],dados:{}},true);else{const j=JSON.stringify(p.new.dados);if(snap[p.new.id]===j||(snap[p.new.id]&&canon(JSON.parse(snap[p.new.id]))===canon(p.new.dados)))return;try{detectar(p.new)}catch(e){}aplicarRow(p.new)}ordenar();rerender()}).subscribe()}
@@ -1922,8 +1946,8 @@ function Crm(){const m=$("#main");m.className="wrap crmw";const hoje=hojeISO(),m
 const novos=LEADS.filter(l=>l.st=="novo").length,orc=LEADS.filter(l=>l.st=="orcamento").length,fech=LEADS.filter(l=>l.st=="fechado"&&String(l.fechado||"").slice(0,7)==mes).length;
 const esp=MSGS.filter(x=>x.tipo=="esperando"&&!x.ok).length;const ult=CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima):null;
 const ms=MSGS.slice().sort((a,b)=>String(b.quando).localeCompare(String(a.quando))).slice(0,40);
-m.innerHTML=`<div class="crmhd"><div><h1>CRM</h1><p class="lead">Mensagens dos clientes e pedidos de orçamento. O Agente de Atendimento lê o WhatsApp de hora em hora, das 7h às 20h; a equipe também pode lançar.</p></div><button class="btn pri" id="nlead">+ Novo lead</button></div>
-<div class="cx4"><div class="bt cbl"><div class="k"><i class="pul"></i>Agente de Atendimento<em>${ult?"última leitura "+ult.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"ainda não rodou"}</em></div><div class="t1">${ult&&ult.toISOString().slice(0,10)==new Date().toISOString().slice(0,10)?"Leu o WhatsApp hoje":"Lê o WhatsApp das 7h às 20h"}</div><div class="t2">${esc((CFG.crm&&CFG.crm.resumo)||"Grupos da PIB, Concept, GT e Shopping Estação, e conversas novas pedindo orçamento.")}</div></div>
+m.innerHTML=`<div class="crmhd"><div><h1>CRM</h1><p class="lead">Mensagens dos clientes e pedidos de orçamento. O Agente de Atendimento lê o WhatsApp de hora em hora, das 7h às 21h: conversas diretas e grupos dos clientes. A equipe também pode lançar.</p></div><button class="btn pri" id="nlead">+ Novo lead</button></div>
+<div class="cx4"><div class="bt cbl"><div class="k"><i class="pul"></i>Agente de Atendimento<em>${ult?"última leitura "+ult.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"ainda não rodou"}</em></div><div class="t1">${ult&&ult.toISOString().slice(0,10)==new Date().toISOString().slice(0,10)?"Leu o WhatsApp hoje":"Lê o WhatsApp das 7h às 21h"}</div><div class="t2">${esc((CFG.crm&&CFG.crm.resumo)||"Conversas diretas e grupos dos clientes: demandas, cobranças, perguntas e pedidos.")}</div></div>
 <div class="bt" style="background:var(--lav)"><div class="k"><i></i>Leads novos<em>${fech} fechado(s) no mês</em></div><div class="num" data-n="${novos}">${novos}</div><div class="t2">pedidos de orçamento para responder</div></div>
 <div class="bt" style="background:var(--yel)"><div class="k"><i></i>Orçamentos enviados</div><div class="num" data-n="${orc}">${orc}</div><div class="t2">esperando o cliente decidir</div></div>
 <div class="bt" style="background:${esp?"var(--ora)":"var(--mint)"};${esp?"color:#fff":""}"><div class="k"><i></i>Esperando resposta</div><div class="num" data-n="${esp}">${esp}</div><div class="t2">${esp?"clientes esperando a Ruah":"ninguém esperando"}</div></div></div>
@@ -2044,8 +2068,8 @@ function finTempoReal(){sb.channel("financeiro").on("postgres_changes",{event:"*
   if(novo&&t=="proposta")notif("👔 Head financeiro pede aprovação",d.titulo||"","financeiro","👔");
   if(novo&&t=="relatorio")notif("🗂 "+(d.titulo||"Relatório financeiro"),"Pronto para ler na aba Financeiro","financeiro","🗂");
   if(novo&&t=="alerta")notif("🛠 TI financeiro",d.texto||"","financeiro","🛠");
-  finAplicar(r)}
- if(view=="financeiro"&&mode=="equipe"&&!$("#md").classList.contains("on")&&!(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)))Financeiro(true)}).subscribe()}
+  const _a=(FIN[t]||[]).find(x=>t+":"+x.id==r.id);const _ig=_a&&JSON.stringify(_a)===JSON.stringify(d);finAplicar(r);if(_ig)return}
+ finReRender()}).subscribe()}
 /* --- Pix copia e cola (BR Code) --- */
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
 const tlv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
@@ -2980,12 +3004,12 @@ async function estPonte(q){if(!souSocio())return{ok:false,txt:"Só os sócios"};
 const TOKG=new URLSearchParams(location.search).get("g");
 let GAL=[],GALSEL=[];COLS.galeria=()=>GAL;COLS.galsel=()=>GALSEL;
 CFG.pix=CFG.pix||{chave:"59525224000160",mostra:"59.525.224/0001-60",tipo:"CNPJ",nome:"RUAH COMPANY",cidade:"CUIABA",wa:"5565998055007"};
-const GAL_ST={aberta:["Escolhendo","#2541d4","#eef1fd"],enviada:["Seleção enviada","#137a3c","#e9f8ef"],entregue:["Entregue","#16181d","#eceef3"],arquivada:["Arquivada","#8a8f9e","#f1f2f6"]};
+const GAL_ST={aberta:["Escolhendo","#2541d4","#eef1fd"],enviada:["Seleção enviada","#137a3c","#e9f8ef"],entregue:["Entregue","#16181d","#eceef3"],arquivada:["Arquivada","#8a8f9e","#f1f2f6"],entrega:["Entrega · Drive","#8a5a00","#fff6dc"]};
 
 const galSel=g=>GALSEL.find(s=>String(s.id)==String(g.id))||{};
 const galPagas=(g,s)=>(s.compras||[]).filter(c=>(g.pagas||{})[c.id]).reduce((a,c)=>a+(+c.qtd||0),0);
 const galPend=(g,s)=>(s.compras||[]).filter(c=>!(g.pagas||{})[c.id]);
-const galStatus=g=>g.arquivada?"arquivada":g.entrega&&g.entregue?"entregue":(galSel(g).st=="enviada"?"enviada":"aberta");
+const galStatus=g=>g.arquivada?"arquivada":g.tipo=="entrega"?"entrega":g.entrega&&g.entregue?"entregue":(galSel(g).st=="enviada"?"enviada":"aberta");
 const galLink=g=>location.origin+location.pathname+"?g="+g.tok;
 const GAL_MODELOS=[
  ["Família","Oi, {nome}! Que alegria foi registrar esse momento com vocês.\n\nAqui estão as fotos do {titulo}. Escolham com calma as {limite} favoritas: é só tocar no ♡ das que mais tocarem o coração de vocês. Se quiserem levar mais alguma, dá para adicionar fotos extras.\n\nQuando terminarem, toquem em \"Enviar seleção\" e a gente começa o tratamento.\n\nCom carinho,\nequipe Ruah Lab"],
@@ -3018,7 +3042,7 @@ function Galerias(){const m=$("#main");m.className="wrap";const g=galAberta&&GAL
  const ativos=L.filter(x=>!x.arquivada),arq=L.filter(x=>x.arquivada);
  const cardG=x=>{const s=galSel(x),st=galStatus(x),[lb,cor,bg]=GAL_ST[st],lim=(+x.limite||50)+galPagas(x,s),pe=galPend(x,s);
   return `<button class="glc" data-go="${x.id}"><div class="glc-i">${galCapa(x)?`<img src="${galCapa(x)}" alt="" loading="lazy">`:`<span>📸</span>`}${pe.length?`<em class="glc-pix">Pix para confirmar</em>`:""}</div>
-  <div class="glc-b"><b>${esc(x.cliente||"Sem nome")}</b><small>${esc(x.titulo||"")}${x.data?" · "+fmt(x.data):""}</small><div class="glc-f"><span class="chip" style="background:${bg};color:${cor}">${lb}</span><span class="glc-n">${(s.sel||[]).length}/${lim} · ${(x.fotos||[]).length} fotos</span></div></div></button>`};
+  <div class="glc-b"><b>${esc(x.cliente||"Sem nome")}</b><small>${esc(x.titulo||"")}${x.data?" · "+fmt(x.data):""}</small><div class="glc-f"><span class="chip" style="background:${bg};color:${cor}">${lb}</span><span class="glc-n">${x.tipo=="entrega"?"Entrega · ":(s.sel||[]).length+"/"+lim+" · "}${(x.fotos||[]).length} fotos</span></div></div></button>`};
  m.innerHTML=`<div class="fcobh"><div><h1 style="margin:0">📸 Galerias</h1><p class="tag">O cliente abre o link, escolhe as fotos do pacote e, se quiser mais, compra as extras por Pix. Vocês sobem as fotos, personalizam e acompanham tudo aqui.</p></div><button class="btn pri" id="gNova">+ Nova galeria</button></div>
  <div class="glmeter"><span>Armazenamento das prévias</span><div><i style="width:${Math.min(100,mb/1024*100)}%"></i></div><b>${mb<1024?Math.round(mb)+" MB":(mb/1024).toFixed(2)+" GB"} de 1 GB</b></div>
  ${ativos.length?`<div class="glgrid">${ativos.map(cardG).join("")}</div>`:`<div class="box" style="text-align:center;padding:40px"><h3>Nenhuma galeria ainda</h3><p class="tag">Crie a primeira e suba as fotos do ensaio em JPG.</p></div>`}
@@ -3182,6 +3206,95 @@ function galEnviarSel(){const n=GS.sel.size;if(!n)return;const sobra=galLim()-n;
   $("#glEok").onclick=async()=>{clearTimeout(galT);const a=await sb.rpc("galeria_marcar",{tok:TOKG,sel:[...GS.sel],obs:GS.obs,quem:nm});if(a.error)return toast(a.error.message);const r=await sb.rpc("galeria_enviar",{tok:TOKG,quem:nm});if(r.error)return toast(r.error.message);
    fecharM();const x=await sb.rpc("galeria_ver",{tok:TOKG});if(x.data){GS.dirty=false;galCliDados(x.data)}galCliRender();modal(`<div style="text-align:center;padding:10px 6px"><div style="font-size:46px">✓</div><h2 style="margin:6px 0">Seleção enviada!</h2><p class="tag">Obrigado, ${esc(nm)}. A Ruah já recebeu suas ${n} fotos e vai avisar quando estiverem prontas.</p><div class="mf" style="justify-content:center"><button class="btn pri" data-x>Fechar</button></div></div>`)}})}
 
+/* ===== Galeria de entrega (grátis, ligada a uma pasta do Google Drive): o cliente vê, baixa e guarda todas as fotos ===== */
+const GAL_MODELOS_E=[
+ ["Entrega · família","Oi, {nome}! As fotos do {titulo} estão prontas 🤍\n\nSeparamos aqui todas as {fotos} fotos para vocês verem com calma, baixarem e guardarem. Toquem em uma foto para ver em tela cheia e baixar, ou usem \"Baixar todas\".\n\nFoi um prazer registrar esse momento com vocês.\n\nCom carinho,\nequipe Ruah Lab"],
+ ["Entrega · casal","{nome}, as fotos do {titulo} chegaram!\n\nAqui estão todas as {fotos} fotos, prontinhas para vocês reviverem esse dia. Toquem em qualquer uma para ver em tela cheia e baixar, ou baixem todas de uma vez.\n\nCom carinho,\nequipe Ruah Lab"],
+ ["Entrega · evento","Olá, {nome}! As fotos do {titulo} estão disponíveis.\n\nSão {fotos} fotos para ver, baixar e compartilhar. Toque em uma foto para abrir em tela cheia e baixar, ou use \"Baixar todas\".\n\nObrigado pela confiança,\nequipe Ruah Company"]];
+function driveId(u){u=String(u||"").trim();const m=u.match(/folders\/([A-Za-z0-9_-]{10,})/)||u.match(/[?&]id=([A-Za-z0-9_-]{10,})/)||u.match(/^([A-Za-z0-9_-]{20,})$/);return m?m[1]:""}
+async function driveImportar(g,silencioso){const id=driveId(g.drive);if(!id){toast("Cole o link da pasta do Drive");return false}
+ if(!silencioso)toast("Lendo a pasta do Drive…");let j=null;
+ try{const r=await fetch(SB_URL+"/functions/v1/"+IG_FN,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"x-acao":"drive_pasta","x-pasta":id,"content-type":"application/json"},body:"{}"});j=await r.json()}catch(e){}
+ if(!j||!j.ok){toast((j&&j.erro)||"Não consegui ler a pasta. Confira se está como 'Qualquer pessoa com o link'.");return false}
+ const ant=new Map((g.fotos||[]).map(f=>[f.did||f.id,f]));
+ g.fotos=j.fotos.map(f=>{const o=ant.get(f.id)||{};return{...o,id:o.id||("d"+f.id.slice(-12)),did:f.id,n:f.n,s:f.s||"",v:!!f.v,u:`https://lh3.googleusercontent.com/d/${f.id}=w2048`,t:`https://lh3.googleusercontent.com/d/${f.id}=w640`,w:o.w||3,h:o.h||4}});
+ if(g.capa&&!g.fotos.some(f=>f.id==g.capa))g.capa="";if(!g.capa){const f=g.fotos.find(x=>!x.v);if(f)g.capa=f.id}
+ g.drive_titulo=j.titulo||"";g.drive_em=new Date().toISOString();await salvarJa();
+ if(j.teste&&j.teste.status!=200)toast("As fotos foram lidas, mas o Drive bloqueou a visualização. Compartilhe a pasta como 'Qualquer pessoa com o link'.");else if(!silencioso)toast(`${g.fotos.length} arquivo${g.fotos.length==1?"":"s"} do Drive na galeria ✓`);return true}
+
+/* criar: escolher o tipo de galeria */
+const _galCfgOrig=galConfig;
+galConfig=function(g){if(g&&g.tipo=="entrega")return galEntConfig(g);if(g)return _galCfgOrig(g);
+ modal(`<div class="mh"><h2>Que galeria você quer criar?</h2><button class="close" data-x>✕</button></div>
+ <div class="gltipos"><button id="gtS"><span>♡</span><b>Seleção</b><small>O cliente escolhe as fotos do pacote e compra extras por Pix. Você sobe as prévias.</small></button>
+ <button id="gtE"><span>⬇</span><b>Entrega · do Drive</b><small>Grátis. Você cola a pasta do Drive e o cliente vê e baixa todas as fotos numa galeria bonita, sem o Drive feio.</small></button></div>`);
+ $("#gtS").onclick=()=>{fecharM();_galCfgOrig(null)};$("#gtE").onclick=()=>{fecharM();galEntConfig(null)}};
+function galEntConfig(g){const novo=!g;g=g||{tipo:"entrega",cor:"#16181d",data:iso(new Date())};const cls=Object.keys(CL).filter(c=>c!="RUAH");
+ modal(`<div class="mh"><h2>${novo?"Nova galeria de entrega":"Informações da galeria"}</h2><button class="close" data-x>✕</button></div>
+ <div class="cfrm"><label class="w">Pasta do Google Drive <small style="font-weight:500;color:#8a8f9e">· compartilhada como "Qualquer pessoa com o link". Subpastas viram seções.</small><input id="geDr" value="${esc(g.drive||"")}" placeholder="https://drive.google.com/drive/folders/…"></label>
+ <label class="w">Nome do cliente (aparece na galeria)<input id="gfN" value="${esc(g.cliente||"")}" placeholder="Ex.: Família Souza"></label>
+ <label class="w">Título<input id="gfT" value="${esc(g.titulo||"")}" placeholder="Ex.: Ensaio de Natal"></label>
+ <label>Data<input type="date" id="gfD" value="${esc(g.data||"")}"></label><label>Cliente da Ruah (opcional)<select id="gfC"><option value="">—</option>${cls.map(c=>`<option ${g.c==c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+ <label class="w">Mensagem · modelo<select id="gfMd"><option value="">Escolha um modelo…</option>${GAL_MODELOS_E.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select></label>
+ <label class="w">Texto da mensagem <small style="font-weight:500;color:#8a8f9e">· {nome}, {titulo} e {fotos} mudam sozinhos</small><textarea id="gfM" rows="7">${esc(novo&&!g.msg?GAL_MODELOS_E[0][1]:(g.msg||""))}</textarea></label>
+ <div class="w glprev"><small>Como o cliente vai ver</small><p id="gfPv"></p></div>
+ <label>Cor de destaque<input type="color" id="gfK" value="${esc(g.cor||"#16181d")}"></label><label class="ck" style="align-self:end"><input type="checkbox" id="geBx" ${g.semBaixar?"":"checked"}> Cliente pode baixar as fotos</label></div>
+ <div class="mf">${novo?"":`<button class="btn cx" id="gfA" style="margin-right:auto">${g.arquivada?"Desarquivar":"Arquivar"}</button>`}<button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="gfOk">${novo?"Criar e puxar fotos do Drive":"Salvar"}</button></div>`,"wide");
+ const pv=()=>{const tmp={cliente:$("#gfN").value.trim()||"Família Souza",titulo:$("#gfT").value.trim()||"Ensaio",fotos:(g.fotos||[]).length?g.fotos:new Array(120)};$("#gfPv").innerHTML=esc(galMsg(tmp,$("#gfM").value)).replace(/\n/g,"<br>")};
+ ["#gfN","#gfT","#gfM"].forEach(k=>$(k).addEventListener("input",pv));$("#gfMd").onchange=e=>{if(e.target.value==="")return;$("#gfM").value=GAL_MODELOS_E[+e.target.value][1];pv()};pv();
+ $("#gfOk").onclick=async()=>{const n=$("#gfN").value.trim();if(!n)return toast("Digite o nome do cliente");const dr=$("#geDr").value.trim();if(!driveId(dr))return toast("Cole o link da pasta do Drive");
+  const mudou=dr!=g.drive;Object.assign(g,{tipo:"entrega",drive:dr,cliente:n,titulo:$("#gfT").value.trim(),data:$("#gfD").value,c:$("#gfC").value,msg:$("#gfM").value.trim(),cor:$("#gfK").value,semBaixar:!$("#geBx").checked});
+  if(novo){Object.assign(g,{id:Date.now(),tok:rnd()+rnd().slice(0,6),fotos:[],criado:new Date().toISOString(),por:eu,entregue:true});GAL.push(g);galAberta=g.id}
+  $("#gfOk").disabled=true;$("#gfOk").textContent="Lendo o Drive…";if(novo||mudou)await driveImportar(g);else await salvarJa();fecharM();Galerias()};
+ const a=$("#gfA");if(a)a.onclick=async()=>{g.arquivada=!g.arquivada;await salvarJa();fecharM();toast(g.arquivada?"Galeria arquivada: o link parou de funcionar":"Galeria reativada");Galerias()}}
+
+/* equipe: detalhe da galeria de entrega */
+const _galDetOrig=galDetalhe;
+galDetalhe=function(g){if(g.tipo!="entrega")return _galDetOrig(g);const m=$("#main");const F=(g.fotos||[]).filter(f=>!galSecao||f.s==galSecao);const secs=[...new Set((g.fotos||[]).map(f=>f.s).filter(Boolean))];const nv=(g.fotos||[]).filter(f=>f.v).length;
+ m.innerHTML=`<button class="lnkb" id="gVolta">← Todas as galerias</button>
+ <div class="glh" style="--ga:${esc(g.cor||"#16181d")}"><div class="glh-i">${galCapa(g)?`<img src="${galCapa(g)}" alt="" referrerpolicy="no-referrer">`:""}</div><div class="glh-t"><span class="chip" style="background:#fff6dc;color:#8a5a00">Entrega · grátis</span><h1>${esc(g.cliente)}</h1><p>${esc(g.titulo||"")}${g.data?" · "+fmt(g.data):""} · ${(g.fotos||[]).length-nv} fotos${nv?` · ${nv} vídeo${nv==1?"":"s"}`:""}</p>
+  <div class="row"><button class="btn pri" id="gLink">Copiar link</button><a class="btn cx" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Oi, ${g.cliente||""}! As fotos do ${g.titulo?g.titulo.charAt(0).toLowerCase()+g.titulo.slice(1):"ensaio"} estão prontas 🤍\n\nVeja e baixe todas por aqui:\n${galLink(g)}\n\nQualquer dúvida, é só chamar.`)}">Mandar no WhatsApp</a><a class="btn cx" target="_blank" rel="noopener" href="${galLink(g)}">Ver como cliente ↗</a><button class="btn cx" id="gCfg">Editar informações</button></div></div></div>
+ <div class="box gldr"><div><b>📁 ${esc(g.drive_titulo||"Pasta do Drive")}</b><small>${g.drive_em?"Atualizado "+fmtq(g.drive_em):"Ainda não lido"} · subpastas viram seções na galeria</small></div><a class="btn cx" href="${esc(g.drive)}" target="_blank" rel="noopener">Abrir no Drive</a><button class="btn pri" id="gDrv">↻ Atualizar do Drive</button></div>
+ ${secs.length?`<div class="glfil"><div class="cx-chips"><button class="${!galSecao?"on":""}" data-gs="">Todas</button>${secs.map(x=>`<button class="${galSecao==x?"on":""}" data-gs="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`:""}
+ <div class="glt">${F.map(f=>`<div class="glt-i" data-gid="${f.id}"><img src="${f.t}" alt="" loading="lazy" referrerpolicy="no-referrer">${f.v?`<i class="glt-c">▶</i>`:""}${g.capa==f.id?`<i class="glt-cp">capa</i>`:""}<span>${esc(f.n||"")}</span></div>`).join("")||`<p class="tag" style="padding:20px">Nenhuma foto. Confira se a pasta está compartilhada como "Qualquer pessoa com o link" e clique em Atualizar do Drive.</p>`}</div>`;
+ $("#gVolta").onclick=()=>{galAberta=null;Galerias()};$("#gCfg").onclick=()=>galEntConfig(g);
+ $("#gLink").onclick=async()=>{try{await navigator.clipboard.writeText(galLink(g));toast("Link copiado")}catch(e){prompt("Link da galeria:",galLink(g))}};
+ $("#gDrv").onclick=async()=>{$("#gDrv").disabled=true;$("#gDrv").textContent="Lendo…";await driveImportar(g);Galerias()};
+ m.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{galSecao=b.dataset.gs;Galerias()});
+ m.querySelectorAll("[data-gid]").forEach(el=>el.onclick=()=>{const f=g.fotos.find(x=>x.id==el.dataset.gid);if(!f)return;modal(`<div class="mh"><h2>${esc(f.n||"Foto")}</h2><button class="close" data-x>✕</button></div><img src="${f.u}" alt="" referrerpolicy="no-referrer" style="width:100%;max-height:60vh;object-fit:contain;background:#111;border-radius:12px"><div class="mf"><button class="btn pri" id="gfCap">Usar como capa</button></div>`,"wide");$("#gfCap").onclick=async()=>{g.capa=f.id;await salvarJa();fecharM();toast("Capa atualizada");Galerias()}})};
+
+/* cliente: galeria de entrega */
+const _galCliOrig=galCliRender;
+galCliRender=function(){const g=GS.g;if(g.tipo!="entrega")return _galCliOrig();const m=$("#main");let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("ra_gf_"+TOKG)||"[]"))}catch(e){}GS.fav=fav;
+ const secs=[...new Set((g.fotos||[]).map(f=>f.s).filter(Boolean))];const F=galCliLista();const cap=(g.fotos||[]).find(x=>x.id==g.capa)||(g.fotos||[]).find(x=>!x.v);const nf=(g.fotos||[]).filter(f=>!f.v).length,nv=(g.fotos||[]).length-nf;
+ m.innerHTML=`<div class="gl ent" style="--ga:${esc(g.cor||"#16181d")}">
+ <section class="gl-hero">${cap?`<img src="${cap.u}" alt="" draggable="false" referrerpolicy="no-referrer">`:""}<div class="gl-hv"></div><div class="gl-ht"><span class="gl-k">Ruah Lab</span><h1>${esc(g.titulo||"Suas fotos")}</h1><p>${esc(g.cliente||"")}${g.data?" · "+new Date(g.data+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}):""}</p><button class="gl-btn" id="glGo">Ver as ${nf} fotos${nv?` e ${nv} vídeo${nv==1?"":"s"}`:""}</button></div></section>
+ ${g.msg?`<section class="gl-intro"><p class="gl-msg">${esc(galMsg(g)).replace(/\n/g,"<br>")}</p></section>`:""}
+ <div class="gl-bar" id="glBar"><div class="gl-bt"><b>${nf} fotos${nv?` · ${nv} vídeo${nv==1?"":"s"}`:""}</b><small>${g.semBaixar?"Toque em uma foto para ver em tela cheia":"Toque em uma foto para ver em tela cheia e baixar"}</small></div>${g.semBaixar?"":`<div class="gl-ba"><a class="gl-b1" href="${esc(g.drive)}" target="_blank" rel="noopener">⬇ Baixar todas</a></div>`}</div>
+ <div class="gl-fil"><div class="gl-tabs">${[["todas","Todas",(g.fotos||[]).length],["fav","Favoritas",fav.size]].map(([k,l,n])=>`<button class="${GS.f==k?"on":""}" data-glf="${k}">${l}<small>${n}</small></button>`).join("")}</div>
+  ${secs.length>1?`<div class="gl-secs"><button class="${!GS.sec?"on":""}" data-gls="">Todas</button>${secs.map(x=>`<button class="${GS.sec==x?"on":""}" data-gls="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}</div>
+ <div class="gl-grid" id="glGrid">${F.map(f=>`<figure class="gl-t ${fav.has(f.id)?"on":""}" data-glid="${f.id}"><img src="${f.t}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer" onload="this.parentNode.style.aspectRatio=this.naturalWidth+'/'+this.naturalHeight">${f.v?`<i class="gl-play">▶</i>`:""}<button class="gl-h" data-glh="${f.id}" aria-label="Favorita">${fav.has(f.id)?"♥":"♡"}</button></figure>`).join("")||`<p class="gl-vazio">${GS.f=="fav"?"Toque no ♡ para guardar suas favoritas aqui.":"Nada por aqui."}</p>`}</div>
+ <footer class="gl-foot"><b>Ruah Lab</b><span>Cuiabá · MT</span></footer></div>`;
+ $("#glGo").onclick=()=>$("#glBar").scrollIntoView({behavior:"smooth"});
+ m.querySelectorAll("[data-glf]").forEach(b=>b.onclick=()=>{GS.f=b.dataset.glf;galCliRender();$("#glBar").scrollIntoView()});m.querySelectorAll("[data-gls]").forEach(b=>b.onclick=()=>{GS.sec=b.dataset.gls;galCliRender();$("#glBar").scrollIntoView()});
+ $("#glGrid").onclick=e=>{const h=e.target.closest("[data-glh]");if(h){e.stopPropagation();galEntFav(h.dataset.glh);return}const t=e.target.closest("[data-glid]");if(t)galLb(t.dataset.glid)}};
+function galEntFav(id){const f=GS.fav||new Set();f.has(id)?f.delete(id):f.add(id);GS.fav=f;try{localStorage.setItem("ra_gf_"+TOKG,JSON.stringify([...f]))}catch(e){}
+ const t=document.querySelector(`.gl-t[data-glid="${id}"]`);if(t){const on=f.has(id);t.classList.toggle("on",on);t.querySelector(".gl-h").textContent=on?"♥":"♡";if(GS.f=="fav"&&!on)t.remove()}const n=document.querySelector('[data-glf="fav"] small');if(n)n.textContent=f.size;if(GS.lb!=null)galLbRender()}
+const _galListaOrig=galCliLista;
+galCliLista=function(){const g=GS.g;if(g.tipo!="entrega")return _galListaOrig();return (g.fotos||[]).filter(f=>(!GS.sec||f.s==GS.sec)&&(GS.f!="fav"||(GS.fav&&GS.fav.has(f.id))))};
+const _galLbOrig=galLbRender;
+galLbRender=function(){const g=GS.g;if(g.tipo!="entrega")return _galLbOrig();const el=$("#glb");if(!el||GS.lb==null)return;const L=galCliLista(),i=Math.max(0,L.findIndex(f=>f.id==GS.lb)),f=L[i];if(!f)return galLbFechar();const nx=L[(i+1)%L.length],pv=L[(i-1+L.length)%L.length];const fav=GS.fav&&GS.fav.has(f.id);
+ el.style.setProperty("--ga",g.cor||"#16181d");
+ el.innerHTML=`<div class="glb-top"><span>${i+1} / ${L.length}</span><span class="glb-cnt">${esc(f.n||"")}</span><button class="glb-x" id="glbX" aria-label="Fechar">✕</button></div>
+ <div class="glb-st" id="glbSt">${f.v?`<iframe src="https://drive.google.com/file/d/${f.did}/preview" allow="autoplay" style="border:0;width:100%;height:100%"></iframe>`:`<img src="${f.u}" alt="" draggable="false" id="glbImg" referrerpolicy="no-referrer">`}<button class="glb-n p" id="glbP" aria-label="Anterior">‹</button><button class="glb-n n" id="glbN" aria-label="Próxima">›</button><i class="glb-heart" id="glbHeart">♥</i></div>
+ <div class="glb-bot"><button class="glb-c ${fav?"on":""}" id="glbF">${fav?"♥ Favorita":"♡ Favoritar"}</button>${g.semBaixar?"":`<a class="glb-h" href="https://drive.usercontent.google.com/download?id=${f.did}&export=download" target="_blank" rel="noopener">⬇ Baixar ${f.v?"vídeo":"foto"}</a>`}</div>`;
+ [nx,pv].forEach(x=>{if(x&&!x.v){const im=new Image();im.referrerPolicy="no-referrer";im.src=x.u}});
+ $("#glbX").onclick=galLbFechar;$("#glbP").onclick=e=>{e.stopPropagation();galLbMove(-1)};$("#glbN").onclick=e=>{e.stopPropagation();galLbMove(1)};$("#glbF").onclick=()=>galEntFav(f.id);
+ const st=$("#glbSt");let x0=null;st.onpointerdown=e=>{if(e.target.closest("button,iframe"))return;x0=e.clientX};st.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)galLbMove(dx<0?1:-1)};
+ const im=$("#glbImg");let ult=0;if(im)im.onclick=()=>{const n=Date.now();if(n-ult<320){if(!fav)galEntFav(f.id);const h=$("#glbHeart");if(h){h.classList.remove("go");void h.offsetWidth;h.classList.add("go")}}ult=n}};
+const _galTogOrig=galToggle;
+galToggle=function(id,deLb){if(GS.g&&GS.g.tipo=="entrega")return galEntFav(id);return _galTogOrig(id,deLb)};
+
 /* ===== Anexos: arrastar e soltar em qualquer lugar do formulário, colar print (Cmd+V), envio em paralelo com progresso ===== */
 const ANX_MAX=50*1024*1024;
 async function lerArquivos(inp,arr,cb){const fs=[...(inp.files||[])];if(!fs.length)return;
@@ -3282,6 +3395,56 @@ async function pxImagem(x,code){try{await carregarJS("https://cdn.jsdelivr.net/n
  g.fillStyle="#3a3f4c";g.font=`600 28px ${F}`;g.fillText(`Chave CNPJ ${PIX.doc} · Ruah Company`,W/2,H-130);
  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`pix-${String(x.nome).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${String(num(x.valor)).replace(".",",")}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Imagem do Pix baixada: anexe no WhatsApp junto com a mensagem")},"image/png")}
 
+/* ===== Fluidez: não redesenhar a tela enquanto a pessoa rola/toca, manter a posição das barras e da página, Financeiro sem pulos ===== */
+let UI_T=0;["scroll","wheel","touchstart","touchmove","pointerdown"].forEach(ev=>document.addEventListener(ev,()=>{UI_T=Date.now()},{passive:true,capture:true}));
+const SC_SEL=[".fnav","#tabs",".tabs",".bd",".st-dias",".cx-chips",".glfil",".gl-tabs",".gl-secs",".ig-hl",".pd-tipos",".fbars",".bnav"];
+function guardarScroll(){const s={v:view,fa:typeof finAba!="undefined"?finAba:"",y:window.scrollY,el:{}};SC_SEL.forEach(q=>{s.el[q]=[...document.querySelectorAll(q)].map(e=>[e.scrollLeft,e.scrollTop])});return s}
+function restaurarScroll(s){if(!s)return;SC_SEL.forEach(q=>{const a=s.el[q]||[];[...document.querySelectorAll(q)].forEach((e,i)=>{if(a[i]){e.scrollLeft=a[i][0];if(q==".bd")e.scrollTop=a[i][1]}})});
+ const mesma=s.v==view&&s.fa==(typeof finAba!="undefined"?finAba:"");if(mesma&&Math.abs(window.scrollY-s.y)>2)window.scrollTo({top:s.y,behavior:"instant"});
+ document.querySelectorAll(".fnav,#tabs").forEach(n=>{const on=n.querySelector(".on");if(!on||n.scrollWidth<=n.clientWidth)return;const l=on.offsetLeft-n.offsetLeft,r=l+on.offsetWidth;if(l<n.scrollLeft)n.scrollLeft=Math.max(0,l-16);else if(r>n.scrollLeft+n.clientWidth)n.scrollLeft=r-n.clientWidth+16})}
+/* o Financeiro guarda a posição da barra de abas e da página quando redesenha */
+const _finOrig=Financeiro;
+Financeiro=function(){const s=guardarScroll();const r=_finOrig.apply(this,arguments);try{restaurarScroll(s)}catch(e){}return r};
+/* mudanças que chegam do banco esperam a pessoa parar de rolar/digitar, e só redesenham uma vez */
+let finRT=null,finRTp=false;
+function finOcupado(){return $("#md").classList.contains("on")||Date.now()-UI_T<2500||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))}
+function finReRender(){if(view!="financeiro"||mode!="equipe")return;clearTimeout(finRT);finRT=setTimeout(function t(){if(finOcupado()){finRTp=true;finRT=setTimeout(t,1500);return}finRTp=false;Financeiro(true)},400)}
+/* roda do mouse rola as barras de abas para o lado */
+document.addEventListener("wheel",e=>{const n=e.target.closest&&e.target.closest(".fnav,#tabs");if(!n||n.scrollWidth<=n.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;n.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});
+
+/* ===== CRM · Caixa de entrada: tudo que chega no WhatsApp e precisa da Ruah (conversas diretas + grupos dos clientes) ===== */
+const CX_TIPOS={demanda:["📌","Demanda","#2541d4","#eef1fd"],cobranca:["⚠️","Cobrança do cliente","#e5484d","#fdeeee"],pergunta:["❓","Pergunta","#8a5a00","#fff6dc"],
+ orcamento:["💬","Pedido de orçamento","#7b3fe4","#f2ecfd"],pagamento:["💸","Pagamento","#137a3c","#e9f8ef"],agenda:["📅","Agenda / horário","#0b7a8a","#e6f6f8"],
+ entrega:["📦","Entrega / arquivo","#5b6170","#f1f2f6"],aprovacao:["✓","Aprovação","#137a3c","#e9f8ef"],esperando:["⏳","Esperando resposta","#ff6a1f","#fff1e8"],outro:["•","Outro","#5b6170","#f1f2f6"]};
+const CX_URG={alta:3,media:2,baixa:1};
+const cxAbertas=()=>MSGS.filter(x=>!x.ok&&x.tipo!="conversa");
+function cxIdade(x){const h=(Date.now()-new Date(x.quando||Date.now()))/36e5;return h<1?Math.max(1,Math.round(h*60))+" min":h<24?Math.round(h)+"h":Math.round(h/24)+"d"}
+function crmCaixa(){const L=cxAbertas().sort((a,b)=>(CX_URG[b.urg]||2)-(CX_URG[a.urg]||2)||String(a.quando).localeCompare(String(b.quando)));
+ const hoje=MSGS.filter(x=>String(x.quando).slice(0,10)==hojeISO()&&x.tipo!="conversa").length,res=MSGS.filter(x=>x.ok&&String(x.ok_em||"").slice(0,10)==hojeISO()).length;
+ const atras=L.filter(x=>(Date.now()-new Date(x.quando))/36e5>2).length;
+ return `<section class="cxin"><div class="cxin-h"><div><h2>📥 Precisa de você</h2><p class="tag">Tudo que chegou no WhatsApp (conversas diretas e grupos dos clientes) e ainda não foi resolvido. O agente lê de hora em hora, das 7h às 21h, e marca como resolvido quando vê que alguém da Ruah já respondeu.</p></div>
+ <div class="cxin-k"><div class="${L.length?"q":""}"><b>${L.length}</b><small>em aberto</small></div><div class="${atras?"r":""}"><b>${atras}</b><small>há mais de 2h</small></div><div><b>${hoje}</b><small>chegaram hoje</small></div><div><b>${res}</b><small>resolvidas hoje</small></div></div></div>
+ ${L.length?`<div class="cxin-l">${L.map((x,i)=>{const t=CX_TIPOS[x.tipo]||CX_TIPOS.outro,tel=String(x.contato||"").replace(/\D/g,"");return `<div class="cxi u-${x.urg||"media"}" style="--c:${t[2]};--b:${t[3]};--j:${i}">
+  <div class="cxi-t"><span>${t[0]}</span><b>${t[1]}</b>${x.urg=="alta"?`<em class="u">urgente</em>`:""}<small>${esc(x.direta?"Conversa direta":"Grupo")} · ${esc(x.conversa||"")} · há ${cxIdade(x)}</small></div>
+  <p><b>${esc(x.autor||x.cliente||"")}</b>${x.autor||x.cliente?": ":""}${esc(x.resumo)}</p>${x.acao?`<p class="cxi-a">👉 ${esc(x.acao)}</p>`:""}
+  <div class="cxi-b">${x.cliente?`<span class="chip" style="background:${CL[x.cliente]||"#16181d"};color:#fff">${esc(x.cliente)}</span>`:""}${x.card?`<span class="chip">✓ no Quadro</span>`:`<button class="btn cx" data-cxq="${x.id}">Virar demanda</button>`}${tel?`<a class="btn cx" target="_blank" rel="noopener" href="https://wa.me/${tel.length<=11?"55"+tel:tel}">Abrir conversa</a>`:""}<button class="btn ok" data-cxok="${x.id}">✓ Resolvido</button></div></div>`}).join("")}</div>`:
+ `<div class="cxin-z"><span>✓</span><b>Nada esperando por você.</b><small>${CFG.crm&&CFG.crm.ultima?"Última leitura do WhatsApp "+new Date(CFG.crm.ultima).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"O agente ainda não rodou hoje"}</small></div>`}</section>`}
+const _crmOrig=Crm;
+Crm=function(){_crmOrig();try{const m=$("#main");const alvo=m.querySelector(".cx4");const d=document.createElement("div");d.innerHTML=crmCaixa();const sec=d.firstElementChild;(alvo||m.firstElementChild).after(sec);
+ sec.querySelectorAll("[data-cxok]").forEach(b=>b.onclick=async()=>{const x=MSGS.find(o=>String(o.id)==b.dataset.cxok);if(!x)return;x.ok=true;x.ok_em=new Date().toISOString();x.ok_por=eu;await salvarJa();toast("Resolvido ✓");Crm()});
+ sec.querySelectorAll("[data-cxq]").forEach(b=>b.onclick=()=>{const x=MSGS.find(o=>String(o.id)==b.dataset.cxq);if(!x)return;novaDemanda({titulo:"Nova demanda do WhatsApp",n:(x.resumo||"").slice(0,80),c:x.cliente&&CL[x.cliente]?x.cliente:undefined,desc:`${x.autor||""} (${x.conversa||"WhatsApp"}) · ${fmtq(x.quando)}\n${x.resumo||""}${x.acao?"\n\nO que fazer: "+x.acao:""}`},async t=>{x.card=t&&t.id||true;await salvarJa();Crm()})})}catch(e){console.error(e)}};
+/* ponte do agente: mais tipos, urgência, próxima ação, contato, e marcar resolvido */
+async function crmPonte(q){
+ if(q.op=="pendencia"||q.op=="msg2"){const k=String(q.origem||"").trim();if(k&&MSGS.some(x=>x.origem==k))return{ok:true,dup:true};
+  const tipo=CX_TIPOS[q.tipo]?q.tipo:(q.tipo=="conversa"?"conversa":"outro");
+  const x={id:Date.now()+Math.floor(Math.random()*999),conversa:String(q.conversa||"").slice(0,80),cliente:String(q.cliente||"").slice(0,60),autor:String(q.autor||"").slice(0,60),contato:String(q.contato||"").slice(0,30),direta:!!q.direta,
+   quando:q.quando||new Date().toISOString(),resumo:String(q.resumo||"").slice(0,600),acao:String(q.acao||"").slice(0,300),tipo,urg:["alta","media","baixa"].includes(q.urgencia)?q.urgencia:"media",card:q.card||null,ok:!!q.resolvido,origem:k};
+  MSGS.unshift(x);if(MSGS.length>500)MSGS.length=500;await salvarJa();
+  if(!x.ok&&tipo!="conversa")avisar(`${(CX_TIPOS[tipo]||CX_TIPOS.outro)[0]} ${x.urg=="alta"?"URGENTE · ":""}${x.autor||x.conversa}`,x.resumo,"crm",false);return{ok:true,id:x.id}}
+ if(q.op=="pendencias")return{ok:true,abertas:cxAbertas().map(x=>({id:x.id,conversa:x.conversa,autor:x.autor,cliente:x.cliente,tipo:x.tipo,urgencia:x.urg,quando:x.quando,resumo:x.resumo,origem:x.origem,direta:!!x.direta}))};
+ if(q.op=="resolver"){const ids=[].concat(q.ids||q.id||[]).map(String);let n=0;MSGS.forEach(x=>{if(ids.includes(String(x.id))&&!x.ok){x.ok=true;x.ok_em=new Date().toISOString();x.ok_por=String(q.por||"Agente");n++}});if(n)await salvarJa();return{ok:true,resolvidas:n}}
+ return null}
+
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
  if(q.op=="status")r={ok:true,socio:souSocio(),logado:mode=="equipe"&&!!eu,pronto:!!pronto,eu:eu||"",cards:T.length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
@@ -3293,6 +3456,7 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
    for(let i=0;i<30&&salvando;i++)await new Promise(s=>setTimeout(s,300));await sync();if(t)avisar("📥 Nova demanda · "+t.c,t.n+" (veio do WhatsApp)","quadro");r={ok:true,txt:x.txt,id:t&&t.id}}}
  else if(q.op=="lead"){const k=String(q.origem||"").trim();if(k&&LEADS.some(l=>l.origem==k))r={ok:true,dup:true};else{const l={id:Date.now(),nome:q.nome||"",contato:q.contato||"",conversa:q.conversa||"",tipo:TIPO_L[q.tipo]?q.tipo:"Outro",resumo:q.resumo||"",data_evento:q.data_evento||"",quando:q.quando||new Date().toISOString(),st:"novo",valor:"",resp:"",obs:"",origem:k,by:"Agente de Atendimento"};LEADS.unshift(l);await salvarJa();avisar("✦ Novo lead: "+l.tipo,`${l.nome||l.conversa}: ${l.resumo}`,"crm");r={ok:true,id:l.id}}}
  else if(q.op=="msg"){const k=String(q.origem||"").trim();if(k&&MSGS.some(x=>x.origem==k))r={ok:true,dup:true};else{const x={id:Date.now()+Math.floor(Math.random()*999),conversa:q.conversa||"",cliente:q.cliente||"",autor:q.autor||"",quando:q.quando||new Date().toISOString(),resumo:q.resumo||"",tipo:["demanda","conversa","esperando"].includes(q.tipo)?q.tipo:"conversa",card:q.card||null,ok:false,origem:k};MSGS.unshift(x);if(MSGS.length>300)MSGS.length=300;await salvarJa();if(x.tipo=="esperando")avisar("⏳ Cliente esperando resposta",`${x.conversa}: ${x.resumo}`,"crm",false);r={ok:true,id:x.id}}}
+ else if(["pendencia","msg2","pendencias","resolver"].includes(q.op))r=await crmPonte(q)
  else if(q.op=="varredura"){CFG.crm={ultima:Date.now(),resumo:String(q.resumo||"").slice(0,400)};await salvarJa();r={ok:true}}
  else if(/^(met|stu)_/.test(String(q.op||"")))r=(await metPonte(q))||{ok:false,txt:"op desconhecida"}
  else if(/^(est|bk)_/.test(String(q.op||"")))r=await estPonte(q)
