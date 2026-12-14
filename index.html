@@ -690,6 +690,41 @@ body.cli:has(.phone.cx){background:#f6f7fb}
 .st-sel{position:absolute;left:54px;right:8px;background:#e9f8ef;border:2px solid var(--ve);border-radius:8px;font-size:11.5px;font-weight:800;color:#137a3c;padding:3px 9px;animation:cxFade .2s}
 .phone.cx .ca-ok[disabled]{opacity:.35}
 #toast{pointer-events:none}
+/* ---- v3: registro, prazo, plano, versões, resultados, pré-reserva ---- */
+.cx-ver{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.cx-ver span{background:#eef1fd;color:var(--az);padding:3px 8px;border-radius:7px}
+.cx-ver button{margin-left:auto;border:1px solid var(--cln);background:#fff;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;color:var(--ctx)}.cx-ver button.on{background:var(--ctx);color:#fff;border-color:var(--ctx)}
+.cx-prazo{font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff6dc;border:1px solid #f3e2a8;border-radius:10px;padding:6px 10px}
+.cx-card.antes{box-shadow:0 0 0 3px #c9cfdc,0 18px 40px rgba(20,30,80,.12)}
+.cx-antw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:#1b1d24}.cx-antw .cx-pinwrap{max-height:100%;width:100%}.cx-antw .cx-pinwrap img{max-height:calc(100% - 0px)}
+.cx-antag{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--ctx);padding:3px 8px;border-radius:6px;margin-bottom:6px}
+.cx-plano{background:#fff;border:1px solid var(--cln,#e8eaf0);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.cx-pli{display:grid;grid-template-columns:80px 1fr 48px;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.cx-plb{height:8px;border-radius:8px;background:#eef0f5;overflow:hidden;display:flex}.cx-plb i{display:block;height:100%;background:var(--ve,#1fb45a)}.cx-plb i.and{background:#b9c4f5}
+.cx-pli b{text-align:right;font-size:15px}.cx-pli b small{font-size:11px;color:#9aa0ad;font-weight:600}
+.cx-lg{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 4px 0 2px;vertical-align:0}.cx-lg.a{background:var(--ve,#1fb45a)}.cx-lg.b{background:#b9c4f5;margin-left:10px}
+.ig-ap{display:block;margin-top:6px;color:var(--ve,#1fb45a)!important;font-weight:700}
+.cx-pix{background:#fff;border:1px solid var(--cln);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}.cx-pix p{margin:0;font-size:13px;color:var(--csub)}
+.cx-pixk{background:var(--cbg);border-radius:12px;padding:10px 12px}.cx-pixk span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--csub)}.cx-pixk b{font-size:17px;letter-spacing:.02em}.cx-pixk small{display:block;color:var(--csub)}
+.st-oc.meu.pre{background:repeating-linear-gradient(45deg,#e8ecfd,#e8ecfd 6px,#dfe5fc 6px,#dfe5fc 12px);color:var(--az);border:1.5px dashed var(--az)}
+.rs-k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rs-k>div{background:#fff;border:1px solid var(--cln);border-radius:14px;padding:12px}.rs-k>div.w{grid-column:1/-1}
+.rs-k small{display:block;font-size:11px;color:var(--csub)}.rs-k b{font-size:22px;letter-spacing:-.02em}.rs-k em{display:block;font-style:normal;font-size:11.5px;font-weight:800}.rs-k em.up{color:var(--ve)}.rs-k em.dn{color:var(--vm)}
+.rs-top{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--cln);border-radius:14px;padding:10px 12px;color:var(--ctx);text-decoration:none}
+.rs-top>b{width:24px;height:24px;border-radius:8px;background:var(--ctx);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.rs-top span{flex:1;font-size:13px;font-weight:600}.rs-top span small{display:block;color:var(--csub);font-weight:500}.rs-top em{font-style:normal;font-size:11.5px;color:var(--csub);white-space:nowrap}
+.rs-txt{background:#fff;border:1px solid var(--cln);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.55}.rs-txt h3,.rs-txt h4{margin:10px 0 4px;font-size:14px}.rs-txt ul{padding-left:18px;margin:4px 0}
+/* equipe */
+.cxlog{font-size:12px;padding:6px 10px;border-radius:9px;background:#f4f6fa;margin-top:6px;color:#3a3f4c}.cxlog.ok{background:#e9f8ef;color:#137a3c}.cxlog.aj{background:#fdeeee;color:#a3262a}.cxlog.pz{background:#fff6dc;color:#8a5a00}
+.cxlog .lnk{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;cursor:pointer;margin-left:6px;font-size:12px}
+.lgt{width:100%;border-collapse:collapse;font-size:13px}.lgt th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8a8f9e;padding:6px 8px;border-bottom:1px solid #e8eaf0}.lgt td{padding:8px;border-bottom:1px solid #f1f2f6;vertical-align:top}.lgt small{color:#8a8f9e}
+.c360x{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.prer{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #f1f2f6}.prer:first-of-type{border-top:0}.prer span{flex:1}.prer small{display:block;color:#8a8f9e}
+.prebox{border-left:4px solid #ff7a1a;margin-bottom:14px}.przbox{border-left:4px solid #ffc83d;margin:14px 0}
+.ajimgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cx-pinwrap.aj{width:180px;border-radius:10px}.cx-pinwrap.aj img{max-height:240px}
+.estag{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px;margin:16px 0}@media(max-width:800px){.estag{grid-template-columns:1fr}}
+.estag .mk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.estag .mk .bt{border-radius:16px;padding:14px}.estag .mk small{display:block;font-size:11.5px;opacity:.75}.estag .mk b{font-size:24px}
+.sugc{background:#fff;border:1px solid #e8eaf0;border-radius:16px;padding:14px 16px;margin-bottom:10px}.sugc p{margin:6px 0;font-size:13.5px;color:#3a3f4c}
+.sugh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sugh b{font-size:15px;margin-right:auto}.sugh .chip{background:#f1f2f6;color:#3a3f4c}.sugh .imp-alto{background:#fdeeee;color:#a3262a}.sugh .imp-médio{background:#fff6dc;color:#8a5a00}
+.sugf{display:flex;gap:8px;align-items:center;margin-top:8px}.sugf small{margin-right:auto}.sugc.st-feita,.sugc.st-descartada{opacity:.6}
 </style></head><body>
 
 <style>
@@ -1053,7 +1088,7 @@ m.innerHTML=`<h1>Aprovações</h1><p class="lead">Tudo o que foi enviado aos cli
 <div class="row" style="margin:-8px 0 18px"><button class="btn pri" id="envp">+ Enviar peça para aprovação</button><button class="btn cx" id="como">ⓘ Como funciona</button></div>
 ${finalizadasHTML()}${painelEnvio()}<div class="kpis"><div class="kpi" style="background:var(--az)"><b>${n("com o cliente")}</b><span>com o cliente</span></div><div class="kpi" style="background:var(--vm)"><b>${n("ajuste")}</b><span>pediram ajuste</span></div><div class="kpi" style="background:var(--ve)"><b>${n("aprovado")}</b><span>aprovados</span></div><div class="kpi" style="background:var(--txt)"><b>${n("publicado")}</b><span>publicados</span></div></div>
 <div class="cstrip">${cls.map(c=>{const k=POSTS.filter(p=>p.c==c&&p.st=="com o cliente").length;return `<button class="cpill" data-f="${c}">${logo(c,22)}<span><b>${c}</b><small>${k?k+" esperando":"em dia"}</small></span></button>`}).join("")}</div>
-<div class="grid3">${POSTS.map(p=>`<article class="post">${art(p)}<div class="pb"><div class="row">${logo(p.c,18)}<b style="font-size:14px">${p.c}${p.e?` · <span class="tag">${p.e}</span>`:""}</b></div><div class="row"><span class="chip" style="background:${ST_POST[p.st]};color:#fff">${p.st}</span><span class="tag">Postagem: ${fmt(p.dia)}</span></div><span class="tag">${esc(p.cap||"")}</span>${extra(p)}${p.aj?`<div class="cmt"><b>Ajuste pedido:</b> ${ajView(p.aj)}</div>`:""}<button class="btn cx" data-pe="${p.id}">Editar / reenviar</button></div></article>`).join("")||'<p class="tag">Nenhuma peça enviada ainda. Toque em "Enviar peça para aprovação".</p>'}</div>`;
+<div class="grid3">${POSTS.map(p=>`<article class="post">${art(p)}<div class="pb"><div class="row">${logo(p.c,18)}<b style="font-size:14px">${p.c}${p.e?` · <span class="tag">${p.e}</span>`:""}</b></div><div class="row"><span class="chip" style="background:${ST_POST[p.st]};color:#fff">${p.st}</span><span class="tag">Postagem: ${fmt(p.dia)}</span></div><span class="tag">${esc(p.cap||"")}</span>${extra(p)}${p.aj?`<div class="cmt"><b>Ajuste pedido:</b> ${ajView(p.aj,p)}</div>`:""}${logView(p)}<button class="btn cx" data-pe="${p.id}">Editar / reenviar</button></div></article>`).join("")||'<p class="tag">Nenhuma peça enviada ainda. Toque em "Enviar peça para aprovação".</p>'}</div>`;
 $("#envp").onclick=()=>enviarPeca();ligarFinalizadas(m);ligarEnvio(m);m.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>enviarPeca(POSTS.find(p=>p.id==b.dataset.pe)));
 $("#como").onclick=()=>modal(`<div class="mh"><div><span class="chip" style="background:#eef1ff;color:var(--az)">Onboarding</span><h2 style="margin-top:6px">Como a aprovação funciona</h2></div><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Mostre na primeira reunião com o cliente e para quem entra na equipe.</p><div class="steps">${OB.map(s=>`<div class="step"><b style="background:${s[3]};${s[3]=="var(--am)"?"color:var(--txt)":""}">${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("")}</div><div class="onb2"><div><h3 style="margin:0 0 8px">Primeiro acesso de um cliente novo</h3><ul class="chk">${PRIM.map(p=>`<li class="${p[1]?"done":""}"><i>${p[1]||""}</i>${p[0]}</li>`).join("")}</ul></div><div class="tip"><b>Regra da casa</b><p>Nada vai ao ar sem estar na coluna aprovado. Se o cliente não responder em 24h úteis, o card fica vermelho no Painel e quem atende o cliente cobra no grupo.</p></div></div><div class="mf"><button class="btn pri" data-x>Entendi</button></div>`,"wide");
 m.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{mode="cliente";cliente=b.dataset.f;cview="aprovar";location.hash="cliente";go()})}
@@ -1072,7 +1107,7 @@ ${EMP[pre.c]?`<label>Empreendimento<select id="ee2"><option value="">—</option
 const keep=()=>{const eo=$("#eo2"),ee=$("#ee2");pre={...pre,c:$("#ec2").value,e:ee?ee.value:"",f:eo?(eo.value.trim()||"Outro"):pre.f,t:$("#et2").value,cap:$("#el2").value,obs:$("#eob").value,dia:$("#ed2").value,link:$("#elk").value.trim()}};
 $("#ec2").onchange=()=>{keep();draw()};$("#md").querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{keep();pre.f=b.dataset.fm;draw()});
 $("#ef3").onchange=e=>{keep();lerArquivos(e.target,st.fl,draw)};const el=$("#elimp");if(el)el.onclick=()=>{keep();st.fl=[];draw()};
-$("#es2").onclick=()=>{keep();if(!pre.t.trim())return toast("Dê um título");if(!st.fl.length&&!pre.link)return toast("Suba um arquivo ou cole um link");if(ed){Object.assign(ed,pre,{fl:st.fl,st:"com o cliente",aj:"",env:""})}else{POSTS.unshift({...pre,id:Date.now(),fl:st.fl,st:"com o cliente",env:""});if(pre._tid){const tt=T.find(x=>x.id==pre._tid);if(tt)tt.enviado=Date.now()}}fecharM();Aprovacoes();enviarCliente(pre.c)}};draw()}
+$("#es2").onclick=()=>{keep();if(!pre.t.trim())return toast("Dê um título");if(!st.fl.length&&!pre.link)return toast("Suba um arquivo ou cole um link");if(ed){guardarVersao(ed);Object.assign(ed,pre,{fl:st.fl,st:"com o cliente",aj:"",env:""})}else{POSTS.unshift({...pre,id:Date.now(),fl:st.fl,st:"com o cliente",env:""});if(pre._tid){const tt=T.find(x=>x.id==pre._tid);if(tt)tt.enviado=Date.now()}}fecharM();Aprovacoes();enviarCliente(pre.c)}};draw()}
 // ===== Enviar para o cliente =====
 const ENVIO_PADRAO={"Concept House":{via:"grupo",para:"Ruah e Concept novo",nome:"Marcy"},"GT Urbanismo":{via:"contato",para:"Natasha",nome:"Natasha"},"Pib Cuiabá":{via:"grupo",para:"Ruah Company PIB",nome:"pessoal"},"Shopping Estação":{via:"contato",para:"Gabi",nome:"Gabi"}};
 const envCfg=c=>{CFG.envio=CFG.envio||{};return CFG.envio[c]||ENVIO_PADRAO[c]||{via:"contato",para:"",nome:""}};
@@ -1732,7 +1767,7 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  const pe=$("#pe");if(pe)pe.onclick=()=>{const v=$("#pq").value.trim();if(!v)return toast("Escreva o que você precisa");const np={id:Date.now(),c:cliente,quem:$("#pn").value.trim()||"Cliente",canal:"App",t:v,f:$("#pf").value,d:$("#pd").value,brief:$("#pb").value,anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);toast("Pedido enviado para a equipe");cview="pedir";Cliente()};
  const rs=$("#rs");if(rs)rs.onclick=()=>{if(!slot)return toast("Escolha um horário");PEDIDOS.unshift({id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t:`Reserva do studio · ${diaRes} às ${slot}`,f:"Studio",d:diaRes,brief:"Pedido de reserva pelo app",anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]});if(!TOKC)criarCardPedido(PEDIDOS[0]);toast("Reserva pedida. A equipe confirma pelo WhatsApp.");slot=null;Cliente()}}
 let _lv=null;function _vin(){const m=$("#main");if(!m||view===_lv)return;_lv=view;m.classList.remove("vin");void m.offsetWidth;m.classList.add("vin");setTimeout(()=>m.classList.remove("vin"),1600)}
-function go(){setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas}[view]||Quadro)()}
+function go(){setTimeout(_vin,0);if(view!="financeiro")document.body.classList.remove("finmode");tabs();try{bnav()}catch(e){}document.body.classList.remove("tvmode");clearInterval(tick);if(mode=="cliente")return Cliente();({painel:Painel,crm:Crm,financeiro:Financeiro,quadro:Quadro,aprovacoes:Aprovacoes,pedidos:Pedidos,orcamentos:Orcamentos,ia:Ia,narracao:Narracao,clientes:Clientes,agenda:Agenda,studio:Studio,metricas:Metricas,estrategia:Estrategia}[view]||Quadro)()}
 function fromHash(){const h=location.hash.slice(1);if(h=="cliente"){mode="cliente"}else if(ET.some(e=>e[0]==h)){mode="equipe";if(!(h=="clientes"&&view=="clientes"))cliAb=null;view=h}go()}
 $("#mE").onclick=()=>{mode="equipe";location.hash=view;go()};$("#mC").onclick=()=>{mode="cliente";location.hash="cliente";go()};
 
@@ -1747,7 +1782,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-11n";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14a";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -1761,13 +1796,13 @@ function telaLogin(msg){$("#tabs").innerHTML="";$(".mode").style.display="none";
 const ent=async criar=>{const email=$("#le").value.trim().toLowerCase(),password=$("#ls").value;if(!email||password.length<6)return toast("E-mail e senha com 6 ou mais caracteres");const r=criar?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});if(r.error)return toast(r.error.message.includes("Invalid login")?"E-mail ou senha errados":r.error.message.includes("already")?"Esse e-mail já tem senha. Use Entrar.":r.error.message.includes("not confirmed")?"Confirme o e-mail que chegou na sua caixa":r.error.message);if(criar&&!r.data.session)return telaLogin("Enviamos um e-mail de confirmação. Confirme e depois entre.");iniciar()};
 $("#lb").onclick=()=>ent(false);$("#lc").onclick=()=>ent(true);$("#ls").onkeydown=e=>{if(e.key=="Enter")ent(false)}}
 async function iniciar(){const {data:{session}}=await sb.auth.getSession();if(!session)return telaLogin();const em=session.user.email;const {data:ok}=await sb.rpc("sou_equipe");if(!ok){await sb.auth.signOut();return telaLogin(`O e-mail ${esc(em)} não está na equipe. Peça para incluir.`)}
-const tm=TEAM.find(x=>x[2]==em);eu=tm?tm[0]:em.split("@")[0];$(".mode").style.display="";$("#me").innerHTML=`<span>${esc(eu)}</span><button id="sair">Sair</button>`;$("#sair").onclick=async()=>{await sb.auth.signOut();location.reload()};setTimeout(()=>{try{montarSino()}catch(e){}},900);MEU_EMAIL=em;if(souSocio()&&!ET.some(x=>x[0]=="financeiro")){ET.push(["financeiro","Financeiro"]);tabs()};
+const tm=TEAM.find(x=>x[2]==em);eu=tm?tm[0]:em.split("@")[0];$(".mode").style.display="";$("#me").innerHTML=`<span>${esc(eu)}</span><button id="sair">Sair</button>`;$("#sair").onclick=async()=>{await sb.auth.signOut();location.reload()};setTimeout(()=>{try{montarSino()}catch(e){}},900);MEU_EMAIL=em;if(souSocio()&&!ET.some(x=>x[0]=="financeiro")){ET.push(["financeiro","Financeiro"],["estrategia","Estratégia"]);tabs()};
 if(!(await carregar()))return;migrarPedidos();pronto=true;tempoReal();window.addEventListener("hashchange",fromHash);fromHash()}
 async function iniciarCliente(){document.body.classList.add("cli");const {data,error}=await sb.rpc("cliente_ver",{tok:TOKC});if(error||!data){$("#main").innerHTML='<div class="wrap"><h1>Link inválido</h1><p class="lead">Peça um link novo para a equipe da Ruah.</p></div>';return}
-cliente=data.cliente;POSTS.length=0;EV.length=0;PEDIDOS.length=0;POSTS.push(...data.posts);EV.push(...data.eventos);PEDIDOS.push(...data.pedidos);ordenar();
+cliente=data.cliente;cxDados(data);POSTS.length=0;EV.length=0;PEDIDOS.length=0;POSTS.push(...data.posts);EV.push(...data.eventos);PEDIDOS.push(...data.pedidos);ordenar();
 const vis={};POSTS.forEach(p=>vis[p.id]=p.st);const ped=new Set(PEDIDOS.map(p=>p.id));mode="cliente";go();
-setInterval(async()=>{for(const p of POSTS)if(vis[p.id]!==p.st&&["aprovado","ajuste"].includes(p.st)){vis[p.id]=p.st;await sb.rpc("cliente_post",{tok:TOKC,pid:String(p.id),st:p.st,aj:p.aj||""})}for(const p of PEDIDOS)if(!ped.has(p.id)){ped.add(p.id);await sb.rpc("cliente_pedido",{tok:TOKC,d:p})}},800);
-setInterval(async()=>{if(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))return;const r=await sb.rpc("cliente_ver",{tok:TOKC});if(r.data){const ids=new Set(POSTS.map(p=>p.id));let mud=false;r.data.posts.forEach(p=>{const i=POSTS.findIndex(x=>x.id==p.id);if(i<0){POSTS.push(p);vis[p.id]=p.st;mud=true}else if(JSON.stringify(POSTS[i])!==JSON.stringify(p)&&vis[p.id]===POSTS[i].st){POSTS[i]=p;vis[p.id]=p.st;mud=true}});if(mud){ordenar();Cliente()}}},30000)}
+setInterval(async()=>{for(const p of POSTS)if(vis[p.id]!==p.st&&["aprovado","ajuste"].includes(p.st)){vis[p.id]=p.st;await cxPostRpc(p)}for(const p of PEDIDOS)if(!ped.has(p.id)){ped.add(p.id);await cxPedRpc(p)}},800);
+setInterval(async()=>{if(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))return;const r=await sb.rpc("cliente_ver",{tok:TOKC});if(r.data){cxDados(r.data,true);const ids=new Set(POSTS.map(p=>p.id));let mud=false;r.data.posts.forEach(p=>{const i=POSTS.findIndex(x=>x.id==p.id);if(i<0){POSTS.push(p);vis[p.id]=p.st;mud=true}else if(JSON.stringify(POSTS[i])!==JSON.stringify(p)&&vis[p.id]===POSTS[i].st){POSTS[i]=p;vis[p.id]=p.st;mud=true}});if(mud){ordenar();Cliente()}}},30000)}
 
 
 /* ===== v4: CRM, notificações, animações, mobile ===== */
@@ -2464,6 +2499,33 @@ function agArrastar(m){const fmtH=n=>{n=Math.max(H0,Math.min(H1,n));let h=Math.f
 /* ===== Área do cliente v2: aprovar estilo Tinder, aprovados como feed do Instagram, pedido guiado e agenda do studio ===== */
 const CX={i:0,slide:0,sheet:null,ped:{passo:0,tipo:null,r:{}},gridTab:"feed",dia:null,dur:2,ini:null,uso:"Ensaio de fotos",pess:"1 a 3",equipe:"Com a equipe Ruah"};
 const AJX="\n⟦x⟧";
+const CXD={escopo:null,prazo:null,rel:[],agora:null};
+function cxDados(d,ref){CXD.escopo=d.escopo||null;CXD.prazo=d.prazo||null;CXD.rel=d.relatorios||[];CXD.agora=d.agora||null;if(ref&&Array.isArray(d.eventos)){EV.length=0;EV.push(...d.eventos)}}
+function cxEsc(c){c=c||cliente;return TOKC?CXD.escopo:((CFG.escopo||{})[c]||null)}
+function cxPrz(c){c=c||cliente;if(TOKC)return CXD.prazo||{ativo:false,dias:2};const P=CFG.prazo||{};return{ativo:!P._off&&!((P[c]||{}).off),dias:+P._dias||2}}
+function cxRels(){return (TOKC?(CXD.rel||[]):RELCLI.filter(r=>r.c==cliente)).slice().sort((a,b)=>String(b.mes).localeCompare(String(a.mes)))}
+function maisUteis(d,n){const r=new Date(d);let k=0;while(k<n){r.setDate(r.getDate()+1);const w=r.getDay();if(w>0&&w<6)k++}return r}
+function cxPrazoFim(p,c){const z=cxPrz(c||p.c);if(!z.ativo||!p.env||p.st!="com o cliente")return null;return maisUteis(p.env,z.dias)}
+function cxPrazoTxt(p){const fim=cxPrazoFim(p);if(!fim)return "";const ms=fim-Date.now();if(ms<=0)return "Sem resposta no prazo: vai contar como aprovado";const h=ms/36e5;return h<24?`Se não houver resposta, conta como aprovado em ${Math.max(1,Math.ceil(h))}h`:`Se não houver resposta, conta como aprovado ${fim.toLocaleDateString("pt-BR",{weekday:"long"})} às ${fim.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`}
+function cxQuem(){if(!TOKC)return eu||"Equipe";try{return localStorage.getItem("ra_quem_"+TOKC)||CX.quem||""}catch(e){return CX.quem||""}}
+function cxPedeQuem(fn){const q=cxQuem();if(q)return fn(q);modal(`<div class="mh"><h2>Quem está aprovando?</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Seu nome fica registrado junto com cada aprovação. Perguntamos só uma vez neste aparelho.</p><input id="cxQn" placeholder="Seu nome" autocomplete="name"><div class="mf"><button class="btn pri" id="cxQok">Continuar</button></div>`);setTimeout(()=>{const i=$("#cxQn");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")$("#cxQok").click()}}},60);
+ $("#cxQok").onclick=()=>{const v=$("#cxQn").value.trim();if(v.length<2)return toast("Digite seu nome");CX.quem=v;try{localStorage.setItem("ra_quem_"+TOKC,v)}catch(e){}fecharM();fn(v)}}
+function cxLog(p,st,q){p.log=[...(p.log||[]),{st,quem:q,via:TOKC?"link":"equipe",em:new Date().toISOString(),v:(p.hist||[]).length+1}]}
+async function cxPostRpc(p){const lg=(p.log||[]).slice(-1)[0]||{};const r=await sb.rpc("cliente_post2",{tok:TOKC,pid:String(p.id),st:p.st,aj:p.aj||"",quem:lg.quem||cxQuem()||"",ver:(p.hist||[]).length+1});
+ if(r.error&&/function|does not exist|schema cache/i.test(r.error.message))await sb.rpc("cliente_post",{pid:String(p.id),tok:TOKC,st:p.st,aj:p.aj||""})}
+async function cxPedRpc(p){const r=await sb.rpc("cliente_pedido",{d:p,tok:TOKC});if(r.error){const i=PEDIDOS.indexOf(p);if(i>=0)PEDIDOS.splice(i,1);if(p._ev){const j=EV.indexOf(p._ev);if(j>=0)EV.splice(j,1)}
+ toast(/reservado|horário/i.test(r.error.message)?r.error.message:"Não deu para enviar. Tente de novo.");CX.ini=null;Cliente()}}
+async function cxSubir(dataUrl){const tk=TOKC||(CFG.tok||{})[cliente];if(!tk)return null;try{const b=await (await fetch(dataUrl)).blob();
+ const r=await fetch(SB_URL+"/functions/v1/"+IG_FN,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"x-acao":"cli_ref","x-tok":tk,"content-type":"image/jpeg"},body:b});const j=await r.json();if(j&&j.ok)return j.url}catch(e){}return null}
+async function cxAddRef(file,arr){if(!file)return;toast("Enviando imagem…");const u=await cxComprimir(file,1400);if(!u)return toast("Não consegui ler essa imagem");const url=await cxSubir(u);if(!url)return toast("Não deu para enviar a imagem. Tente de novo.");arr.push(url);Cliente()}
+const CX_FMT=[["Reels",/reel|v[ií]deo|youtube/i],["Carrossel",/carross/i],["Stories",/stor/i],["Post",/post|arte|flyer|foto|campanha/i]];
+function cxCat(f){f=String(f||"");const k=CX_FMT.find(([n,r])=>r.test(f));return k?k[0]:f}
+function cxMesPost(p){const lg=(p.log||[]).filter(l=>l.st=="aprovado").slice(-1)[0];return String(p.dia||(lg&&lg.em)||p.env||"").slice(0,7)}
+function cxPlanoHtml(e0,posts,mes,tit){if(!e0)return "";const it=Object.entries(e0).filter(([k,v])=>+v>0);if(!it.length)return "";
+ const ap=posts.filter(p=>["aprovado","publicado"].includes(p.st)&&cxMesPost(p)==mes),and=posts.filter(p=>["com o cliente","ajuste","em produção"].includes(p.st));
+ return `<div class="cx-plano"><span class="ca-k">${tit||"Seu plano em "+nomeMes(mes).toLowerCase()}</span>${it.map(([k,v])=>{const n=ap.filter(p=>cxCat(p.f)==k).length,a=and.filter(p=>cxCat(p.f)==k).length,pc=Math.min(100,n/v*100);
+  return `<div class="cx-pli"><span>${esc(k)}</span><div class="cx-plb"><i style="width:${pc}%"></i><i class="and" style="width:${Math.max(0,Math.min(100-pc,a/v*100))}%"></i></div><b>${n}<small>/${v}</small></b></div>`}).join("")}<small class="cx-tip"><i class="cx-lg a"></i>aprovado no mês <i class="cx-lg b"></i>em andamento</small></div>`}
+const CX_NAV=[["aprovar","Aprovar","✓"],["aprovados","Aprovados","▦"],["pedir","Pedir","+"],["agenda","Studio","◷"],["resultados","Resultados","↗"]];
 function ajTxt(a){a=String(a||"");const i=a.indexOf(AJX);return i<0?a:a.slice(0,i)}
 function ajDados(a){a=String(a||"");const i=a.indexOf(AJX);if(i<0)return null;try{return JSON.parse(a.slice(i+AJX.length))}catch(e){return null}}
 function ajView(a){const d=ajDados(a);let h=esc(ajTxt(a)).replace(/\n/g,"<br>");if(d){
@@ -2488,22 +2550,23 @@ function Cliente(){const m=$("#main");m.className="";const ps=POSTS.filter(p=>p.
  if(cview=="aprovados"){body=cxPerfil(aprov,aj)}
  if(cview=="pedir"){body=cxPedir()}
  if(cview=="agenda"){body=cxStudio()}
- const NAVI={aprovar:"✓",aprovados:"▦",pedir:"+",agenda:"◷"};
- m.innerHTML=`<div class="phoneWrap"><div class="phone ca cx ${novo?"cx-in":""}" style="--cxa:${cor}"><div class="ca-top"><div class="ca-brand">${logo(cliente,34)}<div><b>${esc(cliente)}</b><small>área do cliente · <span>Ruah</span></small></div>${pend.length?`<button class="cx-pill" data-v="aprovar">${pend.length} para aprovar</button>`:`<span class="cx-pill ok">tudo em dia ✓</span>`}</div></div><div class="pBody ca-body ${cls}">${body}</div><nav class="pNav ca-nav">${CT.map(([k,l])=>`<button class="${k==cview?"on":""}" data-v="${k}"><i>${NAVI[k]||""}</i>${l}${k=="aprovar"&&pend.length?`<em>${pend.length}</em>`:""}</button>`).join("")}</nav></div>
+ if(cview=="resultados"){body=cxResultados()}
+ 
+ m.innerHTML=`<div class="phoneWrap"><div class="phone ca cx ${novo?"cx-in":""}" style="--cxa:${cor}"><div class="ca-top"><div class="ca-brand">${logo(cliente,34)}<div><b>${esc(cliente)}</b><small>área do cliente · <span>Ruah</span></small></div>${pend.length?`<button class="cx-pill" data-v="aprovar">${pend.length} para aprovar</button>`:`<span class="cx-pill ok">tudo em dia ✓</span>`}</div></div><div class="pBody ca-body ${cls}">${body}</div><nav class="pNav ca-nav">${CX_NAV.map(([k,l,ic])=>`<button class="${k==cview?"on":""}" data-v="${k}"><i>${ic}</i>${l}${k=="aprovar"&&pend.length?`<em>${pend.length}</em>`:""}</button>`).join("")}</nav></div>
  ${TOKC?"":`<div class="side"><h2>Visão do cliente</h2><p class="tag">É o que o cliente vê ao abrir o link dele: sem login, sem senha.</p><label class="tag">Ver como</label><br><select id="sc">${Object.keys(CL).filter(c=>c!="RUAH").map(c=>`<option ${c==cliente?"selected":""}>${c}</option>`).join("")}</select><ul class="tag" style="padding-left:18px;margin-top:16px"><li><b>Aprovar:</b> arrasta para a direita aprova, para a esquerda pede ajuste, com marcações na imagem, no tempo do vídeo e imagens de referência.</li><li><b>Aprovados:</b> o perfil do cliente como no Instagram.</li><li><b>Pedir:</b> pedido guiado por tipo de serviço.</li><li><b>Studio:</b> horários livres do Ruah Lab.</li></ul></div>`}</div>`;
  m.querySelectorAll(".pNav button,.cx-pill[data-v]").forEach(b=>b.onclick=()=>{cview=b.dataset.v;CX.slide=0;Cliente()});
  const scx=$("#sc");if(scx)scx.onchange=e=>{cliente=e.target.value;CX.i=0;Cliente()};
- if(cview=="aprovar")cxLigarDeck(m,pend);if(cview=="aprovados")cxLigarPerfil(m,aprov);if(cview=="pedir")cxLigarPedir(m,nome);if(cview=="agenda")cxLigarStudio(m)}
+ if(cview=="aprovar")cxLigarDeck(m,pend);if(cview=="aprovados")cxLigarPerfil(m,aprov);if(cview=="pedir")cxLigarPedir(m,nome);if(cview=="agenda")cxLigarStudio(m);if(cview=="resultados")cxLigarRes(m)}
 
 /* ---------- Aprovar: deck ---------- */
 function cxDeck(pend,aprov,aj,nome){
  if(!pend.length)return `<div class="ca-empty"><span>✓</span><b>Nada esperando por você.</b><p>Quando a Ruah enviar algo novo, aparece aqui e você recebe o link no WhatsApp.</p></div>${aj.length?`<div class="cx-mini"><span class="ca-k">Em ajuste com a Ruah</span>${aj.map(p=>`<div class="ca-line"><b>${esc(p.t||p.f)}</b><small>${esc(ajTxt(p.aj)).slice(0,120)}</small></div>`).join("")}</div>`:""}`;
  if(CX.i>=pend.length)CX.i=0;const p=pend[CX.i],nx=pend[CX.i+1];
  const amb=(cxMidia(p).im[Math.min(CX.slide,Math.max(0,cxMidia(p).im.length-1))]||{}).url;
- return `${amb?`<div class="cx-amb" style="background-image:url('${amb}')"></div>`:`<div class="cx-amb"></div>`}<div class="cx-head"><span class="cx-cnt"><b>${CX.i+1}</b>/${pend.length}</span><span class="cx-fmt">${esc(p.f||"Conteúdo")}</span>${p.dia?`<span class="cx-dia">no ar ${fmt(p.dia)}</span>`:""}</div><div class="cx-dots">${pend.map((_,n)=>`<i class="${n<CX.i?"f":n==CX.i?"on":""}"></i>`).join("")}</div>
+ return `${amb?`<div class="cx-amb" style="background-image:url('${amb}')"></div>`:`<div class="cx-amb"></div>`}<div class="cx-head"><span class="cx-cnt"><b>${CX.i+1}</b>/${pend.length}</span><span class="cx-fmt">${esc(p.f||"Conteúdo")}</span>${p.dia?`<span class="cx-dia">no ar ${fmt(p.dia)}</span>`:""}</div><div class="cx-dots">${pend.map((_,n)=>`<i class="${n<CX.i?"f":n==CX.i?"on":""}"></i>`).join("")}</div>${(p.hist||[]).length?`<div class="cx-ver"><span>Versão ${(p.hist||[]).length+1}</span><button id="cxAnt" class="${CX.antes?"on":""}">${CX.antes?"← Voltar para a nova":"Ver a versão anterior"}</button></div>`:""}${cxPrazoTxt(p)?`<div class="cx-prazo">⏱ ${cxPrazoTxt(p)}</div>`:""}
  <div class="cx-stack">${nx?`<div class="cx-card back">${cxCapa(nx)}</div>`:""}
-  <div class="cx-card front" id="cxCard"><div class="cx-stage">${cxStage(p)}</div><div class="cx-stamp ok">APROVADO</div><div class="cx-stamp no">AJUSTE</div>
-   <div class="cx-cap"><b>${esc(p.t||"")}</b>${p.cap?`<p>${esc(p.cap)}</p>`:""}${p.obs?`<small>Recado da Ruah: ${esc(p.obs)}</small>`:""}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Abrir link ↗</a>`:""}</div></div></div>
+  <div class="cx-card front ${CX.antes?"antes":""}" id="cxCard"><div class="cx-stage">${CX.antes?cxAntes(p):cxStage(p)}</div><div class="cx-stamp ok">APROVADO</div><div class="cx-stamp no">AJUSTE</div>
+   <div class="cx-cap">${CX.antes?`<em class="cx-antag">Versão anterior · o que você pediu</em><p>${esc(ajTxt((p.hist||[]).slice(-1)[0].aj)).slice(0,220)}</p>`:""}<b>${esc(p.t||"")}</b>${p.cap?`<p>${esc(p.cap)}</p>`:""}${p.obs?`<small>Recado da Ruah: ${esc(p.obs)}</small>`:""}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Abrir link ↗</a>`:""}</div></div></div>
  <div class="cx-acts"><button class="cx-b no" id="cxNo" title="Pedir ajuste">✕</button><button class="cx-b cm" id="cxCm" title="Comentar">💬</button><button class="cx-b ok" id="cxOk" title="Aprovar">✓</button></div>
  <div class="cx-hint"><span>← ajuste</span><i></i><span>aprovar →</span></div>
  ${CX.sheet!=null?cxSheet(p):""}`}
@@ -2518,13 +2581,14 @@ function cxSheet(p){const t=cxTipo(p),S=CX.sheet,{im,vd}=cxMidia(p);
  <div class="cx-refs">${S.refs.map((u,n)=>`<span><img src="${u}" alt=""><button data-rdel="${n}">✕</button></span>`).join("")}${S.refs.length<3?`<label class="cx-add">＋ Imagem de referência<input type="file" accept="image/*" id="cxRef" hidden></label>`:""}</div>
  <div class="cx-sh-acts"><button class="ca-adj" id="cxShX">Voltar</button><button class="ca-ok" id="cxShGo">Enviar ajuste</button></div></div>`}
 function cxLigarDeck(m,pend){if(!pend.length)return;const p=pend[CX.i],card=$("#cxCard");
- const aprovar=()=>{card.classList.add("go-r");setTimeout(()=>{p.st="aprovado";try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}toast("Aprovado ✓ A Ruah já foi avisada.");CX.slide=0;Cliente()},280)};
+ const aprovar=()=>cxPedeQuem(q=>{card.style.transform="";card.classList.add("go-r");setTimeout(()=>{p.st="aprovado";cxLog(p,"aprovado",q);CX.antes=false;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}toast("Aprovado ✓ A Ruah já foi avisada.");CX.slide=0;Cliente()},280)});
  const ajuste=()=>{CX.sheet={cats:[],pins:[],tempos:[],refs:[],txt:"",trilha:""};CX.sheetNova=true;Cliente()};
  m.querySelectorAll("[data-sl]").forEach(b=>b.onclick=e=>{e.stopPropagation();const {im}=cxMidia(p);CX.slide=Math.max(0,Math.min(im.length-1,CX.slide+ +b.dataset.sl));Cliente()});
  $("#cxOk").onclick=aprovar;$("#cxNo").onclick=ajuste;$("#cxCm").onclick=ajuste;
- if(card&&CX.sheet==null){let x0=null,dx=0;card.addEventListener("pointerdown",e=>{if(e.target.closest("video,a,button"))return;x0=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition="none"});
+ const ant=$("#cxAnt");if(ant)ant.onclick=()=>{CX.antes=!CX.antes;CX.slide=0;Cliente()};
+ if(card&&CX.sheet==null&&!CX.antes){let x0=null,dx=0;card.addEventListener("pointerdown",e=>{if(e.target.closest("video,a,button"))return;x0=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition="none"});
   card.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;card.classList.toggle("sw-r",dx>60);card.classList.toggle("sw-l",dx<-60)});
-  const fim=()=>{if(x0==null)return;x0=null;card.style.transition="";if(dx>110)aprovar();else if(dx<-110){card.classList.add("go-l");setTimeout(ajuste,250)}else{card.style.transform="";card.classList.remove("sw-r","sw-l")}};
+  const fim=()=>{if(x0==null)return;x0=null;card.style.transition="";if(dx>110){if(cxQuem()){aprovar()}else{card.style.transform="";card.classList.remove("sw-r","sw-l");aprovar()}}else if(dx<-110){card.classList.add("go-l");setTimeout(ajuste,250)}else{card.style.transform="";card.classList.remove("sw-r","sw-l")}};
   card.addEventListener("pointerup",fim);card.addEventListener("pointercancel",fim)}
  if(CX.sheet==null)return;const S=CX.sheet,salva=()=>{const t=$("#cxTxt");if(t)S.txt=t.value;const tr=$("#cxTrilha");if(tr)S.trilha=tr.value;m.querySelectorAll("[data-pin]").forEach(i=>S.pins[+i.dataset.pin].t=i.value)};
  m.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{salva();const c=b.dataset.cat;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!=c):[...S.cats,c];Cliente()});
@@ -2532,11 +2596,11 @@ function cxLigarDeck(m,pend){if(!pend.length)return;const p=pend[CX.i],card=$("#
  m.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{salva();S.pins.splice(+b.dataset.pdel,1);Cliente()});
  m.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{salva();S.refs.splice(+b.dataset.rdel,1);Cliente()});
  const tp=$("#cxTempo");if(tp)tp.onclick=()=>{salva();const v=document.querySelector(".cx-v");const s=v?v.currentTime:0;S.tempos.push({s,l:`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`});toast(`Momento ${S.tempos[S.tempos.length-1].l} marcado. Diga o que mudar ali.`);Cliente()};
- const rf=$("#cxRef");if(rf)rf.onchange=async()=>{salva();const f=rf.files[0];if(!f)return;const u=await cxComprimir(f);if(u){S.refs.push(u);Cliente()}};
+ const rf=$("#cxRef");if(rf)rf.onchange=async()=>{salva();await cxAddRef(rf.files[0],S.refs)};
  const fechar=()=>{CX.sheet=null;Cliente()};$("#cxShX").onclick=fechar;$("#cxShBg").onclick=fechar;
  $("#cxShGo").onclick=()=>{salva();const linhas=[];if(S.cats.length)linhas.push("O que ajustar: "+S.cats.join(", "));S.tempos.forEach(x=>linhas.push(`No vídeo, aos ${x.l}`));S.pins.forEach((x,n)=>linhas.push(`Ponto ${n+1}: ${x.t||"(marcado na imagem)"}`));if(S.trilha)linhas.push("Trilha sugerida: "+S.trilha);if(S.txt.trim())linhas.push(S.txt.trim());if(S.refs.length)linhas.push(`${S.refs.length} imagem(ns) de referência`);
   if(!linhas.length)return toast("Escolha o que ajustar ou escreva um comentário");
-  const dados=(S.pins.length||S.refs.length)?AJX+JSON.stringify({pins:S.pins,refs:S.refs,tempos:S.tempos}):"";p.st="ajuste";p.aj=linhas.join("\n")+dados;CX.sheet=null;CX.slide=0;toast("Ajuste enviado. A Ruah vai cuidar disso.");Cliente()}}
+  cxPedeQuem(q=>{const dados=(S.pins.length||S.refs.length)?AJX+JSON.stringify({pins:S.pins,refs:S.refs,tempos:S.tempos}):"";p.st="ajuste";p.aj=linhas.join("\n")+dados;cxLog(p,"ajuste",q);CX.sheet=null;CX.slide=0;CX.antes=false;toast("Ajuste enviado. A Ruah vai cuidar disso.");Cliente()})}}
 
 /* ---------- Aprovados: perfil como Instagram ---------- */
 function cxPerfil(aprov,aj){const grupo=p=>{const t=cxTipo(p);return t=="video"?"reels":t=="stories"?"stories":"feed"};
@@ -2544,6 +2608,7 @@ function cxPerfil(aprov,aj){const grupo=p=>{const t=cxTipo(p);return t=="video"?
  const handle=String(cliente).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"");
  return `<div class="ig-h"><div class="ig-av">${logo(cliente,74)}</div><div class="ig-n"><b>${aprov.length}</b><small>aprovados</small></div><div class="ig-n"><b>${aprov.filter(p=>p.st=="publicado").length}</b><small>no ar</small></div><div class="ig-n"><b>${aj.length}</b><small>em ajuste</small></div></div>
  <div class="ig-bio"><b>${esc(cliente)}</b><small>@${handle} · prévia do seu feed com a Ruah</small></div>
+ ${cxPlanoHtml(cxEsc(),POSTS.filter(p=>p.c==cliente),iso(new Date()).slice(0,7))}
  ${st.length?`<div class="ig-hl">${st.slice(0,8).map(p=>`<button data-ig="${p.id}"><span>${cxCapa(p)}</span><small>${esc((p.t||"Stories").slice(0,10))}</small></button>`).join("")}</div>`:""}
  <div class="ig-tabs">${[["feed","▦"],["reels","▶"],["stories","◯"]].map(([k,i])=>`<button class="${CX.gridTab==k?"on":""}" data-gt="${k}">${i}</button>`).join("")}</div>
  ${L.length?`<div class="ig-grid">${L.map((p,n)=>{const {im}=cxMidia(p);return `<button data-ig="${p.id}" style="--i:${n}">${cxCapa(p)}${im.length>1?`<i class="ig-ic">⧉</i>`:cxTipo(p)=="video"?`<i class="ig-ic">▶</i>`:""}${p.st=="publicado"?"":`<i class="ig-ok">✓</i>`}</button>`}).join("")}</div>`:`<div class="ca-empty"><span>▦</span><b>Nada aqui ainda.</b><p>O que você aprovar aparece neste feed.</p></div>`}
@@ -2552,7 +2617,7 @@ function cxLigarPerfil(m,aprov){m.querySelectorAll("[data-gt]").forEach(b=>b.onc
  m.querySelectorAll("[data-ig]").forEach(b=>b.onclick=()=>{const p=aprov.find(x=>String(x.id)==b.dataset.ig);if(!p)return;const {im,vd}=cxMidia(p);
   modal(`<div class="ig-post"><div class="ig-ph">${logo(cliente,28)}<b>${esc(cliente)}</b><span>${p.st=="publicado"?"No ar":"Aprovado"}</span></div>
   ${vd&&!im.length?`<video src="${vd.url}" controls playsinline></video>`:im.length?`<div class="ig-car">${im.map(f=>`<img src="${f.url}" alt="">`).join("")}</div>`:`<div class="cx-sem big" style="background:${p.g||"#222"}"><span>${esc(p.t||"")}</span></div>`}
-  <div class="ig-pc"><b>${esc(p.t||p.f||"")}</b>${p.cap?`<p>${esc(p.cap)}</p>`:""}${p.dia?`<small>${fmt(p.dia)}</small>`:""}</div><div class="mf"><button class="btn cx" data-x>Fechar</button></div></div>`)})}
+  <div class="ig-pc"><b>${esc(p.t||p.f||"")}</b>${p.cap?`<p>${esc(p.cap)}</p>`:""}${p.dia?`<small>${fmt(p.dia)}</small>`:""}${(()=>{const l=(p.log||[]).filter(x=>x.st=="aprovado").slice(-1)[0];return l?`<small class="ig-ap">✓ ${l.via=="prazo"?"Aprovado pelo prazo do contrato":"Aprovado por "+esc(l.quem)} · ${new Date(l.em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${l.v>1?" · versão "+l.v:""}</small>`:""})()}</div><div class="mf"><button class="btn cx" data-x>Fechar</button></div></div>`)})}
 
 /* ---------- Pedir: pedido guiado ---------- */
 const PED_TIPOS=[["post","🖼","Post ou arte","Feed, aviso, convite"],["carrossel","🎞","Carrossel","Várias telas"],["reels","🎬","Reels ou vídeo curto","Até 1 minuto e pouco"],["stories","⭕","Stories","Sequência ou avulso"],["campanha","📣","Campanha","Várias peças, um tema"],["evento","🎤","Cobertura de evento","Foto, vídeo, same day"],["ensaio","📷","Ensaio de fotos","Marca, produto, equipe"],["video","🎥","Vídeo institucional","Documentário, depoimento"],["podcast","🎙","Podcast","Episódios e cortes"],["ajuste","✏️","Ajuste em algo pronto","Mudar uma peça já feita"],["studio","◷","Usar o studio","Reservar o Ruah Lab"],["outro","✳️","Outra coisa","Conte o que precisa"]];
@@ -2603,7 +2668,7 @@ function cxLigarPedir(m,nome){const P=CX.ped,R=P.r;if(!R.nome&&nome)R.nome=nome;
  const bk=$("#pdBack");if(bk)bk.onclick=()=>{salva();P.passo--;Cliente()};
  const st=$("#pdStudio");if(st)st.onclick=()=>{cview="agenda";P.passo=0;Cliente()};
  const nx=$("#pdNext");if(nx)nx.onclick=()=>{salva();if(P.passo==1){const q0=(PED_Q[P.tipo]||[])[0];if(q0&&["txt","area"].includes(q0.tipo)&&!String(R[q0.k]||"").trim())return toast("Preencha: "+q0.l)}P.passo++;Cliente();$(".pBody").scrollTop=0};
- const im=$("#pdImg");if(im)im.onchange=async()=>{salva();const f=im.files[0];if(!f)return;const u=await cxComprimir(f);if(u){R.imgs=[...(R.imgs||[]),u];Cliente()}};
+ const im=$("#pdImg");if(im)im.onchange=async()=>{salva();R.imgs=R.imgs||[];await cxAddRef(im.files[0],R.imgs)};
  m.querySelectorAll("[data-idel]").forEach(b=>b.onclick=()=>{salva();R.imgs.splice(+b.dataset.idel,1);Cliente()});
  const sd=$("#pdSend");if(sd)sd.onclick=()=>{const T=PED_TIPOS.find(x=>x[0]==P.tipo),res=cxResumo();const FM={post:"Post",carrossel:"Carrossel",reels:"Reels",stories:"Stories",campanha:"Campanha",evento:"Fotos",ensaio:"Fotos",video:"Vídeo",podcast:"Vídeo",ajuste:"Outro",outro:"Outro"};
   const tema=R.tema||R.nome_ev||R.nome||"";const titulo=`${T[2]}${R.tema?" · "+R.tema:R.nome&&P.tipo=="campanha"?" · "+R.nome:""}`.slice(0,90);
@@ -2612,7 +2677,7 @@ function cxLigarPedir(m,nome){const P=CX.ped,R=P.r;if(!R.nome&&nome)R.nome=nome;
 
 /* ---------- Studio: horários livres ---------- */
 const ST_H0=8,ST_H1=22;
-function cxOcup(d){return EV.filter(e=>e.d==d&&e.src=="s").map(e=>({i:hm(e.i),f:hm(e.f),meu:e.c==cliente&&e.vis,t:e.t}))}
+function cxOcup(d){return EV.filter(e=>e.d==d&&e.src=="s").map(e=>({i:hm(e.i),f:hm(e.f),meu:e.c==cliente&&e.vis,pre:!!e.pre,t:e.t}))}
 function cxLivre(d,ini,dur){return ini>=ST_H0&&ini+dur<=ST_H1&&!cxOcup(d).some(o=>ini<o.f&&ini+dur>o.i)}
 function cxStudio(){const hoje=new Date();hoje.setHours(12,0,0,0);const dias=[...Array(21)].map((_,n)=>{const d=new Date(hoje);d.setDate(d.getDate()+n);return iso(d)});
  if(!CX.dia)CX.dia=dias[0];const durH=CX.dur=="dia"?ST_H1-ST_H0:CX.dur;const oc=cxOcup(CX.dia);const ini=[];for(let h=ST_H0;h+durH<=ST_H1;h+=.5)if(cxLivre(CX.dia,h,durH))ini.push(h);
@@ -2622,7 +2687,7 @@ function cxStudio(){const hoje=new Date();hoje.setHours(12,0,0,0);const dias=[..
  return `<div class="ca-hello"><span class="ca-k">Ruah Lab</span><h2>Veja o que está <em>livre</em> e reserve.</h2></div>
  <div class="st-dias">${dias.map(d=>{const D0=new Date(d+"T12:00"),n=livresDia(d);return `<button class="${d==CX.dia?"on":""} ${n==0?"cheio":n<6?"pouco":""}" data-dia="${d}"><small>${D0.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</small><b>${D0.getDate()}</b><i></i></button>`}).join("")}</div>
  <div class="st-tl">${[...Array(ST_H1-ST_H0)].map((_,n)=>`<div class="st-h" style="top:${n*26}px"><span>${hh(ST_H0+n)}</span></div>`).join("")}
-  ${oc.map(o=>`<div class="st-oc ${o.meu?"meu":""}" style="top:${(o.i-ST_H0)*26}px;height:${Math.max(16,(o.f-o.i)*26)}px">${o.meu?esc(o.t):"Ocupado"}</div>`).join("")}
+  ${oc.map(o=>`<div class="st-oc ${o.meu?"meu":""} ${o.pre?"pre":""}" style="top:${(o.i-ST_H0)*26}px;height:${Math.max(16,(o.f-o.i)*26)}px">${o.meu?esc(o.t):"Ocupado"}</div>`).join("")}
   ${CX.ini!=null&&cxLivre(CX.dia,CX.ini,durH)?`<div class="st-sel" style="top:${(CX.ini-ST_H0)*26}px;height:${durH*26}px">Sua reserva · ${hh(CX.ini)}–${hh(CX.ini+durH)}</div>`:""}</div>
  <label class="pd-q"><span>Quanto tempo?</span><div class="cx-chips">${[[1,"1 hora"],[2,"2 horas"],[4,"Meio período"],["dia","Dia inteiro"]].map(([v,l])=>`<button class="${CX.dur==v?"on":""}" data-dur="${v}">${l}</button>`).join("")}</div></label>
  <label class="pd-q"><span>Horários livres para começar</span>${ini.length?`<div class="cx-chips">${ini.map(h=>`<button class="${CX.ini==h?"on":""}" data-ini="${h}">${hh(h)}</button>`).join("")}</div>`:`<small class="cx-tip">Sem horário livre nesse dia para essa duração. Tente outro dia.</small>`}</label>
@@ -2630,19 +2695,185 @@ function cxStudio(){const hoje=new Date();hoje.setHours(12,0,0,0);const dias=[..
  <label class="pd-q"><span>Quantas pessoas?</span><div class="cx-chips">${["1 a 3","4 a 8","9 ou mais"].map(v=>`<button class="${CX.pess==v?"on":""}" data-pess="${v}">${v}</button>`).join("")}</div></label>
  <label class="pd-q"><span>Equipe</span><div class="cx-chips">${["Com a equipe Ruah","Só o espaço"].map(v=>`<button class="${CX.equipe==v?"on":""}" data-eq="${v}">${v}</button>`).join("")}</div></label>
  <button class="ca-ok" id="stGo" ${CX.ini==null?"disabled":""}>Pedir reserva</button><small class="cx-tip">A Ruah confirma pelo WhatsApp. Sinal de 50% via Pix garante a data.</small>
- ${meus.length?`<span class="ca-k">Seus horários no studio</span>${meus.map(e=>`<div class="ca-line"><b>${fmt(e.d)} · ${e.i}–${e.f}</b><small>${esc(e.t)}</small></div>`).join("")}`:""}`}
+ ${meus.some(e=>e.pre)?`<div class="cx-pix"><b>Seu horário está pré-reservado</b><p>Para garantir, envie o sinal de 50% por Pix. A Ruah confirma pelo WhatsApp.</p><div class="cx-pixk"><span>Chave Pix (CNPJ)</span><b>59.525.224/0001-60</b><small>Ruah Company</small></div><button class="ca-adj" id="stPix">Copiar chave Pix</button></div>`:""}
+ ${meus.length?`<span class="ca-k">Seus horários no studio</span>${meus.map(e=>`<div class="ca-line"><b>${fmt(e.d)} · ${e.i}–${e.f}</b><small>${e.pre?"⏳ aguardando confirmação · ":"✓ confirmado · "}${esc(String(e.t||"").replace(/^Pré-reserva · [^·]*· ?/,""))}</small></div>`).join("")}`:""}`}
 function cxLigarStudio(m){m.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{CX.dia=b.dataset.dia;CX.ini=null;Cliente()});
  m.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{CX.dur=b.dataset.dur=="dia"?"dia":+b.dataset.dur;CX.ini=null;Cliente()});
  m.querySelectorAll("[data-ini]").forEach(b=>b.onclick=()=>{CX.ini=+b.dataset.ini;Cliente()});
  m.querySelectorAll("[data-uso]").forEach(b=>b.onclick=()=>{CX.uso=b.dataset.uso;Cliente()});m.querySelectorAll("[data-pess]").forEach(b=>b.onclick=()=>{CX.pess=b.dataset.pess;Cliente()});m.querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>{CX.equipe=b.dataset.eq;Cliente()});
+ const px=$("#stPix");if(px)px.onclick=async()=>{try{await navigator.clipboard.writeText("59525224000160");toast("Chave Pix copiada")}catch(e){toast("Chave: 59.525.224/0001-60")}};
  const sel=m.querySelector(".st-dias .on");if(sel)sel.scrollIntoView({inline:"center",block:"nearest"});
  const g=$("#stGo");if(g)g.onclick=()=>{if(CX.ini==null)return toast("Escolha um horário");const durH=CX.dur=="dia"?ST_H1-ST_H0:CX.dur;const hh=h=>`${String(Math.floor(h)).padStart(2,"0")}:${h%1?"30":"00"}`;
   const t=`Reserva do studio · ${fmt(CX.dia)} ${hh(CX.ini)}–${hh(CX.ini+durH)}`;const np={id:Date.now(),c:cliente,quem:"Cliente",canal:"App",t,f:"Studio",d:CX.dia,brief:`Reserva do Ruah Lab\nDia: ${fmt(CX.dia)}\nHorário: ${hh(CX.ini)} às ${hh(CX.ini+durH)}\nUso: ${CX.uso}\nPessoas: ${CX.pess}\nEquipe: ${CX.equipe}`,det:{tipo:"studio",dia:CX.dia,i:hh(CX.ini),f:hh(CX.ini+durH),uso:CX.uso,pess:CX.pess,equipe:CX.equipe},anx:[],st:"",rec:new Date().toISOString(),card:null,msgs:[]};
-  PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);CX.ini=null;toast("Reserva pedida! A Ruah confirma pelo WhatsApp.");Cliente()}}
+  const ev={id:Date.now()+2,d:CX.dia,i:hh(CX.ini),f:hh(CX.ini+durH),t:`Pré-reserva · ${cliente} · ${CX.uso}`,c:cliente,src:"s",vis:1,cat:"Studio",cor:"#ff7a1a",pre:true,pedido:np.id};EV.push(ev);np._ev=ev;
+  PEDIDOS.unshift(np);if(!TOKC)criarCardPedido(np);CX.ini=null;toast("Horário pré-reservado! A Ruah confirma pelo WhatsApp.");Cliente()}}
 
 function cxConfete(){const ph=document.querySelector(".phone.cx");if(!ph)return;const box=document.createElement("div");box.className="cx-conf";const cs=["#ff4d8d","#ffd23f","#3dffb0","#7b5cff","#ff8a3d","#3dc9ff"];
  for(let n=0;n<46;n++){const i=document.createElement("i");const a=Math.random()*Math.PI*2,v=120+Math.random()*220;i.style.cssText=`--x:${Math.cos(a)*v}px;--y:${Math.sin(a)*v-120}px;--r:${Math.random()*720-360}deg;background:${cs[n%cs.length]};animation-delay:${Math.random()*80}ms;${n%3?"":"border-radius:50%;"}`;box.appendChild(i)}
  ph.appendChild(box);setTimeout(()=>box.remove(),1400)}
+
+/* ---------- versão anterior (antes e depois) ---------- */
+function cxAntes(p){const h=(p.hist||[]).slice(-1)[0];if(!h)return "";const im=(h.fl||[]).filter(f=>(f.type||"").startsWith("image")||/\.(jpe?g|png|webp|gif)$/i.test(f.name||""));const d=ajDados(h.aj)||{};
+ if(!im.length){const vd=(h.fl||[]).find(f=>(f.type||"").startsWith("video"));return vd?`<video class="cx-v" src="${vd.url}" playsinline controls></video>`:`<div class="cx-sem big" style="background:#2b2f3a"><span>${esc(h.t||"")}</span></div>`}
+ const s=Math.min(CX.slide,im.length-1);
+ return `${im.length>1?`<div class="cx-bars">${im.map((x,n)=>`<i class="${n<=s?"on":""}"></i>`).join("")}</div><button class="cx-tap l" data-sl="-1"></button><button class="cx-tap r" data-sl="1"></button>`:""}<div class="cx-antw"><div class="cx-pinwrap"><img src="${im[s].url}" alt="">${(d.pins||[]).map((x,n)=>x.img==s?`<i class="cx-pin" style="left:${x.x}%;top:${x.y}%">${n+1}</i>`:"").join("")}</div></div>`}
+/* ---------- resultados do mês ---------- */
+function cxResultados(){const R=cxRels();if(!R.length)return `<div class="ca-empty"><span>↗</span><b>Seus resultados aparecem aqui.</b><p>Todo mês a Ruah publica aqui os números do seu Instagram e a leitura do que funcionou.</p></div>`;
+ if(!CX.relMes||!R.some(r=>r.mes==CX.relMes))CX.relMes=R[0].mes;const r=R.find(x=>x.mes==CX.relMes),k=r.k||{},pv=r.prev||{};
+ const dl=(a,b)=>a==null||!+b?"":`<em class="${a>=b?"up":"dn"}">${a>=b?"▲":"▼"} ${Math.abs((a-b)/b*100).toFixed(0)}%</em>`;
+ const K=[["Seguidores",k.seguidores,pv.seguidores,fN],["Contas alcançadas",k.alcance,pv.alcance,fK],["Visualizações",k.visualizacoes,pv.visualizacoes,fK],["Interações",k.interacoes,pv.interacoes,fK]];
+ const e=k.alcance?(k.interacoes||0)/k.alcance*100:null,ep=pv.alcance?(pv.interacoes||0)/pv.alcance*100:null;
+ return `<div class="ca-hello"><span class="ca-k">Resultados${r.ig?" · @"+esc(r.ig):""}</span><h2>Como foi <em>${nomeMes(r.mes).toLowerCase()}</em></h2></div>
+ ${R.length>1?`<div class="cx-chips">${R.slice(0,12).map(x=>`<button class="${x.mes==r.mes?"on":""}" data-rm="${x.mes}">${nomeMes(x.mes)}</button>`).join("")}</div>`:""}
+ <div class="rs-k">${K.map(([l,a,b,f])=>`<div><small>${l}</small><b>${a!=null?f(a):"—"}</b>${dl(a,b)}</div>`).join("")}<div class="w"><small>Engajamento</small><b>${e!=null?e.toFixed(1).replace(".",",")+"%":"—"}</b>${e!=null&&ep!=null?`<em class="${e>=ep?"up":"dn"}">${e>=ep?"▲":"▼"} ${Math.abs(e-ep).toFixed(1).replace(".",",")} p.p.</em>`:""}</div></div>
+ ${(r.top||[]).length?`<span class="ca-k">Destaques do mês</span>${r.top.map((x,i)=>`<a class="rs-top" ${x.link?`href="${esc(x.link)}" target="_blank" rel="noopener"`:""}><b>${i+1}</b><span>${esc((x.legenda||x.tipo||"Post").slice(0,80))}<small>${esc(x.tipo||"")}${x.data?" · "+fmt(x.data):""}</small></span><em>❤ ${fK(x.curtidas)} · 💬 ${fK(x.comentarios)}</em></a>`).join("")}`:""}
+ ${r.texto?`<span class="ca-k">Leitura da Ruah</span><div class="rs-txt">${md(r.texto)}</div>`:""}`}
+function cxLigarRes(m){m.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{CX.relMes=b.dataset.rm;Cliente()})}
+
+/* ===== Equipe: registro de aprovação, prazo, escopo do plano, link novo, pré-reservas, relatórios ao cliente, backup e Estrategista ===== */
+let RELCLI=[],SUG=[];COLS.relcli=()=>RELCLI;COLS.sug=()=>SUG;
+CFG.escopo=CFG.escopo||{};CFG.prazo=CFG.prazo||{};CFG.bk=CFG.bk||{};
+const ESC_FMT=["Reels","Carrossel","Post","Stories"];
+
+/* ajuste com marcações desenhadas na imagem */
+function ajView(a,p){a=String(a||"");const d=ajDados(a);let h=esc(ajTxt(a)).replace(/\n/g,"<br>");if(!d)return h;
+ const im=p?cxMidia(p).im:[];const G={};(d.pins||[]).forEach((x,n)=>{(G[x.img]=G[x.img]||[]).push([x,n])});
+ if(im.length&&(d.pins||[]).length)h+=`<div class="ajimgs">${Object.entries(G).map(([i,ps])=>im[i]?`<div class="cx-pinwrap aj"><img src="${im[i].url}" alt="">${ps.map(([x,n])=>`<i class="cx-pin" style="left:${x.x}%;top:${x.y}%">${n+1}</i>`).join("")}</div>`:"").join("")}</div>`;
+ else if((d.pins||[]).length)h+=`<div class="ajpins">${d.pins.map((x,n)=>`<span><b>${n+1}</b>${x.img!=null?`tela ${x.img+1} · `:""}${esc(x.t||"")}</span>`).join("")}</div>`;
+ if((d.refs||[]).length)h+=`<div class="ajrefs">${d.refs.map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a>`).join("")}</div>`;return h}
+
+/* registro de quem aprovou */
+function logView(p){const L=p.log||[];const fim=cxPrazoFim(p);let h="";
+ if(L.length){const l=L[L.length-1];h+=`<div class="cxlog ${l.st=="aprovado"?"ok":"aj"}">${l.st=="aprovado"?"✓ Aprovado":"✎ Ajuste pedido"} ${l.via=="prazo"?"pelo prazo do contrato":"por <b>"+esc(l.quem||"")+"</b>"} · ${fmtq(l.em)}${l.v?` · v${l.v}`:""}<button class="lnk" data-log="${p.id}">registro</button></div>`}
+ if(fim){const ms=fim-Date.now();h+=`<div class="cxlog pz">⏱ ${ms<=0?"Prazo vencido: vira aprovado na próxima checagem":"Vira aprovado por prazo em "+fmtq(fim.toISOString())}</div>`}
+ return h}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-log]");if(!b)return;const p=POSTS.find(x=>String(x.id)==b.dataset.log);if(!p)return;
+ modal(`<div class="mh"><h2>Registro · ${esc(p.t||p.f)}</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Vale como aceite formal da entrega (contrato, cláusula de aprovação).</p>
+ <table class="lgt"><tr><th>Quando</th><th>O quê</th><th>Quem</th><th>Versão</th><th>Origem</th></tr>${(p.log||[]).slice().reverse().map(l=>`<tr><td>${fmtq(l.em)}</td><td>${l.st=="aprovado"?"✓ Aprovou":"✎ Pediu ajuste"}</td><td>${esc(l.quem||"")}</td><td>v${l.v||1}</td><td>${l.via=="prazo"?"Prazo de 2 dias úteis":l.via=="link"?"Link do cliente"+(l.ip?`<br><small>IP ${esc(l.ip)}</small>`:"")+(l.ua?`<br><small>${esc(l.ua.slice(0,60))}</small>`:""):"Equipe"}</td></tr>`).join("")}</table>
+ ${(p.hist||[]).length?`<h3 style="margin:16px 0 6px">Versões anteriores</h3>${p.hist.slice().reverse().map((h,i)=>`<div class="cmt"><b>v${p.hist.length-i} · ${fmtq(h.em)}</b>${h.aj?`<br>${ajView(h.aj,{fl:h.fl})}`:""}</div>`).join("")}`:""}
+ <div class="mf"><button class="btn cx" data-x>Fechar</button></div>`,"wide")});
+
+/* Cliente 360: plano, prazo, link novo, pré-reservas e histórico */
+const _c360=Cliente360;
+Cliente360=function(c){_c360(c);try{c360Extra(c)}catch(e){console.error(e)}};
+function c360Extra(c){if(c=="RUAH")return;const k=$("#main .kpis");if(!k)return;const E=CFG.escopo[c]||{},P=CFG.prazo[c]||{},ps=POSTS.filter(p=>p.c==c);const mes=iso(new Date()).slice(0,7);
+ const pre=EV.filter(e=>e.pre&&e.c==c);const L=ps.flatMap(p=>(p.log||[]).map(l=>({...l,t:p.t||p.f}))).sort((a,b)=>String(b.em).localeCompare(String(a.em))).slice(0,8);
+ const sec=document.createElement("section");sec.className="c360x";
+ sec.innerHTML=`<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📦 Plano do mês</h3><button class="btn cx" id="xEsc">Editar escopo</button></div>
+  ${Object.values(E).some(v=>+v>0)?cxPlanoHtml(E,ps,mes,"Entregue em "+nomeMes(mes).toLowerCase()):`<p class="tag">Defina quantas peças de cada formato o plano tem. O cliente vê o contador na área dele.</p>`}</div>
+ <div class="box"><h3 style="margin:0 0 8px">⏱ Aprovação por prazo</h3><label class="ck"><input type="checkbox" id="xPz" ${P.off?"":"checked"} ${CFG.prazo._off?"disabled":""}> Sem resposta em ${+CFG.prazo._dias||2} dias úteis, a peça conta como aprovada</label>
+  <p class="tag">${CFG.prazo._off?"Desligado para todos os clientes (Estratégia › Configurações).":"Está no contrato de conteúdo recorrente. O cliente vê quanto tempo falta em cada peça."}</p>
+  <h3 style="margin:14px 0 8px">🔗 Link do cliente</h3><p class="tag">Se o link foi parar com alguém de fora, gere um novo. O antigo para de funcionar na hora.</p><button class="btn cx" id="xTok">Gerar link novo</button></div>
+ ${pre.length?`<div class="box"><h3 style="margin:0 0 8px">📅 Pré-reservas do studio</h3>${pre.map(e=>`<div class="prer"><span><b>${fmt(e.d)} · ${e.i}–${e.f}</b><small>${esc(e.t)}</small></span><button class="btn ok" data-pok="${e.id}">Confirmar</button><button class="btn no" data-pno="${e.id}">Recusar</button></div>`).join("")}</div>`:""}
+ <div class="box"><h3 style="margin:0 0 8px">🧾 Últimas aprovações</h3>${L.length?L.map(l=>`<div class="cxlog ${l.st=="aprovado"?"ok":"aj"}"><b>${esc(l.t)}</b> · ${l.st=="aprovado"?"aprovado":"ajuste"} ${l.via=="prazo"?"pelo prazo":"por "+esc(l.quem||"")} · ${fmtq(l.em)}</div>`).join(""):`<p class="tag">Ainda sem registros. A partir de agora, toda aprovação fica guardada com nome, data e versão.</p>`}</div>`;
+ k.after(sec);
+ $("#xEsc").onclick=()=>{modal(`<div class="mh"><h2>Escopo do plano · ${esc(c)}</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Quantidade por mês. Deixe 0 no que não faz parte do plano.</p><div class="cfrm">${ESC_FMT.map(f=>`<label>${f}<input type="number" min="0" data-ef="${f}" value="${+E[f]||0}"></label>`).join("")}</div><div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="xEok">Salvar</button></div>`);
+  $("#xEok").onclick=async()=>{const o={};document.querySelectorAll("[data-ef]").forEach(i=>{if(+i.value>0)o[i.dataset.ef]=+i.value});CFG.escopo[c]=o;await sync();fecharM();toast("Escopo salvo");Cliente360(c)}};
+ $("#xPz").onchange=async e=>{CFG.prazo[c]={...(CFG.prazo[c]||{}),off:!e.target.checked};await sync();toast(e.target.checked?"Aprovação por prazo ligada":"Aprovação por prazo desligada para "+c)};
+ $("#xTok").onclick=async()=>{if(!confirm(`Gerar um link novo para ${c}? O link atual para de funcionar e você precisa mandar o novo para o cliente.`))return;CFG.tok[c]=rnd();await copiarLink(c)};
+ sec.querySelectorAll("[data-pok]").forEach(b=>b.onclick=()=>preConfirmar(b.dataset.pok,true,()=>Cliente360(c)));
+ sec.querySelectorAll("[data-pno]").forEach(b=>b.onclick=()=>preConfirmar(b.dataset.pno,false,()=>Cliente360(c)))}
+async function preConfirmar(id,ok,depois){const e=EV.find(x=>String(x.id)==String(id));if(!e)return;
+ if(ok){e.pre=false;e.t=String(e.t).replace(/^Pré-reserva · /,"Studio · ");toast("Reserva confirmada. Avise o cliente pelo WhatsApp.")}
+ else{if(!confirm("Recusar e liberar esse horário?"))return;EV.splice(EV.indexOf(e),1);toast("Horário liberado")}
+ await sync();depois&&depois()}
+
+/* Agenda: pré-reservas no topo */
+const _agenda=Agenda;
+Agenda=function(){_agenda();try{const pre=EV.filter(e=>e.pre).sort((a,b)=>(a.d+a.i)<(b.d+b.i)?-1:1);if(!pre.length)return;const m=$("#main");const d=document.createElement("div");d.className="box prebox";
+ d.innerHTML=`<h3 style="margin:0 0 8px">📅 Pré-reservas do studio esperando confirmação</h3>${pre.map(e=>`<div class="prer"><span><b>${fmt(e.d)} · ${e.i}–${e.f}</b><small>${esc(e.t)}</small></span><button class="btn ok" data-pok="${e.id}">Confirmar</button><button class="btn no" data-pno="${e.id}">Recusar</button></div>`).join("")}`;
+ m.prepend(d);d.querySelectorAll("[data-pok]").forEach(b=>b.onclick=()=>preConfirmar(b.dataset.pok,true,Agenda));d.querySelectorAll("[data-pno]").forEach(b=>b.onclick=()=>preConfirmar(b.dataset.pno,false,Agenda))}catch(e){console.error(e)}};
+
+/* Aprovações: peças perto do prazo */
+const _aprov=Aprovacoes;
+Aprovacoes=function(){_aprov();try{const perto=POSTS.filter(p=>{const f=cxPrazoFim(p);return f&&f-Date.now()<36e5*30});if(!perto.length)return;const by={};perto.forEach(p=>(by[p.c]=by[p.c]||[]).push(p));
+ const d=document.createElement("div");d.className="box przbox";d.innerHTML=`<h3 style="margin:0 0 6px">⏱ Vão contar como aprovadas por prazo nas próximas horas</h3><p class="tag" style="margin:0 0 10px">Se quiser uma resposta do cliente antes, mande um lembrete.</p>${Object.entries(by).map(([c,l])=>`<div class="prer"><span><b>${esc(c)}</b><small>${l.length} peça${l.length>1?"s":""}: ${l.map(p=>esc(p.t||p.f)).join(", ")}</small></span><button class="btn cx" data-lem="${esc(c)}">Lembrar cliente</button></div>`).join("")}`;
+ const m=$("#main");const alvo=m.querySelector(".envbox")||m.firstElementChild;alvo?alvo.after(d):m.prepend(d);d.querySelectorAll("[data-lem]").forEach(b=>b.onclick=()=>enviarCliente(b.dataset.lem))}catch(e){console.error(e)}};
+
+/* checagem do prazo também pelo app (reforço do agendamento no banco) */
+setTimeout(function prz(){if(pronto&&!TOKC&&mode=="equipe")sb.rpc("aprovar_por_prazo").then(()=>{},()=>{});setTimeout(prz,15*60e3)},20e3);
+
+/* Métricas: mostrar o mês na área do cliente */
+const _met=Metricas;
+Metricas=function(){_met();try{const r=$("#mRel");if(!r||$("#mCli"))return;const b=document.createElement("button");b.className="mbt";b.id="mCli";b.textContent="👁 Mostrar ao cliente";r.before(b);b.onclick=relParaCliente}catch(e){console.error(e)}};
+function relParaCliente(){const s=metSnap(metConta,metMes);if(!s)return toast("Sem números deste mês ainda. Lance ou puxe do Instagram primeiro.");const p=metSnap(metConta,mesMais(metMes,-1))||{};
+ const cls=Object.keys(CL).filter(c=>c!="RUAH"),norm=x=>String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");const pad=cls.find(c=>norm(c)==norm(metConta))||cls[0];
+ const ct=CFG.met.contas.find(c=>c.nome==metConta)||{};const PS=MPOST.filter(x=>x.conta==metConta&&String(x.data).slice(0,7)==metMes);
+ const top=PS.slice().sort((a,b)=>((+b.curtidas||0)+(+b.comentarios||0))-((+a.curtidas||0)+(+a.comentarios||0))).slice(0,5).map(x=>({legenda:x.legenda||"",tipo:x.tipo||"",data:x.data||"",curtidas:+x.curtidas||0,comentarios:+x.comentarios||0,link:x.link||""}));
+ const R=MREL.filter(r=>r.conta==metConta&&r.mes==metMes);const g=R.find(r=>r.agente=="Gestor de conteúdo")||R[0];const id=pad+"|"+metMes,ant=RELCLI.find(x=>x.id==id);
+ modal(`<div class="mh"><h2>Mostrar ${nomeMes(metMes)} ao cliente</h2><button class="close" data-x>✕</button></div><p class="tag" style="margin-top:0">Aparece na aba <b>Resultados</b> da área do cliente: números do mês, comparação com o mês anterior, destaques e a leitura abaixo.</p>
+ <label class="flab">Cliente</label><select id="rcC">${cls.map(c=>`<option ${c==pad?"selected":""}>${esc(c)}</option>`).join("")}</select>
+ <label class="flab">Leitura da Ruah (o cliente lê isto)</label><textarea id="rcT" rows="9">${esc(ant?ant.texto:(g?g.texto:""))}</textarea>
+ <div class="mf">${ant?`<button class="btn cx" id="rcDel" style="margin-right:auto;color:#e5484d">Tirar da área do cliente</button>`:""}<button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="rcOk">${ant?"Atualizar":"Publicar para o cliente"}</button></div>`,"wide");
+ const pick=o=>{const r={};["seguidores","novos","alcance","visualizacoes","interacoes"].forEach(k=>{if(o[k]!=null)r[k]=+o[k]});return r};
+ $("#rcOk").onclick=async()=>{const c=$("#rcC").value,idn=c+"|"+metMes;const o={id:idn,c,mes:metMes,ig:ct.ig||"",k:pick(s),prev:pick(p),top,texto:$("#rcT").value.trim(),em:new Date().toISOString(),por:eu};
+  const i=RELCLI.findIndex(x=>x.id==idn);if(i>=0)RELCLI[i]=o;else RELCLI.push(o);await sync();fecharM();toast("Publicado na área do cliente")};
+ const dl=$("#rcDel");if(dl)dl.onclick=async()=>{RELCLI.splice(RELCLI.indexOf(ant),1);await sync();fecharM();toast("Removido da área do cliente")}}
+
+/* reenvio guarda a versão anterior */
+function guardarVersao(ed){if(!ed||!(ed.fl||[]).length)return;if(!(ed.st=="ajuste"||ed.aj||ed.st=="aprovado"||ed.st=="com o cliente"))return;
+ ed.hist=[...(ed.hist||[]),{fl:ed.fl,aj:ed.aj||"",t:ed.t,cap:ed.cap||"",st:ed.st,em:new Date().toISOString()}].slice(-6)}
+
+/* ---------- Backup ---------- */
+const hojeBk=()=>iso(new Date());
+async function bkMontar(){const a=await sb.from("itens").select("id,tipo,dados");if(a.error)throw a.error;let fin=null;
+ if(souSocio()){const f=await sb.from("financeiro").select("id,tipo,dados");if(!f.error)fin=f.data}
+ return {app:"Ruah Aprova",versao:typeof APPV!="undefined"?APPV:"",em:new Date().toISOString(),por:eu,itens:a.data,financeiro:fin}}
+async function bkSalvar(manual){if(!souSocio())return{ok:false,txt:"Só sócios fazem backup"};const o=await bkMontar();const txt=JSON.stringify(o);const nome=hojeBk()+".json";
+ const up=await sb.storage.from("backups").upload(nome,new Blob([txt],{type:"application/json"}),{upsert:true,contentType:"application/json"});if(up.error){if(manual)toast("Backup: "+up.error.message);return{ok:false,txt:up.error.message}}
+ try{const l=await sb.storage.from("backups").list("",{limit:200,sortBy:{column:"name",order:"desc"}});const velhos=(l.data||[]).map(x=>x.name).filter(n=>/^\d{4}-\d{2}-\d{2}\.json$/.test(n)).slice(30);if(velhos.length)await sb.storage.from("backups").remove(velhos)}catch(e){}
+ CFG.bk.ult=hojeBk();CFG.bk.tam=txt.length;CFG.bk.n=(o.itens||[]).length+((o.financeiro||[]).length);CFG.bk.por=eu;await sync();if(manual)toast("Backup salvo ✓");return{ok:true,arquivo:nome,tamanho_kb:Math.round(txt.length/1024),registros:CFG.bk.n}}
+async function bkBaixar(){toast("Preparando backup…");const o=await bkMontar();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download=`ruah-aprova-backup-${hojeBk()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+setTimeout(function bkAuto(){try{if(pronto&&!TOKC&&souSocio()&&CFG.bk.ult!=hojeBk())bkSalvar(false).catch(()=>{})}catch(e){}setTimeout(bkAuto,3*36e5)},45e3);
+
+/* ---------- Estrategista (TI estratégico) ---------- */
+const SUG_ST=[["nova","Novas","#2541d4"],["aprovada","Aprovadas","#1fb45a"],["andamento","Em andamento","#ff7a1a"],["feita","Feitas","#16181d"],["descartada","Descartadas","#9aa0ad"]];
+let estAba="sug";
+function estSaude(){const now=Date.now(),d30=now-30*864e5;const tm=[];let aj=0,ap=0;const porCli={};
+ POSTS.forEach(p=>{const L=p.log||[];const c=p.c;porCli[c]=porCli[c]||{c,enviadas:0,aprovadas:0,ajustes:0,prazo:0,horas:[],paradas:0};const o=porCli[c];
+  L.forEach(l=>{if(new Date(l.em)<d30)return;if(l.st=="aprovado"){ap++;o.aprovadas++;if(l.via=="prazo")o.prazo++}else{aj++;o.ajustes++}});
+  if(p.st=="com o cliente"){o.enviadas++;if(p.env&&now-new Date(p.env)>2*864e5)o.paradas++}
+  const a=L.find(l=>l.st=="aprovado");if(a&&p.env){const h=(new Date(a.em)-new Date(p.env))/36e5;if(h>0&&h<24*30){tm.push(h);o.horas.push(h)}}});
+ const med=x=>x.length?x.slice().sort((a,b)=>a-b)[Math.floor(x.length/2)]:null;
+ const pedSem=PEDIDOS.filter(p=>!(p.msgs||[]).length&&now-new Date(p.rec||p.id)>864e5&&!p.interno).length;
+ const ajAbertos=POSTS.filter(p=>p.st=="ajuste").length,esper=POSTS.filter(p=>p.st=="com o cliente").length;
+ return {versao:typeof APPV!="undefined"?APPV:"",aprovacao_mediana_h:med(tm),aprovacoes_30d:ap,ajustes_30d:aj,taxa_ajuste:ap+aj?Math.round(aj/(ap+aj)*100):null,esperando_cliente:esper,ajustes_abertos:ajAbertos,pedidos_sem_resposta:pedSem,
+  pre_reservas:EV.filter(e=>e.pre).length,ultimo_backup:CFG.bk.ult||null,clientes:Object.values(porCli).filter(o=>o.c!="RUAH").map(o=>({cliente:o.c,esperando:o.enviadas,parados_2d:o.paradas,aprovadas_30d:o.aprovadas,pelo_prazo_30d:o.prazo,ajustes_30d:o.ajustes,mediana_h:med(o.horas),escopo:CFG.escopo[o.c]||null})),
+  demandas_abertas:T.filter(t=>!["aprovado","concluído"].includes(t.s)).length,demandas_atrasadas:T.filter(t=>t.d&&D(t.d)<HOJE&&!["aprovado","concluído"].includes(t.s)).length,
+  sugestoes:SUG.map(s=>({id:s.id,titulo:s.titulo,st:s.st,area:s.area,criado:s.criado}))}}
+function Estrategia(){if(!souSocio()){$("#main").innerHTML='<div class="wrap"><h1>Só para os sócios</h1></div>';return}const m=$("#main");m.className="wrap";const S=estSaude();
+ const L=SUG.slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado)));const ab=L.filter(s=>["nova","aprovada","andamento"].includes(s.st));
+ const kp=[["Aprovação (mediana)",S.aprovacao_mediana_h!=null?(S.aprovacao_mediana_h<24?Math.round(S.aprovacao_mediana_h)+"h":(S.aprovacao_mediana_h/24).toFixed(1).replace(".",",")+" dias"):"—","var(--sky)"],["Pedem ajuste",S.taxa_ajuste!=null?S.taxa_ajuste+"%":"—","var(--pink)"],["Esperando cliente",S.esperando_cliente,"var(--lav)"],["Pedidos sem resposta",S.pedidos_sem_resposta,"var(--peach)"],["Demandas atrasadas",S.demandas_atrasadas,"var(--yel)"],["Último backup",S.ultimo_backup?fmt(S.ultimo_backup):"nunca","var(--mint)"]];
+ m.innerHTML=`<div class="fcobh"><div><h1 style="margin:0">🧭 Estratégia</h1><p class="tag">O Estrategista é o TI estratégico da Ruah: olha como o app e a operação estão rodando e sugere o que melhorar. Ele só sugere; vocês decidem.</p></div><button class="btn pri" id="eNova">+ Registrar ideia</button></div>
+ <div class="estag"><div class="bt fa" style="background:#16181d;color:#fff"><div class="k"><i></i>Estrategista<em>${(()=>{const u=L.find(s=>s.origem=="Estrategista");return u?"última sugestão "+fmtq(u.criado):"roda toda segunda às 9h"})()}</em></div><div class="fai">🧭</div><div class="t2">Lê os números do app (aprovações, ajustes, pedidos, agenda, clientes), compara com as semanas anteriores e traz até 5 sugestões por semana, com o porquê, o como e o esforço.</div></div>
+ <div class="mk">${kp.map(([l,v,bg],i)=>`<div class="bt" style="background:${bg};--j:${i}"><small>${l}</small><b>${v}</b></div>`).join("")}</div></div>
+ <nav class="fnav">${[["sug","Sugestões ("+ab.length+")","💡"],["cli","Por cliente","👥"],["cfg","Backup e configurações","🛟"]].map(([k,l,i])=>`<button class="${k==estAba?"on":""}" data-ea="${k}"><span>${i}</span>${l}</button>`).join("")}</nav><div id="ebody"></div>`;
+ m.querySelectorAll("[data-ea]").forEach(b=>b.onclick=()=>{estAba=b.dataset.ea;Estrategia()});$("#eNova").onclick=()=>estEditar();
+ const B=$("#ebody");
+ if(estAba=="sug"){B.innerHTML=SUG_ST.map(([k,l,c])=>{const it=L.filter(s=>s.st==k);if(!it.length&&k!="nova")return "";return `<h3 class="csec" style="color:${c}">${l} <small>${it.length}</small></h3>${it.map(s=>`<div class="sugc st-${s.st}"><div class="sugh"><b>${esc(s.titulo)}</b><span class="chip">${esc(s.area||"Geral")}</span>${s.impacto?`<span class="chip imp-${esc(s.impacto)}">impacto ${esc(s.impacto)}</span>`:""}${s.esforco?`<span class="chip">esforço ${esc(s.esforco)}</span>`:""}</div>${s.porque?`<p><b>Por quê:</b> ${esc(s.porque)}</p>`:""}${s.como?`<p><b>Como:</b> ${esc(s.como)}</p>`:""}<div class="sugf"><small class="tag">${esc(s.origem||"")} · ${fmtq(s.criado)}${s.por?" · "+esc(s.st)+" por "+esc(s.por):""}</small>${k=="nova"?`<button class="btn ok" data-sst="aprovada" data-sid="${s.id}">Aprovar</button><button class="btn no" data-sst="descartada" data-sid="${s.id}">Descartar</button>`:k=="aprovada"?`<button class="btn cx" data-sst="andamento" data-sid="${s.id}">Começar</button><button class="btn cx" data-sst="feita" data-sid="${s.id}">Feita</button>`:k=="andamento"?`<button class="btn cx" data-sst="feita" data-sid="${s.id}">Marcar como feita</button>`:""}</div></div>`).join("")||`<p class="tag">Nenhuma sugestão nova. O Estrategista roda toda segunda; você também pode registrar uma ideia.</p>`}`}).join("");
+  B.querySelectorAll("[data-sst]").forEach(b=>b.onclick=async()=>{const s=SUG.find(x=>String(x.id)==b.dataset.sid);s.st=b.dataset.sst;s.por=eu;s.em=new Date().toISOString();await sync();if(s.st=="aprovada")festa();Estrategia()})}
+ if(estAba=="cli"){B.innerHTML=`<div class="box"><table class="lgt"><tr><th>Cliente</th><th>Esperando</th><th>Parados +2 dias</th><th>Aprovadas (30d)</th><th>Pelo prazo</th><th>Ajustes (30d)</th><th>Tempo até aprovar</th></tr>${S.clientes.map(o=>`<tr><td><b>${esc(o.cliente)}</b></td><td>${o.esperando}</td><td>${o.parados_2d?`<b style="color:#e5484d">${o.parados_2d}</b>`:0}</td><td>${o.aprovadas_30d}</td><td>${o.pelo_prazo_30d}</td><td>${o.ajustes_30d}</td><td>${o.mediana_h!=null?(o.mediana_h<24?Math.round(o.mediana_h)+"h":(o.mediana_h/24).toFixed(1).replace(".",",")+" d"):"—"}</td></tr>`).join("")}</table><p class="tag">Os registros começaram em 14/12/2026; os números ficam mais confiáveis com o tempo.</p></div>`}
+ if(estAba=="cfg"){const P=CFG.prazo;B.innerHTML=`<div class="fg2"><div class="box"><h3 style="margin:0 0 8px">🛟 Backup</h3><p class="tag">Todo dia o app guarda uma cópia completa (clientes, peças, pedidos, agenda e financeiro) numa pasta privada do Supabase e mantém os últimos 30 dias. Para ter uma cópia fora do Supabase, baixe e guarde no seu Drive de vez em quando.</p>
+  <p><b>Último backup:</b> ${CFG.bk.ult?fmt(CFG.bk.ult)+` · ${CFG.bk.n||"?"} registros · ${Math.round((CFG.bk.tam||0)/1024)} KB${CFG.bk.por?" · por "+esc(CFG.bk.por):""}`:"ainda nenhum"}</p>
+  <div class="row"><button class="btn pri" id="bkJa">Fazer backup agora</button><button class="btn cx" id="bkDl">Baixar cópia (.json)</button></div><div id="bkL" class="tag" style="margin-top:10px"></div></div>
+  <div class="box"><h3 style="margin:0 0 8px">⏱ Aprovação por prazo</h3><label class="ck"><input type="checkbox" id="pzG" ${P._off?"":"checked"}> Ligada para todos os clientes</label>
+  <label class="flab">Dias úteis sem resposta para contar como aprovado</label><input type="number" min="1" max="10" id="pzD" value="${+P._dias||2}" style="max-width:120px">
+  <p class="tag">O banco confere a cada 15 minutos. Cada cliente pode ser desligado no perfil dele (Clientes › cliente).</p></div></div>`;
+  $("#bkJa").onclick=async()=>{const r=await bkSalvar(true);Estrategia()};$("#bkDl").onclick=()=>bkBaixar();
+  $("#pzG").onchange=async e=>{P._off=!e.target.checked;await sync();toast(e.target.checked?"Aprovação por prazo ligada":"Aprovação por prazo desligada para todos")};
+  $("#pzD").onchange=async e=>{P._dias=Math.max(1,Math.min(10,+e.target.value||2));await sync();toast("Prazo: "+P._dias+" dias úteis")};
+  sb.storage.from("backups").list("",{limit:40,sortBy:{column:"name",order:"desc"}}).then(r=>{const el=$("#bkL");if(el&&r.data)el.innerHTML=r.data.length?"Guardados: "+r.data.map(x=>esc(x.name.replace(".json",""))).join(" · "):"Nenhum backup guardado ainda."})}}
+function estEditar(){modal(`<div class="mh"><h2>Registrar ideia de melhoria</h2><button class="close" data-x>✕</button></div><div class="cfrm"><label class="w">O que melhorar<input id="sgT"></label><label class="w">Por quê<textarea id="sgP" rows="2"></textarea></label><label class="w">Como<textarea id="sgC" rows="2"></textarea></label>
+ <label>Área<select id="sgA">${["App","Aprovação","Área do cliente","Pedidos","Studio","Financeiro","Métricas","Operação","Comercial"].map(a=>`<option>${a}</option>`).join("")}</select></label><label>Impacto<select id="sgI"><option>alto</option><option selected>médio</option><option>baixo</option></select></label></div>
+ <div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="sgOk">Salvar</button></div>`,"wide");
+ $("#sgOk").onclick=async()=>{const t=$("#sgT").value.trim();if(!t)return toast("Escreva a ideia");SUG.push({id:Date.now(),titulo:t,porque:$("#sgP").value.trim(),como:$("#sgC").value.trim(),area:$("#sgA").value,impacto:$("#sgI").value,esforco:"",st:"nova",origem:eu||"Equipe",criado:new Date().toISOString()});await sync();fecharM();Estrategia()}}
+async function estPonte(q){if(!souSocio())return{ok:false,txt:"Só os sócios"};
+ if(q.op=="est_dados")return{ok:true,hoje:iso(new Date()),saude:estSaude(),sugestoes:SUG.map(s=>({id:s.id,titulo:s.titulo,porque:s.porque,area:s.area,impacto:s.impacto,esforco:s.esforco,st:s.st,origem:s.origem,criado:s.criado,por:s.por||""}))};
+ if(q.op=="est_sugerir"){const t=String(q.titulo||"").trim();if(!t)return{ok:false,txt:"titulo vazio"};if(SUG.some(s=>s.titulo.toLowerCase()==t.toLowerCase()&&["nova","aprovada","andamento"].includes(s.st)))return{ok:false,txt:"já existe uma sugestão aberta igual"};
+  const s={id:Date.now()+Math.floor(Math.random()*99),titulo:t.slice(0,160),porque:String(q.porque||"").slice(0,800),como:String(q.como||"").slice(0,800),area:String(q.area||"App").slice(0,40),impacto:["alto","médio","baixo"].includes(q.impacto)?q.impacto:"médio",esforco:["alto","médio","baixo"].includes(q.esforco)?q.esforco:"",st:"nova",origem:"Estrategista",criado:new Date().toISOString()};
+  SUG.push(s);await salvarJa();try{avisar("🧭 Estrategista sugere",s.titulo,"estrategia",false,true)}catch(e){notif("🧭 Estrategista sugere",s.titulo,"estrategia","🧭")}return{ok:true,id:s.id}}
+ if(q.op=="bk_salvar")return await bkSalvar(false);
+ return{ok:false,txt:"op desconhecida"}}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
@@ -2657,6 +2888,7 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(q.op=="msg"){const k=String(q.origem||"").trim();if(k&&MSGS.some(x=>x.origem==k))r={ok:true,dup:true};else{const x={id:Date.now()+Math.floor(Math.random()*999),conversa:q.conversa||"",cliente:q.cliente||"",autor:q.autor||"",quando:q.quando||new Date().toISOString(),resumo:q.resumo||"",tipo:["demanda","conversa","esperando"].includes(q.tipo)?q.tipo:"conversa",card:q.card||null,ok:false,origem:k};MSGS.unshift(x);if(MSGS.length>300)MSGS.length=300;await salvarJa();if(x.tipo=="esperando")avisar("⏳ Cliente esperando resposta",`${x.conversa}: ${x.resumo}`,"crm",false);r={ok:true,id:x.id}}}
  else if(q.op=="varredura"){CFG.crm={ultima:Date.now(),resumo:String(q.resumo||"").slice(0,400)};await salvarJa();r={ok:true}}
  else if(/^(met|stu)_/.test(String(q.op||"")))r=(await metPonte(q))||{ok:false,txt:"op desconhecida"}
+ else if(/^(est|bk)_/.test(String(q.op||"")))r=await estPonte(q)
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
