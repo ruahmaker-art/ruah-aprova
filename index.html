@@ -1941,7 +1941,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14j";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14k";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -3533,7 +3533,7 @@ function pubConverter(it){if(it.convP)return it.convP;it.conv="convertendo";it.c
   const M=await mbLoad();const input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(it.f)});
   const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:"in-memory"}),target:new M.BufferTarget()});
   const dim=it.w>=it.h?{width:Math.min(1920,it.w)}:{height:Math.min(1920,it.h)};
-  const dur=it.dur||60,teto=(PUB_MAX[PUB.tipo]*0.85*8388608)/dur-320e3,br=Math.max(2.5e6,Math.min(16e6,teto));
+  const dur=it.dur||60,teto=(PUB_MAX[PUB.tipo]*0.85*8388608)/dur-320e3,br=Math.max(2.5e6,Math.min(10e6,teto));
   const VC=window.__pubVC||"avc",AC=window.__pubAC||"aac";
   if(M.canEncodeVideo&&!(await M.canEncodeVideo(VC)))throw new Error("este navegador não consegue gerar vídeo H.264; abra o app no Chrome ou no Safari atualizado");
   const podeAAC=!M.canEncodeAudio||await M.canEncodeAudio(AC);
@@ -3634,8 +3634,7 @@ pubEnviar=async function(c){if(PUB.enviando)return;PUB.enviando=true;const conta
   for(let n=0;n<I.length;n++){const it=I[n];pubProg(`Preparando e enviando ${n+1} de ${I.length}`,Math.round(n/I.length*100));
    if(it.video&&it.mb>PUB_MB){pubProg(`Enviando vídeo ${n+1} de ${I.length} direto para o Instagram (${it.mb.toFixed(0)} MB)…`);
     const ini=await igCall("up_iniciar",{conta,tipo:PUB.tipo,filho:PUB.tipo=="CARROSSEL",legenda:PUB.legenda,no_feed:PUB.noFeed,colab:PUB.colab,capa:capaUrl||undefined});if(!ini.ok)throw new Error(ini.erro||"o Instagram não abriu o envio");
-    const {data:dd,error:ee}=await sb.functions.invoke(IG_FN,{body:it.f,headers:{"x-acao":"up_parte","x-conta":encodeURIComponent(conta),"x-container":ini.id,"x-total":String(it.f.size),"Content-Type":"application/octet-stream"}});
-    if(ee||!dd||!dd.ok){let m=ee&&ee.message;try{m=(await ee.context.json()).erro||m}catch(x){}throw new Error("o vídeo "+(n+1)+" não subiu: "+(m||(dd&&dd.erro)||""))}
+    await pubPartes(it.f,conta,ini.id,(pct)=>pubProg(`Enviando vídeo ${n+1} de ${I.length} para o Instagram`,pct));
     midias.push({container:ini.id,video:true});continue}
    let blob=it.f,ext=(it.f.name.split(".").pop()||"mp4").toLowerCase(),ctp=it.f.type||"video/mp4";
    if(!it.video){blob=await pubJpeg(it,PUB.tipo=="FEED"?Math.min(1.91,Math.max(0.8,it.w/it.h)):alvo);ext="jpg";ctp="image/jpeg"}
@@ -3651,6 +3650,19 @@ pubEnviar=async function(c){if(PUB.enviando)return;PUB.enviando=true;const conta
   else toast("Enviado. O Instagram ainda está processando; acompanhe em “Publicados pelo app”.");
  }catch(e){toast("Não publicou: "+e.message);if(enviados.length)sb.storage.from("insta-pub").remove(enviados).catch(()=>{})}
  finally{PUB.enviando=false;PUB.etapa="";PUB.hist=null;if(view=="metricas"&&metAba=="publicar"&&metConta==conta)Metricas();else pubHistorico(true)}};
+
+/* envio do vídeo em partes de 4 MB (cada parte é rápida; tenta de novo se a internet oscilar) */
+async function pubPartes(f,conta,cid,prog){const CH=4*1048576,tot=f.size;
+ for(let off=0;off<tot;off+=CH){const ult=off+CH>=tot;let tent=0;
+  while(true){tent++;prog(Math.round(off/tot*100));
+   const {data:dd,error:ee}=await sb.functions.invoke(IG_FN,{body:f.slice(off,off+CH),headers:{"x-acao":"up_parte","x-conta":encodeURIComponent(conta),"x-container":cid,"x-total":String(tot),"x-offset":String(off),"Content-Type":"application/octet-stream"}});
+   if(!ee&&dd&&dd.ok)break;
+   let m=ee&&ee.message;try{m=(await ee.context.json()).erro||m}catch(x){}m=m||(dd&&dd.erro)||"";
+   /* a última parte às vezes demora porque a Meta já começa a processar: se o servidor cansou de esperar, o envio já foi */
+   const st=ee&&ee.context&&ee.context.status;
+   if(ult&&(st==504||st==546||st==408||/timeout|time out|Failed to send/i.test(m)))break;
+   if(tent>=3)throw new Error("o vídeo não subiu ("+m+")");await new Promise(r=>setTimeout(r,1500*tent))}}
+ prog(100)}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
