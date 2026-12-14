@@ -1941,7 +1941,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14l";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14m";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -3529,22 +3529,30 @@ PUB.colabs=PUB.colabs||[];PUB.capaUrl="";PUB.capaT=null;
 const pubPrecisaConv=it=>it.video&&it.w&&(Math.max(it.w,it.h)>1920||it.mb>44);
 function pubItemProg(it){const e=document.querySelector(`[data-cv="${it.id}"]`);if(e){e.querySelector("i").style.width=(it.cpct||0)+"%";e.querySelector("small").textContent=`Convertendo para 1080p · ${it.cpct||0}%`}const g=$("#pubGo");if(g)g.disabled=true}
 function pubConverter(it){if(it.convP)return it.convP;it.conv="convertendo";it.cpct=0;
- it.convP=(async()=>{if(typeof VideoEncoder=="undefined")throw new Error("este navegador não converte vídeo (use o Chrome ou o Safari atualizado)");
-  const M=await mbLoad();const input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(it.f)});
-  const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:"in-memory"}),target:new M.BufferTarget()});
-  const dim=it.w>=it.h?{width:Math.min(1920,it.w)}:{height:Math.min(1920,it.h)};
-  /* mira em até ~44 MB: assim o vídeo vai pelo caminho mais seguro (o Instagram baixa do nosso link) */
-  const dur=it.dur||60,teto=(44*8388608)/dur-300e3,br=Math.max(3.5e6,Math.min(10e6,teto));
-  const VC=window.__pubVC||"avc",AC=window.__pubAC||"aac";
-  if(M.canEncodeVideo&&!(await M.canEncodeVideo(VC)))throw new Error("este navegador não consegue gerar vídeo H.264; abra o app no Chrome ou no Safari atualizado");
-  const podeAAC=!M.canEncodeAudio||await M.canEncodeAudio(AC);
-  const conv=await M.Conversion.init({input,output,showWarnings:false,video:{...dim,fit:"contain",codec:VC,quality:new M.Quality({bitrate:br,bitrateMode:"variable"}),forceTranscode:true},audio:tr=>tr.codec==AC||!podeAAC?{}:{codec:AC,quality:new M.Quality({bitrate:256e3})}});
-  if(!conv.isValid)throw new Error("não deu para ler esse vídeo ("+(conv.discardedTracks||[]).map(d=>d.reason).join(", ")+")");
-  conv.onProgress=p=>{it.cpct=Math.round(p*100);pubItemProg(it)};
-  await conv.execute();
-  const f=new File([output.target.buffer],it.nome.replace(/\.[^.]+$/,"")+"_1080p.mp4",{type:"video/mp4"});
+ it.convP=(async()=>{let f=null,ultimoErro="";
+  try{if(typeof VideoEncoder=="undefined")throw new Error("navegador sem conversor");
+   const M=await mbLoad();const VC=window.__pubVC||"avc",AC=window.__pubAC||"aac";
+   if(M.canEncodeVideo&&!(await M.canEncodeVideo(VC)))throw new Error("navegador sem H.264");
+   const podeAAC=!M.canEncodeAudio||await M.canEncodeAudio(AC);
+   const dim=it.w>=it.h?{width:Math.min(1920,it.w)}:{height:Math.min(1920,it.h)};
+   /* mira em até ~44 MB: assim o vídeo vai pelo caminho mais seguro (o Instagram baixa do nosso link) */
+   const dur=it.dur||60,br=Math.round(Math.max(3.5e6,Math.min(10e6,(44*8388608)/dur-300e3)));
+   const tentativas=[
+    {video:{...dim,fit:"contain",codec:VC,quality:new M.Quality({bitrate:br}),forceTranscode:true},audio:tr=>tr.codec==AC||!podeAAC?{}:{codec:AC,quality:new M.Quality({bitrate:256000})}},
+    {video:{...dim,fit:"contain",codec:VC,quality:new M.Quality({bitrate:br}),forceTranscode:true,hardwareAcceleration:"prefer-software"},audio:{}},
+    {video:{...dim,fit:"contain",codec:VC,quality:new M.Quality({bitrate:br}),forceTranscode:true},audio:{discard:true}}];
+   for(const op of tentativas){try{
+     const input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(it.f)});
+     const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:"in-memory"}),target:new M.BufferTarget()});
+     const conv=await M.Conversion.init({input,output,showWarnings:false,...op});
+     if(!conv.isValid)throw new Error((conv.discardedTracks||[]).map(d=>d.reason).join(", ")||"vídeo inválido");
+     conv.onProgress=p=>{it.cpct=Math.round(p*100);pubItemProg(it)};await conv.execute();
+     f=new File([output.target.buffer],it.nome.replace(/\.[^.]+$/,"")+"_1080p.mp4",{type:"video/mp4"});
+     if(op.audio&&op.audio.discard)it.semAudio=true;break}catch(e){ultimoErro=e.message;console.warn("conversão",e)}}
+  }catch(e){ultimoErro=e.message}
+  if(!f){/* não conseguiu converter: segue com o arquivo original, como no Instagram */it.conv="original";it.convErr=ultimoErro;pubDesenhar();return it.f}
   it.orig={w:it.w,h:it.h,mb:it.mb};it.f=f;it.mb=f.size/1048576;const m=await pubLerVideo(f);it.w=m.w||it.w;it.h=m.h||it.h;it.conv="ok";pubDesenhar();return f})();
- it.convP.catch(e=>{it.conv="erro";it.convErr=e.message;pubDesenhar()});return it.convP}
+ return it.convP}
 const _pubAddV1=pubAdd;
 pubAdd=async function(files){const antes=new Set(PUB.itens.map(i=>i.id));await _pubAddV1(files);
  PUB.itens.filter(i=>!antes.has(i.id)).forEach(it=>{if(pubPrecisaConv(it)){pubConverter(it);pubDesenhar()}});
@@ -3552,7 +3560,6 @@ pubAdd=async function(files){const antes=new Set(PUB.itens.map(i=>i.id));await _
 function pubAvisos(){const A=[],t=PUB.tipo,I=PUB.itens;
  if(t=="CARROSSEL"&&I.length==1)A.push("Carrossel precisa de pelo menos 2 itens.");
  I.forEach((i,n)=>{const q=`${I.length>1?"Item "+(n+1)+": ":""}`;
-  if(i.conv=="erro")A.push(q+"não consegui converter o vídeo: "+(i.convErr||"")+". Ele precisa ser convertido antes de subir.");
   if(i.video&&i.conv!="convertendo"&&i.mb>PUB_MAX[t])A.push(q+`vídeo com ${i.mb.toFixed(0)} MB: o Instagram aceita até ${PUB_MAX[t]} MB neste formato.`);
   if(i.video&&t=="REELS"&&i.dur&&(i.dur<3||i.dur>900))A.push(q+"Reels precisa ter entre 3 s e 15 min.");
   if(i.video&&t=="STORIES"&&i.dur>60)A.push(q+"vídeo de Stories precisa ter até 60 s.");
@@ -3563,11 +3570,11 @@ function pubAvisos(){const A=[],t=PUB.tipo,I=PUB.itens;
  if(PUB.colabs.length>3)A.push("O Instagram aceita até 3 colaboradores por post.");
  return A}
 function pubPronto(){const t=PUB.tipo,I=PUB.itens;if(!I.length)return false;if(t=="CARROSSEL"&&I.length<2)return false;if(t=="REELS"&&!I[0].video)return false;
- if(I.some(i=>i.conv=="convertendo"||i.conv=="erro"))return false;
+ if(I.some(i=>i.conv=="convertendo"))return false;
  return !pubAvisos().some(a=>/limite|precisa|recusa|passou|aceita até|até 3/.test(a))}
 function pubDesenhar(){const L=$("#pubLista");if(!L)return;const I=PUB.itens;
  L.innerHTML=I.map((i,n)=>`<div class="pubit"><span class="pubn">${n+1}</span>${i.video?`<video src="${i.prev}" muted></video>`:`<img src="${i.prev}" alt="">`}<div class="pubin"><b>${esc(i.nome)}</b><small>${i.video?"Vídeo · "+(i.dur?Math.round(i.dur)+" s · ":""):"Foto · "}${i.orig?i.orig.w+"×"+i.orig.h+" → ":""}${i.w&&i.h?i.w+"×"+i.h+" · ":""}${i.mb.toFixed(1)} MB</small>
-  ${i.conv=="convertendo"?`<div class="pubcv" data-cv="${i.id}"><span><i style="width:${i.cpct||0}%"></i></span><small>Convertendo para 1080p · ${i.cpct||0}%</small></div>`:i.conv=="ok"?`<small class="pubok">✓ Convertido em alta qualidade para o padrão do Instagram</small>`:i.conv=="erro"?`<small class="neg">Não converteu: ${esc(i.convErr||"")}</small>`:""}</div>
+  ${i.conv=="convertendo"?`<div class="pubcv" data-cv="${i.id}"><span><i style="width:${i.cpct||0}%"></i></span><small>Convertendo para 1080p · ${i.cpct||0}%</small></div>`:i.conv=="ok"?`<small class="pubok">✓ Convertido em alta qualidade para o padrão do Instagram</small>`:i.conv=="original"?`<small class="pubok" style="color:#8a5a00!important">Vai subir o arquivo original, como está</small>`:""}${i.semAudio?`<small class="neg">Atenção: o áudio deste vídeo não pôde ser mantido</small>`:""}</div>
   <div class="pubib">${I.length>1?`<button data-up="${n}" ${n==0?"disabled":""} title="Subir">↑</button><button data-dn="${n}" ${n==I.length-1?"disabled":""} title="Descer">↓</button>`:""}<button data-rm="${n}" title="Tirar">✕</button></div></div>`).join("");
  L.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{const n=+b.dataset.up;[I[n-1],I[n]]=[I[n],I[n-1]];pubDesenhar()});
  L.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{const n=+b.dataset.dn;[I[n+1],I[n]]=[I[n],I[n+1]];pubDesenhar()});
