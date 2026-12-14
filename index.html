@@ -813,6 +813,19 @@ label.drop{transition:all .15s}
 .anxup{display:flex;flex-direction:column;gap:4px;margin-top:8px}.anxl{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center;font-size:12.5px;background:#f6f7fb;border-radius:10px;padding:6px 10px}
 .anxl b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anxl small{color:#8a8f9e}.anxl em{font-style:normal;font-weight:700;color:#8a8f9e;font-size:11.5px}
 .anxl.up em{color:#2541d4}.anxl.ok em{color:#1fb45a}.anxl.err{background:#fdeeee}.anxl.err em{color:#e5484d}
+.glprev{background:#f6f7fb;border:1px dashed #c9cfdc;border-radius:12px;padding:12px 14px}.glprev small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#8a8f9e;margin-bottom:6px}.glprev p{margin:0;font-size:13.5px;line-height:1.55;color:#3a3f4c;max-height:200px;overflow:auto}
+.gl-msg{text-align:left;max-width:640px;margin-left:auto!important;margin-right:auto!important}
+.cfrm .glprev{grid-column:1/-1}
+/* Pix avulso */
+.pxg{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start;margin-bottom:18px}@media(max-width:900px){.pxg{grid-template-columns:1fr}}
+.pxa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pxa .btn[disabled]{opacity:.4;pointer-events:none}
+.pxp{position:sticky;top:90px}.pxcel{background:#e9e1d8;border-radius:26px;overflow:hidden;border:8px solid #16181d;max-width:380px;margin:0 auto;box-shadow:0 20px 50px rgba(20,30,80,.18)}
+.pxch{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;padding:12px 14px}.pxch span{width:32px;height:32px;border-radius:50%;background:#dfe5e3;color:#075e54;display:flex;align-items:center;justify-content:center;font-weight:800}
+.pxcb{padding:14px 12px 18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-height:420px;max-height:640px;overflow:auto}
+.pxcard{background:#fff;border-radius:14px;padding:16px;text-align:center;width:78%;box-shadow:0 1px 1px rgba(0,0,0,.08)}.pxcard small{font-size:9px;font-weight:800;letter-spacing:.3em;color:#16181d}.pxcard b{display:block;font-size:28px;letter-spacing:-.02em;margin:6px 0 2px}.pxcard span{display:block;font-size:12px;color:#6b7180}
+.pxqr{width:150px;margin:10px auto 6px}.pxqr svg{width:100%;height:auto;display:block}.pxcard em{font-style:normal;font-size:10.5px;color:#8a8f9e}
+.pxbub{background:#d9fdd3;border-radius:12px 0 12px 12px;padding:9px 11px 18px;font-size:13px;line-height:1.45;color:#111b21;max-width:88%;word-break:break-word;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}.pxbub i{position:absolute;right:8px;bottom:3px;font-style:normal;font-size:10px;color:#53bdeb}
+.pxvz{align-self:center;margin:auto;color:#6b655b;font-size:13px;text-align:center;max-width:240px}
 </style></head><body>
 
 <style>
@@ -1870,7 +1883,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14c";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14e";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -2058,7 +2071,7 @@ async function Financeiro(re){const m=$("#main");m.className="wrap finw";documen
  if(!finCarregado){m.innerHTML='<div class="flock"><div class="fl-ic">⏳</div><h2>Abrindo o Ruah Finanças…</h2></div>';const ok=await finCarregar();if(!ok){m.innerHTML=`<div class="flock"><div class="fl-ic">⚠️</div><h2>Não consegui abrir</h2><p class="lead">A tabela do financeiro ainda não existe ou você não tem acesso.</p></div>`;return}finTempoReal()}
  let ok=false;try{ok=+sessionStorage.getItem("ra_fin")>Date.now()}catch(e){}if(!ok)return finPin(m);try{sessionStorage.setItem("ra_fin",Date.now()+30*6e4)}catch(e){}
  if(!finMes)finMes=mesPadrao();gerarCobrancas(finMes,true);
- const A=[["geral","Visão geral","📊"],["cobrancas","Cobranças","💸"],["cliente","Clientes","👥"],["fixo","Custos fixos","🏠"],["software","Softwares","💻"],["extra","Gastos extras","🧾"],["entrada","Clientes avulsos","🙋"],["balancete","Balancete","📒"],["relatorios","Relatórios","🗂"],["agentes","Agentes","🤖"],["contratos","Contratos","⚖️"]];
+ const A=[["geral","Visão geral","📊"],["cobrancas","Cobranças","💸"],["pix","Pix avulso","⚡"],["cliente","Clientes","👥"],["fixo","Custos fixos","🏠"],["software","Softwares","💻"],["extra","Gastos extras","🧾"],["entrada","Clientes avulsos","🙋"],["balancete","Balancete","📒"],["relatorios","Relatórios","🗂"],["agentes","Agentes","🤖"],["contratos","Contratos","⚖️"]];
  const pend=FIN.proposta.filter(p=>p.st=="pendente").length;
  m.innerHTML=`<div class="fhead"><div class="fbrand"><span class="fbi">R$</span><div><b>Ruah Finanças</b><small>Área privada · ${esc(eu||"")}</small></div></div>
  <div class="fmes"><button class="fmb" id="fmA">‹</button><b>${nomeMes(finMes)}</b><button class="fmb" id="fmP">›</button></div><button class="btn cx" id="flock">🔒 Trancar</button></div>
@@ -2066,7 +2079,7 @@ async function Financeiro(re){const m=$("#main");m.className="wrap finw";documen
  m.querySelectorAll("[data-fa]").forEach(b=>b.onclick=()=>{finAba=b.dataset.fa;Financeiro()});
  $("#fmA").onclick=()=>{finMes=mesMais(finMes,-1);Financeiro()};$("#fmP").onclick=()=>{finMes=mesMais(finMes,1);Financeiro()};
  $("#flock").onclick=()=>{try{sessionStorage.removeItem("ra_fin")}catch(e){}Financeiro()};
- const B=$("#fbody");({geral:fGeral,cobrancas:fCobrancas,balancete:fBalancete,relatorios:fRelatorios,agentes:fAgentes,contratos:fContratos}[finAba]||fLista)(B,finAba);if(!re)contar(B)}
+ const B=$("#fbody");({geral:fGeral,cobrancas:fCobrancas,balancete:fBalancete,relatorios:fRelatorios,agentes:fAgentes,contratos:fContratos,pix:fPix}[finAba]||fLista)(B,finAba);if(!re)contar(B)}
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("ruah-fin:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function finPin(m){const tem=!!FIN.cfg.pin;m.innerHTML=`<div class="flock"><div class="fl-ic">🔐</div><h2>${tem?"Digite o PIN do financeiro":"Crie o PIN do financeiro"}</h2><p class="lead">${tem?"Área privada dos sócios.":"Escolha um PIN de 4 a 8 números. Ele vale para o Vinícius e o Álvaro."}</p>
  <div class="pinb"><input id="pn" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">${tem?"":'<input id="pn2" type="password" inputmode="numeric" maxlength="8" placeholder="repita" autocomplete="off">'}<button class="btn pri" id="pok">${tem?"Entrar":"Criar PIN"}</button></div></div>`;
@@ -2974,6 +2987,12 @@ const galPagas=(g,s)=>(s.compras||[]).filter(c=>(g.pagas||{})[c.id]).reduce((a,c
 const galPend=(g,s)=>(s.compras||[]).filter(c=>!(g.pagas||{})[c.id]);
 const galStatus=g=>g.arquivada?"arquivada":g.entrega&&g.entregue?"entregue":(galSel(g).st=="enviada"?"enviada":"aberta");
 const galLink=g=>location.origin+location.pathname+"?g="+g.tok;
+const GAL_MODELOS=[
+ ["Família","Oi, {nome}! Que alegria foi registrar esse momento com vocês.\n\nAqui estão as fotos do {titulo}. Escolham com calma as {limite} favoritas: é só tocar no ♡ das que mais tocarem o coração de vocês. Se quiserem levar mais alguma, dá para adicionar fotos extras.\n\nQuando terminarem, toquem em \"Enviar seleção\" e a gente começa o tratamento.\n\nCom carinho,\nequipe Ruah Lab"],
+ ["Casal","{nome}, que dia bonito foi esse!\n\nSeparamos aqui as fotos do {titulo} para vocês escolherem juntos. O pacote tem {limite} fotos: toquem no ♡ das favoritas e, se ficar difícil escolher, dá para levar fotos extras.\n\nQuando a seleção estiver do jeito de vocês, é só enviar que a gente cuida do resto.\n\nCom carinho,\nequipe Ruah Lab"],
+ ["Gestante e recém-nascido","{nome}, obrigado por deixarem a gente fazer parte de um começo tão especial.\n\nAs fotos do {titulo} estão aqui. Escolham as {limite} que mais contam essa história: toquem no ♡ das favoritas. Se quiserem guardar mais lembranças, dá para adicionar fotos extras.\n\nQuando terminarem, é só enviar a seleção.\n\nCom carinho,\nequipe Ruah Lab"],
+ ["Ensaio individual","Oi, {nome}! Foi muito bom fotografar com você.\n\nAqui estão as fotos do {titulo}. Escolha as {limite} que mais têm a sua cara: é só tocar no ♡. Se quiser mais alguma, dá para adicionar fotos extras.\n\nQuando terminar, toque em \"Enviar seleção\" e a gente começa o tratamento.\n\nUm abraço,\nequipe Ruah Lab"]];
+function galMsg(g,txt){const t=txt!=null?txt:(g.msg||"");return t.split("{nome}").join(g.cliente||"").split("{titulo}").join(g.titulo?g.titulo.charAt(0).toLowerCase()+g.titulo.slice(1):"ensaio").split("{limite}").join(String(+g.limite||50)).split("{fotos}").join(String((g.fotos||[]).length))}
 const galCapa=g=>{const f=(g.fotos||[]).find(x=>x.id==g.capa)||(g.fotos||[])[0];return f?f.t:""};
 
 /* ---------- Pix copia e cola (BR Code) ---------- */
@@ -3006,16 +3025,20 @@ function Galerias(){const m=$("#main");m.className="wrap";const g=galAberta&&GAL
  ${arq.length?`<h3 class="csec">Arquivadas <small>${arq.length}</small></h3><div class="glgrid arq">${arq.map(cardG).join("")}</div>`:""}`;
  $("#gNova").onclick=()=>galConfig(null);m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{galAberta=b.dataset.go;galFiltro="todas";galSecao="";Galerias();scrollTo(0,0)})}
 
-function galConfig(g){const novo=!g;g=g||{limite:50,preco:20,cor:"#2541d4",marca:true,data:iso(new Date())};const cls=Object.keys(CL).filter(c=>c!="RUAH");
+function galConfig(g){const novo=!g;g=g||{limite:50,preco:11,cor:"#2541d4",marca:true,data:iso(new Date())};const cls=Object.keys(CL).filter(c=>c!="RUAH");
  modal(`<div class="mh"><h2>${novo?"Nova galeria":"Informações da galeria"}</h2><button class="close" data-x>✕</button></div>
  <div class="cfrm"><label class="w">Nome do cliente (aparece na galeria)<input id="gfN" value="${esc(g.cliente||"")}" placeholder="Ex.: Família Souza"></label>
  <label class="w">Título<input id="gfT" value="${esc(g.titulo||"")}" placeholder="Ex.: Ensaio de Natal"></label>
  <label>Data do ensaio<input type="date" id="gfD" value="${esc(g.data||"")}"></label><label>Cliente da Ruah (opcional)<select id="gfC"><option value="">—</option>${cls.map(c=>`<option ${g.c==c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
- <label class="w">Mensagem de boas-vindas<textarea id="gfM" rows="3" placeholder="Ex.: Que alegria registrar esse momento com vocês. Escolham as favoritas com calma.">${esc(g.msg||"")}</textarea></label>
- <label>Fotos no pacote<input type="number" min="1" id="gfL" value="${+g.limite||50}"></label><label>Preço por foto extra (R$)<input type="number" min="0" step="0.01" id="gfP" value="${g.preco!=null?g.preco:20}"></label>
+ <label class="w">Mensagem de boas-vindas · modelo<select id="gfMd"><option value="">Escolha um modelo…</option>${GAL_MODELOS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select></label>
+ <label class="w">Texto da mensagem <small style="font-weight:500;color:#8a8f9e">· {nome}, {titulo} e {limite} mudam sozinhos para cada família</small><textarea id="gfM" rows="7">${esc(novo&&!g.msg?GAL_MODELOS[0][1]:(g.msg||""))}</textarea></label>
+ <div class="w glprev"><small>Como a família vai ver</small><p id="gfPv"></p></div>
+ <label>Fotos no pacote<input type="number" min="1" id="gfL" value="${+g.limite||50}"></label><label>Preço por foto extra (R$)<input type="number" min="0" step="0.01" id="gfP" value="${g.preco!=null?g.preco:11}"></label>
  <label>Prazo para escolher<input type="date" id="gfE" value="${esc(g.expira||"")}"></label><label>Cor de destaque<input type="color" id="gfK" value="${esc(g.cor||"#2541d4")}"></label>
  <label class="w ck"><input type="checkbox" id="gfW" ${g.marca!==false?"checked":""}> Marca d'água "Ruah Lab · prévia" nas fotos que eu subir (protege contra print)</label></div>
  <div class="mf">${novo?"":`<button class="btn cx" id="gfA" style="margin-right:auto">${g.arquivada?"Desarquivar":"Arquivar"}</button>`}<button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="gfOk">${novo?"Criar galeria":"Salvar"}</button></div>`,"wide");
+ const pv=()=>{const tmp={cliente:$("#gfN").value.trim()||"Família Souza",titulo:$("#gfT").value.trim()||"Ensaio",limite:+$("#gfL").value||50};$("#gfPv").innerHTML=esc(galMsg(tmp,$("#gfM").value)).replace(/\n/g,"<br>")};
+ ["#gfN","#gfT","#gfL","#gfM"].forEach(k=>$(k).addEventListener("input",pv));$("#gfMd").onchange=e=>{if(e.target.value==="")return;$("#gfM").value=GAL_MODELOS[+e.target.value][1];pv()};pv();
  $("#gfOk").onclick=async()=>{const n=$("#gfN").value.trim();if(!n)return toast("Digite o nome do cliente");
   Object.assign(g,{cliente:n,titulo:$("#gfT").value.trim(),data:$("#gfD").value,c:$("#gfC").value,msg:$("#gfM").value.trim(),limite:Math.max(1,+$("#gfL").value||50),preco:Math.max(0,+$("#gfP").value||0),expira:$("#gfE").value,cor:$("#gfK").value,marca:$("#gfW").checked,pix:{...CFG.pix}});
   if(novo){Object.assign(g,{id:Date.now(),tok:rnd()+rnd().slice(0,6),fotos:[],secoes:[],pagas:{},criado:new Date().toISOString(),por:eu});GAL.push(g);galAberta=g.id}
@@ -3027,7 +3050,7 @@ function galDetalhe(g){const m=$("#main");const s=galSel(g),st=galStatus(g),[lb,
  const secs=[...new Set((g.fotos||[]).map(f=>f.s).filter(Boolean))];const mb=(g.fotos||[]).reduce((a,f)=>a+(+f.b||0),0)/1048576;
  m.innerHTML=`<button class="lnkb" id="gVolta">← Todas as galerias</button>
  <div class="glh" style="--ga:${esc(g.cor||"#2541d4")}"><div class="glh-i">${galCapa(g)?`<img src="${galCapa(g)}" alt="">`:""}</div><div class="glh-t"><span class="chip" style="background:${bg};color:${cor}">${lb}</span><h1>${esc(g.cliente)}</h1><p>${esc(g.titulo||"")}${g.data?" · "+fmt(g.data):""}${g.expira?` · escolher até ${fmt(g.expira)}`:""}</p>
-  <div class="row"><button class="btn pri" id="gLink">Copiar link</button><a class="btn cx" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Oi! Suas fotos chegaram 📸\n${g.titulo||"Sua galeria"}: escolha até ${lim} favoritas por aqui:\n${galLink(g)}`)}">Mandar no WhatsApp</a><a class="btn cx" target="_blank" rel="noopener" href="${galLink(g)}">Ver como cliente ↗</a><button class="btn cx" id="gCfg">Editar informações</button></div></div></div>
+  <div class="row"><button class="btn pri" id="gLink">Copiar link</button><a class="btn cx" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Oi, ${g.cliente||""}! As fotos do ${g.titulo?g.titulo.charAt(0).toLowerCase()+g.titulo.slice(1):"ensaio"} chegaram 📸\n\nEscolham as ${lim} favoritas por este link:\n${galLink(g)}${g.expira?`\n\nVocês podem escolher até ${fmt(g.expira)}.`:""}\n\nQualquer dúvida, é só chamar aqui.`)}">Mandar no WhatsApp</a><a class="btn cx" target="_blank" rel="noopener" href="${galLink(g)}">Ver como cliente ↗</a><button class="btn cx" id="gCfg">Editar informações</button></div></div></div>
  <div class="glk"><div><small>Fotos</small><b>${(g.fotos||[]).length}</b><span>${mb.toFixed(0)} MB</span></div><div><small>Escolhidas</small><b>${sel.size}<em>/${lim}</em></b><span>${ex?`pacote ${g.limite} + ${ex} compradas`:`pacote de ${g.limite}`}</span></div><div><small>Comentários</small><b>${Object.keys(obs).length}</b><span>${s.quem?"por "+esc(s.quem):"—"}</span></div><div><small>Extras vendidas</small><b>${brl(ex*(+g.preco||0))}</b><span>${brl(g.preco)} por foto</span></div></div>
  ${pe.length?`<div class="box glpix"><h3 style="margin:0 0 8px">💸 Pix para confirmar</h3><p class="tag" style="margin:0 0 8px">Confira no extrato do banco antes de confirmar. Ao confirmar, as fotos extras são liberadas na hora para o cliente.</p>${pe.map(c=>`<div class="prer"><span><b>${c.qtd} fotos extras · ${brl(c.valor)}</b><small>${esc(c.quem||"")} · ${fmtq(c.em)}</small></span><button class="btn ok" data-gpg="${c.id}">Confirmar pagamento</button></div>`).join("")}</div>`:""}
  ${s.st=="enviada"?`<div class="box glenv"><div><h3 style="margin:0">✓ ${esc(s.quem||"O cliente")} enviou a seleção · ${fmtq(s.enviada_em)}</h3><p class="tag" style="margin:4px 0 0">${sel.size} fotos escolhidas. Trate as fotos e cole o link da entrega abaixo.</p></div><button class="btn cx" id="gReab">Reabrir seleção</button></div>`:""}
@@ -3091,7 +3114,7 @@ function galCliRender(){const g=GS.g,m=$("#main"),F=galCliLista(),cap=(g.fotos||
  m.innerHTML=`<div class="gl" style="--ga:${esc(g.cor||"#2541d4")}">
  <section class="gl-hero">${cap?`<img src="${cap.u}" alt="" draggable="false">`:""}<div class="gl-hv"></div><div class="gl-ht"><span class="gl-k">Ruah Lab</span><h1>${esc(g.titulo||"Suas fotos")}</h1><p>${esc(g.cliente||"")}${g.data?" · "+new Date(g.data+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}):""}</p>
   ${g.entregue&&g.entrega?`<a class="gl-btn" href="${esc(g.entrega)}" target="_blank" rel="noopener">⬇ Baixar minhas fotos</a>`:`<button class="gl-btn" id="glGo">Ver as ${(g.fotos||[]).length} fotos</button>`}</div></section>
- <section class="gl-intro">${g.msg?`<p class="gl-msg">${esc(g.msg).replace(/\n/g,"<br>")}</p>`:""}
+ <section class="gl-intro">${g.msg?`<p class="gl-msg">${esc(galMsg(g)).replace(/\n/g,"<br>")}</p>`:""}
   ${g.entregue&&g.entrega?`<div class="gl-ent"><b>Suas fotos estão prontas ✓</b><span>Toque em "Baixar minhas fotos" para receber em alta qualidade.</span></div>`:
   `<div class="gl-steps"><div><i>♡</i><b>Escolha</b><span>até ${galLim()} fotos${GS.ex?` (${g.limite} do pacote + ${GS.ex} extras)`:" do seu pacote"}</span></div><div><i>💬</i><b>Comente</b><span>se quiser algum ajuste em uma foto</span></div><div><i>✓</i><b>Envie</b><span>sua seleção para a Ruah tratar</span></div></div>
   ${g.expira?`<p class="gl-prazo">Escolha até ${new Date(g.expira+"T12:00").toLocaleDateString("pt-BR",{day:"numeric",month:"long"})}</p>`:""}`}</section>
@@ -3194,6 +3217,70 @@ function anxEntregar(lab,files){const inp=lab.querySelector('input[type="file"]'
 setTimeout(function migCarlos(){if(!pronto||TOKC||(typeof TOKG!="undefined"&&TOKG)){if(!pronto)setTimeout(migCarlos,3000);return}let mud=0;
  [T,PEDIDOS,POSTS,EV].forEach(A=>A.forEach((o,i)=>{const s=JSON.stringify(o);if(s.includes('"mylifeedition"')){A[i]=JSON.parse(s.split('"mylifeedition"').join('"Carlos"'));mud++}}));
  if(mud){salvarJa();try{rerender()}catch(e){}}},4000);
+
+/* ===== Financeiro › Pix avulso: valor livre, mensagem personalizada, QR, imagem do Pix e histórico ===== */
+FIN.pixav=FIN.pixav||[];
+const PXM=[["Cobrança","Olá, {nome}! Tudo bem? 😊\n\nSegue o Pix referente a {ref}:\n\n💰 Valor: {valor}{venc_linha}\n\nPix copia e cola:\n{pix}\n\nChave Pix (CNPJ): {chave} · Ruah Company\n\nQualquer dúvida é só chamar. Obrigado! 🤍"],
+ ["Sinal de reserva","Olá, {nome}! Que bom ter você com a gente 🤍\n\nPara garantir a sua data, segue o Pix do sinal referente a {ref}:\n\n💰 Valor: {valor}{venc_linha}\n\nPix copia e cola:\n{pix}\n\nAssim que cair, a gente te confirma por aqui."],
+ ["Serviço entregue","Olá, {nome}! Foi um prazer trabalhar com você 😊\n\nSegue o Pix referente a {ref}:\n\n💰 Valor: {valor}{venc_linha}\n\nPix copia e cola:\n{pix}\n\nChave Pix (CNPJ): {chave} · Ruah Company\n\nObrigado pela confiança!"],
+ ["Curta","{nome}, segue o Pix de {valor} ({ref}):\n\n{pix}\n\nChave CNPJ {chave} · Ruah Company"]];
+let PXF=null;
+function pxNovo(){return{nome:"",contato:"",valor:"",ref:"",venc:"",modelo:0,msg:"",editado:false}}
+function pxCodigo(f){return pixCode(num(f.valor),"RUAHPX"+String(f.id||Date.now()).slice(-10))}
+function pxMsg(f,code){const n=String(f.nome||"").trim().split(" ")[0];const t=PXM[+f.modelo||0][1];
+ return t.split("{nome}").join(n||"").replace(/^Olá, ! /,"Olá! ").replace(/^, /,"").split("{ref}").join(f.ref||"serviço da Ruah").split("{valor}").join(fbrl(num(f.valor))).split("{venc_linha}").join(f.venc?`\n📅 Vencimento: ${D(f.venc).toLocaleDateString("pt-BR")}`:"").split("{pix}").join(code).split("{chave}").join(PIX.doc)}
+function fPix(B){if(!PXF)PXF=pxNovo();const f=PXF;const code=num(f.valor)>0?pxCodigo(f):"";if(!f.editado)f.msg=code?pxMsg(f,code):"";
+ const L=FIN.pixav.slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado)));const mesL=L.filter(x=>String(x.criado).slice(0,7)==finMes);
+ const tot=mesL.reduce((s,x)=>s+num(x.valor),0),rec=mesL.filter(x=>x.st=="pago").reduce((s,x)=>s+num(x.valor),0);
+ B.innerHTML=`<div class="fcobh"><div><h2>Pix avulso</h2><p class="tag">Para cobrar qualquer valor de quem não é cliente fixo: sinal, ensaio, foto extra, aluguel do studio, reembolso. Gera o Pix com o valor certo, a mensagem com o nome da pessoa e a imagem do Pix para mandar no WhatsApp.</p></div><div class="fsum"><b>${fbrl(rec)}</b><span>recebido de ${fbrl(tot)} em ${nomeMes(finMes).toLowerCase()}</span></div></div>
+ <div class="pxg"><div class="box pxf"><h3 style="margin:0 0 10px">Novo Pix</h3>
+  <div class="cfrm"><label class="w">Para quem<input id="pxN" value="${esc(f.nome)}" placeholder="Ex.: Ana Souza"></label>
+  <label>Valor (R$)<input id="pxV" inputmode="decimal" value="${esc(f.valor)}" placeholder="0,00"></label><label>WhatsApp (opcional)<input id="pxW" inputmode="tel" value="${esc(f.contato)}" placeholder="(65) 9 0000-0000"></label>
+  <label class="w">Referente a<input id="pxR" value="${esc(f.ref)}" placeholder="Ex.: sinal do ensaio de Natal"></label>
+  <label>Vencimento (opcional)<input type="date" id="pxD" value="${esc(f.venc)}"></label><label>Tom da mensagem<select id="pxM">${PXM.map((x,i)=>`<option value="${i}" ${+f.modelo==i?"selected":""}>${x[0]}</option>`).join("")}</select></label>
+  <label class="w">Mensagem ${f.editado?`<button class="lnk" id="pxRes" style="margin-left:6px">voltar ao modelo</button>`:`<small style="font-weight:500;color:#8a8f9e">· pode editar à vontade</small>`}<textarea id="pxT" rows="10" placeholder="Preencha nome e valor para gerar a mensagem">${esc(f.msg)}</textarea></label></div>
+  <div class="pxa"><button class="btn pri" id="pxWa" ${code?"":"disabled"}>Enviar no WhatsApp</button><button class="btn cx" id="pxCm" ${code?"":"disabled"}>Copiar mensagem</button><button class="btn cx" id="pxCp" ${code?"":"disabled"}>Copiar Pix</button><button class="btn cx" id="pxIm" ${code?"":"disabled"}>Baixar imagem do Pix</button><button class="btn cx" id="pxPd" ${code?"":"disabled"}>PDF</button><button class="btn cx" id="pxLp" style="margin-left:auto">Limpar</button></div></div>
+ <div class="pxp"><div class="pxcel"><div class="pxch"><span>${esc((f.nome||"Cliente").slice(0,1).toUpperCase())}</span><b>${esc(f.nome||"Cliente")}</b></div><div class="pxcb">${code?`<div class="pxcard"><small>RUAH COMPANY</small><b>${fbrl(num(f.valor))}</b><span>${esc(f.ref||"Pagamento via Pix")}</span><div class="pxqr" id="pxQr"></div><em>Pix · CNPJ ${PIX.doc}</em></div><div class="pxbub">${esc(f.msg).replace(/\n/g,"<br>")}<i>agora ✓✓</i></div>`:`<p class="pxvz">Preencha <b>para quem</b> e o <b>valor</b>: a prévia da mensagem aparece aqui.</p>`}</div></div></div></div>
+ <h3 class="csec">Histórico <small>${L.length}</small></h3>
+ <div class="fcobs">${L.slice(0,60).map((x,i)=>`<div class="fcob st-${x.st=="pago"?"pago":"enviado"}" style="--c:${x.st=="pago"?"#1fb45a":"#3d5ef0"};--j:${i}"><div class="fcl"><b>${esc(x.nome)} <em class="favb">Pix avulso</em></b><small>${esc(x.ref||"")} · ${fmtq(x.criado)}${x.venc?" · vence "+fmt(x.venc):""}</small></div><div class="fcv">${fbrl(x.valor)}</div><span class="fst">${x.st=="pago"?"Recebido":"Enviado"}</span>
+  <div class="fca">${x.st=="pago"?`<button class="btn cx" data-pxu="${x.id}">Desfazer</button>`:`<button class="btn cx" data-pxr="${x.id}">Reenviar</button><button class="btn ok" data-pxg="${x.id}">✓ Recebido</button>`}<button class="btn cx" data-pxx="${x.id}" title="Apagar">✕</button></div></div>`).join("")||`<div class="box"><p class="tag">Os Pix que você mandar ficam aqui. Quando o dinheiro cair, marque como recebido: o valor entra nas cobranças pagas do mês.</p></div>`}</div>`;
+ if(code)qrSVG(code,190).then(s=>{const e=$("#pxQr");if(e)e.innerHTML=s}).catch(()=>{});
+ const ler=()=>{f.nome=$("#pxN").value;f.valor=$("#pxV").value;f.contato=$("#pxW").value;f.ref=$("#pxR").value;f.venc=$("#pxD").value;f.modelo=+$("#pxM").value;f.msg=$("#pxT").value};
+ let tm=null;const re=()=>{clearTimeout(tm);tm=setTimeout(()=>{const a=document.activeElement&&document.activeElement.id,pos=document.activeElement&&document.activeElement.selectionStart;fPix(B);const e=a&&$("#"+a);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch(x){}}},350)};
+ ["#pxN","#pxV","#pxR","#pxD"].forEach(k=>$(k).addEventListener("input",()=>{ler();re()}));$("#pxW").addEventListener("input",ler);$("#pxM").onchange=()=>{ler();f.editado=false;fPix(B)};
+ $("#pxT").addEventListener("input",()=>{ler();f.editado=true;const b=$(".pxbub");if(b)b.innerHTML=esc(f.msg).replace(/\n/g,"<br>")+"<i>agora ✓✓</i>"});
+ const rs=$("#pxRes");if(rs)rs.onclick=()=>{f.editado=false;fPix(B)};
+ $("#pxLp").onclick=()=>{PXF=pxNovo();fPix(B)};
+ const reg=async()=>{ler();if(!f.nome.trim()||!(num(f.valor)>0))return null;if(!f.id)f.id=Date.now();let x=FIN.pixav.find(o=>o.id==f.id);
+  if(!x){x={id:f.id,criado:new Date().toISOString(),por:eu,st:"enviado"};FIN.pixav.push(x)}Object.assign(x,{nome:f.nome.trim(),contato:f.contato.trim(),valor:num(f.valor),ref:f.ref.trim(),venc:f.venc,msg:f.msg,env:new Date().toISOString()});await finSalvar("pixav",x);return x};
+ $("#pxWa").onclick=async()=>{const x=await reg();if(!x)return toast("Preencha nome e valor");const tel=String(x.contato).replace(/\D/g,"");window.open(tel?`https://wa.me/${tel.length<=11?"55"+tel:tel}?text=${encodeURIComponent(x.msg)}`:`https://wa.me/?text=${encodeURIComponent(x.msg)}`,"_blank");toast(tel?"Abrindo a conversa no WhatsApp":"Escolha o contato no WhatsApp");PXF=pxNovo();fPix(B)};
+ $("#pxCm").onclick=async()=>{const x=await reg();if(!x)return toast("Preencha nome e valor");try{await navigator.clipboard.writeText(x.msg);toast("Mensagem copiada")}catch(e){prompt("Mensagem:",x.msg)}fPix(B)};
+ $("#pxCp").onclick=async()=>{const x=await reg();if(!x)return;try{await navigator.clipboard.writeText(code);toast("Pix copia e cola copiado")}catch(e){prompt("Pix:",code)}};
+ $("#pxIm").onclick=async()=>{const x=await reg();if(!x)return;pxImagem(x,code)};
+ $("#pxPd").onclick=async()=>{const x=await reg();if(!x)return;let qr="";try{qr=await qrSVG(code,200)}catch(e){}pdfCob({nome:x.nome,av:true,servico:x.ref||"serviço da Ruah",valor:x.valor,venc:x.venc||iso(new Date()),mes:iso(new Date()).slice(0,7)},code,qr)};
+ const ach=id=>FIN.pixav.find(o=>String(o.id)==String(id));
+ B.querySelectorAll("[data-pxr]").forEach(b=>b.onclick=()=>{const x=ach(b.dataset.pxr);PXF={nome:x.nome,contato:x.contato||"",valor:String(x.valor).replace(".",","),ref:x.ref||"",venc:x.venc||"",modelo:0,msg:x.msg||"",editado:!!x.msg,id:x.id};fPix(B);scrollTo({top:0,behavior:"smooth"})});
+ B.querySelectorAll("[data-pxg]").forEach(b=>b.onclick=async()=>{const x=ach(b.dataset.pxg);x.st="pago";x.pago=new Date().toISOString();await finSalvar("pixav",x);
+  const cid="px-"+x.id;let c=FIN.cobranca.find(o=>o.id==cid);const d=iso(new Date());if(!c){c={id:cid,cli:"px:"+x.id,av:true,env:x.env||null};FIN.cobranca.push(c)}Object.assign(c,{nome:x.nome,contato:x.contato||"",servico:x.ref||"Pix avulso",valor:num(x.valor),venc:x.venc||d,mes:d.slice(0,7),st:"pago",pago:x.pago});await finSalvar("cobranca",c);
+  festa();toast(`${x.nome} pagou ✓ Entrou nas cobranças pagas de ${nomeMes(d.slice(0,7)).toLowerCase()}`);fPix(B)});
+ B.querySelectorAll("[data-pxu]").forEach(b=>b.onclick=async()=>{const x=ach(b.dataset.pxu);x.st="enviado";x.pago=null;await finSalvar("pixav",x);const c=FIN.cobranca.find(o=>o.id=="px-"+x.id);if(c)await finApagar("cobranca",c);fPix(B)});
+ B.querySelectorAll("[data-pxx]").forEach(b=>b.onclick=async()=>{const x=ach(b.dataset.pxx);if(!confirm(`Apagar o Pix de ${x.nome} (${fbrl(x.valor)}) do histórico?`))return;const c=FIN.cobranca.find(o=>o.id=="px-"+x.id);if(c)await finApagar("cobranca",c);await finApagar("pixav",x);fPix(B)})}
+async function pxImagem(x,code){try{await carregarJS("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js")}catch(e){return toast("Sem internet para gerar o QR")}
+ const W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const F="Inter,Helvetica Neue,Arial,sans-serif";
+ g.fillStyle="#f4f4f1";g.fillRect(0,0,W,H);const r=(x0,y0,w,h,rr,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x0,y0,w,h,rr);g.fill()};
+ r(60,60,W-120,H-120,48,"#ffffff");g.fillStyle="#16181d";g.textAlign="center";
+ g.font=`700 30px ${F}`;g.letterSpacing="10px";g.fillText("RUAH COMPANY",W/2,170);g.letterSpacing="0px";
+ g.fillStyle="#8a8f9e";g.font=`500 34px ${F}`;g.fillText("Pagamento via Pix",W/2,232);
+ g.fillStyle="#16181d";g.font=`800 112px ${F}`;g.fillText(fbrl(num(x.valor)),W/2,370);
+ g.fillStyle="#3a3f4c";g.font=`500 36px ${F}`;const ref=(x.ref||"").slice(0,48);if(ref)g.fillText(ref,W/2,436);
+ if(x.venc){g.fillStyle="#8a8f9e";g.font=`500 30px ${F}`;g.fillText("Vencimento "+D(x.venc).toLocaleDateString("pt-BR"),W/2,ref?486:436)}
+ const q=qrcode(0,"M");q.addData(code);q.make();const n=q.getModuleCount(),S=560,cs=Math.floor(S/n),qs=cs*n,qx=(W-qs)/2,qy=560;
+ r(qx-34,qy-34,qs+68,qs+68,36,"#ffffff");g.strokeStyle="#e8eaf0";g.lineWidth=3;g.beginPath();g.roundRect(qx-34,qy-34,qs+68,qs+68,36);g.stroke();
+ g.fillStyle="#16181d";for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))g.fillRect(qx+j*cs,qy+i*cs,cs,cs);
+ const yb=qy+qs+110;g.fillStyle="#16181d";g.font=`700 34px ${F}`;g.fillText("Abra o app do banco › Pix › Ler QR code",W/2,yb);
+ g.fillStyle="#8a8f9e";g.font=`500 28px ${F}`;g.fillText("ou use o Pix copia e cola enviado na mensagem",W/2,yb+48);
+ g.fillStyle="#3a3f4c";g.font=`600 28px ${F}`;g.fillText(`Chave CNPJ ${PIX.doc} · Ruah Company`,W/2,H-130);
+ c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`pix-${String(x.nome).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${String(num(x.valor)).replace(".",",")}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Imagem do Pix baixada: anexe no WhatsApp junto com a mensagem")},"image/png")}
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
