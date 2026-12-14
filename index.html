@@ -870,6 +870,20 @@ a.glb-h{text-decoration:none;display:inline-flex;align-items:center;justify-cont
 .cpe-ig{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;color:#3a3f4c}
 .cpe-esc{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:60vh;overflow:auto;margin-top:10px}.cpe-esc button{border:3px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#eee}.cpe-esc button.on{border-color:#2541d4}.cpe-esc img{width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.cpe{grid-template-columns:1fr}.cpe-f.mb{max-width:220px;margin:0 auto}}
+/* publicar v2 */
+.pubcv{margin-top:6px}.pubcv span{display:block;height:6px;border-radius:9px;background:#eef1fd;overflow:hidden}.pubcv i{display:block;height:100%;background:linear-gradient(90deg,#2541d4,#7b3fe4);border-radius:9px;transition:width .3s}.pubcv small{color:#2541d4;font-weight:700}
+.pubok{color:#137a3c!important;font-weight:700}
+.pubcap{display:flex;gap:12px;align-items:center;background:#f6f7fb;border-radius:14px;padding:10px}.pubcap img,.pubcap video{width:64px;height:114px;object-fit:cover;border-radius:10px;background:#111;flex:none}.pubcap b{display:block;font-size:13.5px}.pubcap small{display:block;color:#6b7180;font-size:12px;margin:2px 0 8px}.pubcapb{display:flex;gap:6px}.pubcapb .btn{padding:7px 12px;font-size:12.5px}
+.pubce{display:flex;flex-direction:column;gap:12px;margin-top:10px}.pubcev{position:relative;align-self:center;height:min(52vh,520px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}.pubcev video{width:100%;height:100%;object-fit:cover}
+.pubceg{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.pubcer{position:relative}.pubces{display:flex;height:56px;border-radius:10px;overflow:hidden;background:#16181d;cursor:pointer;touch-action:none}.pubces canvas{height:56px;flex:1;min-width:0;object-fit:cover;opacity:.9}
+.pubcek{position:absolute;top:-4px;width:34px;height:64px;margin-left:-17px;border:3px solid #fff;border-radius:9px;box-shadow:0 2px 10px rgba(0,0,0,.4);pointer-events:none;left:0}
+.pubcer input[type=range]{width:100%;margin-top:8px;accent-color:#2541d4}.pubcet{display:flex;align-items:center;gap:6px;font-size:13px;color:#3a3f4c}.pubcet .btn{padding:5px 10px;font-size:12px}
+.pubcol{position:relative}.pubchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid #dfe2ea;border-radius:12px;padding:7px 9px;background:#fff;min-height:44px}.pubchips input{border:0!important;outline:0;flex:1;min-width:140px;padding:4px!important;font:inherit;background:transparent;box-shadow:none!important}
+.pubchip{display:inline-flex;align-items:center;gap:4px;background:#eef1fd;color:#2541d4;font-weight:700;font-size:13px;border-radius:999px;padding:4px 6px 4px 11px}.pubchip button{border:0;background:rgba(37,65,212,.12);color:#2541d4;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:10px}
+.pubsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid #e3e6ee;border-radius:14px;box-shadow:0 12px 32px rgba(20,24,40,.14);padding:5px;max-height:320px;overflow:auto}
+.pubsug button{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:7px 8px;cursor:pointer;font:inherit}.pubsug button.on,.pubsug button:hover{background:#f2f4fa}
+.pubsug .pubsav{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;text-transform:uppercase;object-fit:cover}.pubsug b{font-size:13.5px}.pubsug small{color:#6b7180;font-size:12px}
 </style></head><body>
 
 <style>
@@ -1927,7 +1941,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14i";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14j";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -3508,6 +3522,135 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* cliente: aplica o enquadramento na capa */
 const _galCliCapa=galCliRender;
 galCliRender=function(){const r=_galCliCapa.apply(this,arguments);try{capaAplicar(GS.g)}catch(e){}return r};
+
+/* ===== Publicar v2: vídeo em qualquer resolução (converte sozinho), capa por frame do vídeo, colaboradores com sugestões ===== */
+const MB_URL="https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/+esm";let _mb=null;const mbLoad=()=>_mb||(_mb=import(MB_URL));
+PUB.colabs=PUB.colabs||[];PUB.capaUrl="";PUB.capaT=null;
+const pubPrecisaConv=it=>it.video&&it.w&&(Math.max(it.w,it.h)>1920||it.mb>PUB_MAX[PUB.tipo]);
+function pubItemProg(it){const e=document.querySelector(`[data-cv="${it.id}"]`);if(e){e.querySelector("i").style.width=(it.cpct||0)+"%";e.querySelector("small").textContent=`Convertendo para 1080p · ${it.cpct||0}%`}const g=$("#pubGo");if(g)g.disabled=true}
+function pubConverter(it){if(it.convP)return it.convP;it.conv="convertendo";it.cpct=0;
+ it.convP=(async()=>{if(typeof VideoEncoder=="undefined")throw new Error("este navegador não converte vídeo (use o Chrome ou o Safari atualizado)");
+  const M=await mbLoad();const input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(it.f)});
+  const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:"in-memory"}),target:new M.BufferTarget()});
+  const dim=it.w>=it.h?{width:Math.min(1920,it.w)}:{height:Math.min(1920,it.h)};
+  const dur=it.dur||60,teto=(PUB_MAX[PUB.tipo]*0.85*8388608)/dur-320e3,br=Math.max(2.5e6,Math.min(16e6,teto));
+  const VC=window.__pubVC||"avc",AC=window.__pubAC||"aac";
+  if(M.canEncodeVideo&&!(await M.canEncodeVideo(VC)))throw new Error("este navegador não consegue gerar vídeo H.264; abra o app no Chrome ou no Safari atualizado");
+  const podeAAC=!M.canEncodeAudio||await M.canEncodeAudio(AC);
+  const conv=await M.Conversion.init({input,output,showWarnings:false,video:{...dim,fit:"contain",codec:VC,quality:new M.Quality(br),forceTranscode:true},audio:tr=>tr.codec==AC||!podeAAC?{}:{codec:AC,quality:new M.Quality(256e3)}});
+  if(!conv.isValid)throw new Error("não deu para ler esse vídeo ("+(conv.discardedTracks||[]).map(d=>d.reason).join(", ")+")");
+  conv.onProgress=p=>{it.cpct=Math.round(p*100);pubItemProg(it)};
+  await conv.execute();
+  const f=new File([output.target.buffer],it.nome.replace(/\.[^.]+$/,"")+"_1080p.mp4",{type:"video/mp4"});
+  it.orig={w:it.w,h:it.h,mb:it.mb};it.f=f;it.mb=f.size/1048576;const m=await pubLerVideo(f);it.w=m.w||it.w;it.h=m.h||it.h;it.conv="ok";pubDesenhar();return f})();
+ it.convP.catch(e=>{it.conv="erro";it.convErr=e.message;pubDesenhar()});return it.convP}
+const _pubAddV1=pubAdd;
+pubAdd=async function(files){const antes=new Set(PUB.itens.map(i=>i.id));await _pubAddV1(files);
+ PUB.itens.filter(i=>!antes.has(i.id)).forEach(it=>{if(pubPrecisaConv(it)){pubConverter(it);pubDesenhar()}});
+ if(PUB.tipo=="REELS"&&PUB.itens[0]&&PUB.itens[0].video&&!PUB.capa){PUB.capaT=0}};
+function pubAvisos(){const A=[],t=PUB.tipo,I=PUB.itens;
+ if(t=="CARROSSEL"&&I.length==1)A.push("Carrossel precisa de pelo menos 2 itens.");
+ I.forEach((i,n)=>{const q=`${I.length>1?"Item "+(n+1)+": ":""}`;
+  if(i.conv=="erro")A.push(q+"não consegui converter o vídeo: "+(i.convErr||"")+". Ele precisa ser convertido antes de subir.");
+  if(i.video&&!i.conv&&i.mb>PUB_MAX[t])A.push(q+`vídeo com ${i.mb.toFixed(0)} MB: o Instagram aceita até ${PUB_MAX[t]} MB neste formato.`);
+  if(i.video&&t=="REELS"&&i.dur&&(i.dur<3||i.dur>900))A.push(q+"Reels precisa ter entre 3 s e 15 min.");
+  if(i.video&&t=="STORIES"&&i.dur>60)A.push(q+"vídeo de Stories precisa ter até 60 s.");
+  if(i.video&&t=="CARROSSEL"&&i.dur>60)A.push(q+"vídeo de carrossel precisa ter até 60 s.");
+  if(!i.video&&(t=="FEED"||t=="CARROSSEL")){const r=i.w/i.h;if(r<0.8)A.push(q+"foto mais alta que 4:5; o app corta o excesso no centro.");if(r>1.91)A.push(q+"foto muito larga; o app corta as laterais.")}});
+ if(PUB.legenda.length>2200)A.push("Legenda passou de 2.200 caracteres.");
+ if((PUB.legenda.match(/#[^\s#]+/g)||[]).length>30)A.push("Mais de 30 hashtags: o Instagram recusa.");
+ if(PUB.colabs.length>3)A.push("O Instagram aceita até 3 colaboradores por post.");
+ return A}
+function pubPronto(){const t=PUB.tipo,I=PUB.itens;if(!I.length)return false;if(t=="CARROSSEL"&&I.length<2)return false;if(t=="REELS"&&!I[0].video)return false;
+ if(I.some(i=>i.conv=="convertendo"||i.conv=="erro"))return false;
+ return !pubAvisos().some(a=>/limite|precisa|recusa|passou|aceita até|até 3/.test(a))}
+function pubDesenhar(){const L=$("#pubLista");if(!L)return;const I=PUB.itens;
+ L.innerHTML=I.map((i,n)=>`<div class="pubit"><span class="pubn">${n+1}</span>${i.video?`<video src="${i.prev}" muted></video>`:`<img src="${i.prev}" alt="">`}<div class="pubin"><b>${esc(i.nome)}</b><small>${i.video?"Vídeo · "+(i.dur?Math.round(i.dur)+" s · ":""):"Foto · "}${i.orig?i.orig.w+"×"+i.orig.h+" → ":""}${i.w&&i.h?i.w+"×"+i.h+" · ":""}${i.mb.toFixed(1)} MB</small>
+  ${i.conv=="convertendo"?`<div class="pubcv" data-cv="${i.id}"><span><i style="width:${i.cpct||0}%"></i></span><small>Convertendo para 1080p · ${i.cpct||0}%</small></div>`:i.conv=="ok"?`<small class="pubok">✓ Convertido em alta qualidade para o padrão do Instagram</small>`:i.conv=="erro"?`<small class="neg">Não converteu: ${esc(i.convErr||"")}</small>`:""}</div>
+  <div class="pubib">${I.length>1?`<button data-up="${n}" ${n==0?"disabled":""} title="Subir">↑</button><button data-dn="${n}" ${n==I.length-1?"disabled":""} title="Descer">↓</button>`:""}<button data-rm="${n}" title="Tirar">✕</button></div></div>`).join("");
+ L.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{const n=+b.dataset.up;[I[n-1],I[n]]=[I[n],I[n-1]];pubDesenhar()});
+ L.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{const n=+b.dataset.dn;[I[n+1],I[n]]=[I[n],I[n+1]];pubDesenhar()});
+ L.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const n=+b.dataset.rm;try{URL.revokeObjectURL(I[n].prev)}catch(e){}I.splice(n,1);if(!I.length)pubCapaLimpa();pubDesenhar()});
+ const dz=$("#pubDrop");if(dz)dz.classList.toggle("mini",I.length>=PUB_T[PUB.tipo].max);
+ pubCapaBox();pubCont();pubCel();pubAvis()}
+const _pubLimparV1=pubLimpar;pubLimpar=function(){_pubLimparV1();PUB.colabs=[];pubCapaLimpa()};
+function pubCapaLimpa(){if(PUB.capaUrl)try{URL.revokeObjectURL(PUB.capaUrl)}catch(e){}PUB.capa=null;PUB.capaUrl="";PUB.capaT=null}
+/* ---- capa do Reels: escolher um frame do vídeo (ou subir imagem) ---- */
+function pubCapaBox(){const B=$("#pubCapaBox");if(!B)return;const v=PUB.itens[0];
+ if(PUB.tipo!="REELS"||!v||!v.video){B.innerHTML=`<small class="tag">Escolha o vídeo primeiro.</small>`;return}
+ B.innerHTML=`<div class="pubcap">${PUB.capaUrl?`<img src="${PUB.capaUrl}" alt="">`:`<video src="${v.prev}#t=0.1" muted playsinline></video>`}<div><b>${PUB.capaUrl?(PUB.capaT!=null?"Frame em "+pubSeg(PUB.capaT):"Imagem escolhida"):"Padrão do Instagram (1º frame)"}</b><small>Toque em editar para escolher um frame do vídeo, como no Instagram.</small><div class="pubcapb"><button class="btn cx" id="pubCapEd">✎ Editar capa</button>${PUB.capaUrl?`<button class="btn cx" id="pubCapX">Tirar</button>`:""}</div></div></div>`;
+ $("#pubCapEd").onclick=()=>pubCapaEditor(v);const x=$("#pubCapX");if(x)x.onclick=()=>{pubCapaLimpa();pubDesenhar()}}
+const pubSeg=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")+"."+Math.floor((t%1)*10)};
+function pubCapaEditor(v){const dur=v.dur||1;let t=PUB.capaT!=null?PUB.capaT:Math.min(1,dur/2);
+ modal(`<div class="mh"><div><h2>Capa do Reels</h2><p class="tag" style="margin:2px 0 0">Arraste na barra de frames para escolher o momento do vídeo que vira capa.</p></div><button class="close" data-x>✕</button></div>
+ <div class="pubce"><div class="pubcev"><video id="pceV" src="${v.prev}" muted playsinline preload="auto"></video><div class="pubceg"></div></div>
+ <div class="pubcer"><div class="pubces" id="pceS"></div><div class="pubcek" id="pceK"></div><input type="range" id="pceR" min="0" max="${dur}" step="0.04" value="${t}"></div>
+ <div class="pubcet"><span id="pceT">${pubSeg(t)}</span> / ${pubSeg(dur)}<span style="margin-left:auto"><button class="btn cx" id="pceM">‹ frame</button> <button class="btn cx" id="pceP">frame ›</button></span></div></div>
+ <div class="mf"><label class="btn cx" style="margin-right:auto;cursor:pointer">🖼 Subir imagem<input type="file" id="pceI" accept="image/*" hidden></label><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="pceOk">Usar este frame</button></div>`,"wide");
+ const V=$("#pceV"),R=$("#pceR"),K=$("#pceK");const ir=x=>{t=Math.max(0,Math.min(dur-0.04,x));R.value=t;V.currentTime=t;$("#pceT").textContent=pubSeg(t);K.style.left=(t/dur*100)+"%"};
+ V.addEventListener("loadeddata",()=>ir(t),{once:true});R.oninput=()=>ir(+R.value);$("#pceM").onclick=()=>ir(t-1/30);$("#pceP").onclick=()=>ir(t+1/30);
+ const S=$("#pceS");const pointer=e=>{const r=S.getBoundingClientRect();ir((e.clientX-r.left)/r.width*dur)};let arr=false;
+ S.onpointerdown=e=>{arr=true;S.setPointerCapture(e.pointerId);pointer(e)};S.onpointermove=e=>{if(arr)pointer(e)};S.onpointerup=()=>arr=false;
+ pubTira(v,S);
+ $("#pceI").onchange=async e=>{const f=e.target.files[0];if(!f)return;pubCapaLimpa();PUB.capa=f;PUB.capaUrl=URL.createObjectURL(f);PUB.capaT=null;fecharM();pubDesenhar();toast("Capa definida ✓")};
+ $("#pceOk").onclick=async()=>{const b=$("#pceOk");b.disabled=true;b.textContent="Gerando…";try{await new Promise(r=>{if(V.readyState>=2&&!V.seeking)r();else V.addEventListener("seeked",r,{once:true})});
+  const k=Math.min(1,1920/Math.max(V.videoWidth,V.videoHeight));const cv=document.createElement("canvas");cv.width=Math.round(V.videoWidth*k);cv.height=Math.round(V.videoHeight*k);cv.getContext("2d").drawImage(V,0,0,cv.width,cv.height);
+  const bl=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.95));pubCapaLimpa();PUB.capa=new File([bl],"capa.jpg",{type:"image/jpeg"});PUB.capaUrl=URL.createObjectURL(bl);PUB.capaT=t;fecharM();pubDesenhar();toast("Capa escolhida ✓")}catch(e){b.disabled=false;b.textContent="Usar este frame";toast("Não gerou a capa: "+e.message)}}}
+async function pubTira(v,S){const n=10,dur=v.dur||1;const V=document.createElement("video");V.muted=true;V.preload="auto";V.src=v.prev;await new Promise(r=>{V.onloadeddata=r;V.onerror=r});
+ const h=56,w=Math.round(h*(V.videoWidth/V.videoHeight||0.56));for(let i=0;i<n;i++){if(!document.body.contains(S))return;const c=document.createElement("canvas");c.width=w*2;c.height=h*2;S.appendChild(c);
+  await new Promise(r=>{V.onseeked=r;V.currentTime=Math.min(dur-0.05,(i+0.5)*dur/n)});try{c.getContext("2d").drawImage(V,0,0,c.width,c.height)}catch(e){}}}
+/* ---- colaboradores: @ com sugestões ---- */
+const PUBSUG={};
+async function pubSug(conta){if(PUBSUG[conta])return PUBSUG[conta];PUBSUG[conta]=(async()=>{const r=await igCall("sugestoes",{conta});let L=r.ok?r.lista||[]:[];
+ try{(JSON.parse(localStorage.getItem("ra_colab_"+conta)||"[]")).forEach(u=>{if(!L.some(x=>x.u==u))L.unshift({u,n:9})})}catch(e){}return L})();return PUBSUG[conta]}
+const PUBPERF={};async function pubPerfil(u){if(u in PUBPERF)return PUBPERF[u];const r=await igCall("perfil",{conta:metConta,u});PUBPERF[u]=r.ok?r.perfil:null;return PUBPERF[u]}
+function pubColabBox(){const B=$("#pubColabBox");if(!B)return;
+ B.innerHTML=`<div class="pubchips">${PUB.colabs.map((u,i)=>`<span class="pubchip">@${esc(u)}<button data-cx="${i}">✕</button></span>`).join("")}<input id="pubColabIn" placeholder="${PUB.colabs.length?"":"digite @ para ver sugestões"}" autocomplete="off" ${PUB.colabs.length>=3?"disabled":""}></div><div class="pubsug" id="pubSug" hidden></div>`;
+ B.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{PUB.colabs.splice(+b.dataset.cx,1);PUB.colab=PUB.colabs.join(",");pubColabBox();pubAvis()});
+ const I=$("#pubColabIn"),S=$("#pubSug");let tm=0,sel=0,atual=[];
+ const add=u=>{u=String(u).toLowerCase().replace(/^@/,"").replace(/[^a-z0-9._]/g,"");if(!u||PUB.colabs.includes(u))return;PUB.colabs.push(u);PUB.colab=PUB.colabs.join(",");
+  try{const k="ra_colab_"+metConta,L=JSON.parse(localStorage.getItem(k)||"[]").filter(x=>x!=u);L.unshift(u);localStorage.setItem(k,JSON.stringify(L.slice(0,40)))}catch(e){}pubColabBox();pubAvis();setTimeout(()=>{const n=$("#pubColabIn");if(n)n.focus()},0)};
+ const desenha=async()=>{const q=I.value.trim().toLowerCase().replace(/^@/,"");const L=await pubSug(metConta);
+  atual=L.filter(x=>!PUB.colabs.includes(x.u)&&(!q||x.u.includes(q))).sort((a,b)=>(b.u.startsWith(q)-a.u.startsWith(q))||b.n-a.n).slice(0,8);
+  const exato=q.length>=2&&!atual.some(x=>x.u==q);sel=Math.min(sel,Math.max(0,atual.length-(exato?0:1)));
+  S.innerHTML=(atual.length||exato)?atual.map((x,i)=>`<button data-su="${esc(x.u)}" class="${i==sel?"on":""}"><span class="pubsav">${esc(x.u[0]||"@")}</span><b>@${esc(x.u)}</b><small>${x.n>=5?"já marcado antes":"interage com o perfil"}</small></button>`).join("")+(exato?`<button data-su="${esc(q)}" class="pubsq" id="pubSq"><span class="pubsav">@</span><b>@${esc(q)}</b><small>procurando no Instagram…</small></button>`:""):`<p class="tag" style="padding:8px 12px;margin:0">${L.length?"Nenhuma sugestão com esse nome. Digite o @ completo.":"Carregando sugestões…"}</p>`;
+  S.hidden=false;S.querySelectorAll("[data-su]").forEach(b=>b.onmousedown=e=>{e.preventDefault();add(b.dataset.su)});
+  if(exato){clearTimeout(tm);tm=setTimeout(async()=>{const p=await pubPerfil(q);const b=$("#pubSq");if(!b)return;
+   b.innerHTML=p?`${p.profile_picture_url?`<img class="pubsav" src="${esc(p.profile_picture_url)}" alt="">`:`<span class="pubsav">@</span>`}<b>@${esc(p.username)}</b><small>${esc(p.name||"")}${p.followers_count!=null?" · "+Number(p.followers_count).toLocaleString("pt-BR")+" seguidores":""}</small>`:`<span class="pubsav">@</span><b>@${esc(q)}</b><small>conta pessoal ou privada: dá para marcar, confira o @</small>`},450)}};
+ I.onfocus=desenha;I.oninput=()=>{sel=0;desenha()};I.onblur=()=>setTimeout(()=>{S.hidden=true},150);
+ I.onkeydown=e=>{const bs=[...S.querySelectorAll("[data-su]")];if(e.key=="ArrowDown"){e.preventDefault();sel=Math.min(bs.length-1,sel+1);bs.forEach((b,i)=>b.classList.toggle("on",i==sel))}else if(e.key=="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);bs.forEach((b,i)=>b.classList.toggle("on",i==sel))}
+  else if(e.key=="Enter"||e.key==","||e.key==" "){if(I.value.trim()||bs.length){e.preventDefault();if(bs[sel]&&(I.value.trim()==""||e.key=="Enter"))add(bs[sel].dataset.su);else add(I.value)}}
+  else if(e.key=="Backspace"&&!I.value&&PUB.colabs.length){PUB.colabs.pop();PUB.colab=PUB.colabs.join(",");pubColabBox()}}}
+/* ---- encaixa na tela de Publicar ---- */
+const _mPubV1=mPublicar;
+mPublicar=function(B,ct){_mPubV1(B,ct);try{const cb=$("#pubColab");if(cb){const lb=cb.closest("label");const d=document.createElement("div");d.className="publ";d.innerHTML=`<span>Colaboradores <small>(até 3 · o Instagram envia o convite para eles aceitarem)</small></span><div id="pubColabBox" class="pubcol"></div>`;lb.replaceWith(d);if(!PUB.colabs.length&&PUB.colab)PUB.colabs=PUB.colab.split(",").map(x=>x.trim().replace("@","")).filter(Boolean);pubColabBox();pubSug(metConta)}
+ const cp=$("#pubCapa");if(cp){const lb=cp.closest("label");const d=document.createElement("div");d.className="publ";d.innerHTML=`<span>Capa do Reels</span><div id="pubCapaBox"></div>`;lb.replaceWith(d);pubCapaBox()}
+ const dzs=document.querySelector("#pubDrop small");if(dzs&&PUB.tipo!="CARROSSEL")dzs.textContent="Foto em qualidade original · vídeo em qualquer resolução (4K vira 1080p sozinho, em alta qualidade)";}catch(e){console.error(e)}};
+/* ---- envio: espera a conversão e manda a capa junto (inclusive no envio direto de vídeo grande) ---- */
+pubEnviar=async function(c){if(PUB.enviando)return;PUB.enviando=true;const conta=metConta,base=pubSlug(conta)+"/"+Date.now();const midias=[];const enviados=[];let capaUrl="";
+ try{const pend=PUB.itens.filter(i=>i.conv=="convertendo");if(pend.length){pubProg("Terminando a conversão do vídeo…");await Promise.all(pend.map(i=>i.convP))}
+  const alvo=pubAlvo();const I=PUB.itens.slice();
+  if(PUB.tipo=="REELS"&&PUB.capa){pubProg("Enviando a capa…");const cb=await pubJpeg({f:PUB.capa},null);const path=`${base}-capa.jpg`;const {error}=await sb.storage.from("insta-pub").upload(path,cb,{contentType:"image/jpeg"});if(!error){enviados.push(path);capaUrl=sb.storage.from("insta-pub").getPublicUrl(path).data.publicUrl}}
+  for(let n=0;n<I.length;n++){const it=I[n];pubProg(`Preparando e enviando ${n+1} de ${I.length}`,Math.round(n/I.length*100));
+   if(it.video&&it.mb>PUB_MB){pubProg(`Enviando vídeo ${n+1} de ${I.length} direto para o Instagram (${it.mb.toFixed(0)} MB)…`);
+    const ini=await igCall("up_iniciar",{conta,tipo:PUB.tipo,filho:PUB.tipo=="CARROSSEL",legenda:PUB.legenda,no_feed:PUB.noFeed,colab:PUB.colab,capa:capaUrl||undefined});if(!ini.ok)throw new Error(ini.erro||"o Instagram não abriu o envio");
+    const {data:dd,error:ee}=await sb.functions.invoke(IG_FN,{body:it.f,headers:{"x-acao":"up_parte","x-conta":encodeURIComponent(conta),"x-container":ini.id,"x-total":String(it.f.size),"Content-Type":"application/octet-stream"}});
+    if(ee||!dd||!dd.ok){let m=ee&&ee.message;try{m=(await ee.context.json()).erro||m}catch(x){}throw new Error("o vídeo "+(n+1)+" não subiu: "+(m||(dd&&dd.erro)||""))}
+    midias.push({container:ini.id,video:true});continue}
+   let blob=it.f,ext=(it.f.name.split(".").pop()||"mp4").toLowerCase(),ctp=it.f.type||"video/mp4";
+   if(!it.video){blob=await pubJpeg(it,PUB.tipo=="FEED"?Math.min(1.91,Math.max(0.8,it.w/it.h)):alvo);ext="jpg";ctp="image/jpeg"}
+   const path=`${base}-${n+1}.${ext}`;const {error}=await sb.storage.from("insta-pub").upload(path,blob,{contentType:ctp,upsert:false});
+   if(error)throw new Error("não consegui enviar o arquivo "+(n+1)+": "+error.message);enviados.push(path);
+   midias.push({url:sb.storage.from("insta-pub").getPublicUrl(path).data.publicUrl,path,video:!!it.video})}
+  if(capaUrl&&midias[0])midias[0].capa=capaUrl;
+  pubProg(I.some(i=>i.video)?"O Instagram está processando o vídeo…":"Publicando no Instagram…");
+  let r=await igCall("publicar",{conta,tipo:PUB.tipo,midias,legenda:PUB.tipo=="STORIES"?"":PUB.legenda,colab:PUB.colab,no_feed:PUB.noFeed,por:eu});
+  let voltas=0;while(r.ok&&r.status=="processando"&&voltas<12){voltas++;pubProg("O Instagram ainda está processando o vídeo…");r=await igCall("pub_status",{id:r.id})}
+  if(!r.ok)throw new Error(r.erro||"o Instagram recusou");
+  if(r.status=="publicado"){festa();pubLimpar();toast("Publicado no Instagram ✓");pubSucesso(r)}
+  else toast("Enviado. O Instagram ainda está processando; acompanhe em “Publicados pelo app”.");
+ }catch(e){toast("Não publicou: "+e.message);if(enviados.length)sb.storage.from("insta-pub").remove(enviados).catch(()=>{})}
+ finally{PUB.enviando=false;PUB.etapa="";PUB.hist=null;if(view=="metricas"&&metAba=="publicar"&&metConta==conta)Metricas();else pubHistorico(true)}};
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
