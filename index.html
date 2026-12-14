@@ -850,6 +850,26 @@ a.glb-h{text-decoration:none;display:inline-flex;align-items:center;justify-cont
 .cxi p{margin:0;font-size:13.5px;line-height:1.45;color:#16181d}.cxi-a{color:#3a3f4c!important;font-size:12.5px!important}
 .cxi-b{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}.cxi-b .btn{padding:7px 12px;font-size:12.5px}
 .cxin-z{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px;color:#6b7180}.cxin-z span{width:46px;height:46px;border-radius:50%;background:#e9f8ef;color:#137a3c;display:flex;align-items:center;justify-content:center;font-size:20px}.cxin-z b{color:#16181d}
+/* capa enquadrada */
+.gl-hero .gl-hc{position:absolute;inset:0;transform:scale(var(--z,1));transform-origin:var(--px,50%) var(--py,50%)}
+.gl-hero .gl-hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) var(--py,50%)}
+@media(max-width:700px){.gl-hero .gl-hc{transform:scale(var(--mz,1));transform-origin:var(--mpx,50%) var(--mpy,50%)}.gl-hero .gl-hc img{object-position:var(--mpx,50%) var(--mpy,50%)}}
+.glh-i{position:relative}.glc-i{overflow:hidden}
+.cpe-b{position:absolute;left:8px;bottom:8px;border:0;border-radius:999px;background:rgba(22,24,29,.82);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;cursor:pointer;backdrop-filter:blur(6px)}.cpe-b:hover{background:#16181d}
+.cpe{display:grid;grid-template-columns:1fr 210px;gap:18px;align-items:start;margin-top:12px}
+.cpe-l{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.cpe-l span{color:#6b7180;font-size:12px}
+.cpe-f{position:relative;overflow:hidden;border-radius:14px;background:#111;cursor:grab;touch-action:none;user-select:none}.cpe-f.on{cursor:grabbing}
+.cpe-f.dk{aspect-ratio:16/9}.cpe-f.mb{aspect-ratio:9/17;border-radius:22px;border:5px solid #16181d}
+.cpe-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .05s}
+.cpe-v{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62));pointer-events:none}
+.cpe-t{position:absolute;left:6%;bottom:8%;right:6%;color:#fff;display:flex;flex-direction:column;gap:2px;pointer-events:none}.cpe-t small{font-size:9px;letter-spacing:.2em;font-weight:700;opacity:.85}.cpe-t b{font-size:clamp(14px,2.4vw,24px);letter-spacing:-.02em;line-height:1.05}.cpe-t i{font-style:normal;font-size:11px;opacity:.85}
+.cpe-f.mb .cpe-t b{font-size:16px}
+.cpe-g{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,transparent calc(33.3% - .5px),rgba(255,255,255,.55) 33.3%,transparent calc(33.3% + .5px),transparent calc(66.6% - .5px),rgba(255,255,255,.55) 66.6%,transparent calc(66.6% + .5px)),linear-gradient(180deg,transparent calc(33.3% - .5px),rgba(255,255,255,.55) 33.3%,transparent calc(33.3% + .5px),transparent calc(66.6% - .5px),rgba(255,255,255,.55) 66.6%,transparent calc(66.6% + .5px))}
+.cpe-f.on .cpe-g,.cpe-f:hover .cpe-g{opacity:1}
+.cpe-z{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}.cpe-z input{flex:1;accent-color:#2541d4}.cpe-z .btn{padding:6px 10px;font-size:12px}
+.cpe-ig{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;color:#3a3f4c}
+.cpe-esc{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:60vh;overflow:auto;margin-top:10px}.cpe-esc button{border:3px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#eee}.cpe-esc button.on{border-color:#2541d4}.cpe-esc img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.cpe{grid-template-columns:1fr}.cpe-f.mb{max-width:220px;margin:0 auto}}
 </style></head><body>
 
 <style>
@@ -1907,7 +1927,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14h";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-14i";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -3444,6 +3464,50 @@ async function crmPonte(q){
  if(q.op=="pendencias")return{ok:true,abertas:cxAbertas().map(x=>({id:x.id,conversa:x.conversa,autor:x.autor,cliente:x.cliente,tipo:x.tipo,urgencia:x.urg,quando:x.quando,resumo:x.resumo,origem:x.origem,direta:!!x.direta}))};
  if(q.op=="resolver"){const ids=[].concat(q.ids||q.id||[]).map(String);let n=0;MSGS.forEach(x=>{if(ids.includes(String(x.id))&&!x.ok){x.ok=true;x.ok_em=new Date().toISOString();x.ok_por=String(q.por||"Agente");n++}});if(n)await salvarJa();return{ok:true,resolvidas:n}}
  return null}
+
+/* ===== Galerias · enquadramento da capa (computador e celular) ===== */
+function capaAj(g){const a=g&&g.capa_aj;const cap=(g.fotos||[]).find(x=>x.id==g.capa)||(g.fotos||[]).find(x=>!x.v);if(!a||!cap||a.id!=cap.id)return{x:50,y:50,z:1};return a}
+function capaVars(g){const a=capaAj(g),m=a.mx!=null?{x:a.mx,y:a.my,z:a.mz}:a;return `--px:${+a.x}%;--py:${+a.y}%;--z:${+a.z||1};--mpx:${+m.x}%;--mpy:${+m.y}%;--mz:${+m.z||1}`}
+function capaAplicar(g,raiz){(raiz||document).querySelectorAll(".gl-hero>img").forEach(im=>{const w=document.createElement("div");w.className="gl-hc";w.style.cssText=capaVars(g);im.replaceWith(w);w.appendChild(im)})}
+function capaMini(g,img){if(!img)return;const a=capaAj(g);img.style.objectPosition=`${+a.x}% ${+a.y}%`;img.style.transformOrigin=`${+a.x}% ${+a.y}%`;img.style.transform=`scale(${+a.z||1})`}
+/* editor */
+function capaEditar(g){const cap=(g.fotos||[]).find(x=>x.id==g.capa)||(g.fotos||[]).find(x=>!x.v);if(!cap)return toast("Escolha uma foto de capa primeiro");
+ const a0=capaAj(g);const E={d:{x:+a0.x,y:+a0.y,z:+a0.z||1},m:a0.mx!=null?{x:+a0.mx,y:+a0.my,z:+a0.mz||1}:null};const mob=()=>E.m||E.d;
+ const tt=esc(g.titulo||"Suas fotos"),cl=esc(g.cliente||"");
+ const quadro=(k,lb,cls)=>`<div class="cpe-q"><div class="cpe-l"><b>${lb}</b><span id="cpS${k}"></span></div><div class="cpe-f ${cls}" id="cpF${k}" style="--ga:${esc(g.cor||"#16181d")}"><img src="${cap.u}" alt="" draggable="false" referrerpolicy="no-referrer"><div class="cpe-v"></div><div class="cpe-t"><small>RUAH LAB</small><b>${tt}</b><i>${cl}</i></div><div class="cpe-g"></div></div>
+  <label class="cpe-z">🔍<input type="range" min="1" max="3" step="0.01" id="cpZ${k}"><button class="btn cx" data-cpc="${k}">Centralizar</button></label></div>`;
+ modal(`<div class="mh"><div><h2>Enquadramento da capa</h2><p class="tag" style="margin:2px 0 0">Arraste a foto dentro de cada tela para enquadrar e use o 🔍 para aproximar. É assim que o cliente vê ao abrir o link.</p></div><button class="close" data-x>✕</button></div>
+ <div class="cpe">${quadro("d","💻 Computador","dk")}${quadro("m","📱 Celular","mb")}</div>
+ <label class="cpe-ig"><input type="checkbox" id="cpIg"> Celular igual ao computador</label>
+ <div class="mf"><button class="btn cx" id="cpOutra" style="margin-right:auto">Trocar foto da capa</button><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="cpOk">Salvar enquadramento</button></div>`,"wide");
+ const pinta=()=>{[["d",E.d],["m",mob()]].forEach(([k,v])=>{const im=$("#cpF"+k+" img");im.style.objectPosition=`${v.x}% ${v.y}%`;im.style.transformOrigin=`${v.x}% ${v.y}%`;im.style.transform=`scale(${v.z})`;$("#cpZ"+k).value=v.z;$("#cpS"+k).textContent=v.z>1.01?`${Math.round(v.z*100)}%`:""});$("#cpIg").checked=!E.m};
+ const liga=k=>{const f=$("#cpF"+k),im=f.querySelector("img");let ini=null;
+  const alvo=()=>{if(k=="m"&&!E.m)E.m={...E.d};return k=="d"?E.d:E.m};
+  f.addEventListener("pointerdown",e=>{e.preventDefault();f.setPointerCapture(e.pointerId);const v=alvo();ini={x:e.clientX,y:e.clientY,px:v.x,py:v.y};f.classList.add("on")});
+  f.addEventListener("pointermove",e=>{if(!ini)return;const v=alvo(),W=f.clientWidth,H=f.clientHeight,nw=im.naturalWidth||W,nh=im.naturalHeight||H,s=Math.max(W/nw,H/nh)*v.z,ox=nw*s-W,oy=nh*s-H;
+   if(ox>1)v.x=Math.min(100,Math.max(0,ini.px-(e.clientX-ini.x)/ox*100*v.z));if(oy>1)v.y=Math.min(100,Math.max(0,ini.py-(e.clientY-ini.y)/oy*100*v.z));
+   v.x=Math.round(v.x*10)/10;v.y=Math.round(v.y*10)/10;pinta()});
+  const fim=()=>{ini=null;f.classList.remove("on")};f.addEventListener("pointerup",fim);f.addEventListener("pointercancel",fim);
+  f.addEventListener("wheel",e=>{e.preventDefault();const v=alvo();v.z=Math.min(3,Math.max(1,Math.round((v.z-e.deltaY*0.002)*100)/100));pinta()},{passive:false});
+  $("#cpZ"+k).oninput=e=>{alvo().z=+e.target.value;pinta()};im.onload=pinta};
+ liga("d");liga("m");
+ document.querySelectorAll("[data-cpc]").forEach(b=>b.onclick=()=>{const k=b.dataset.cpc;if(k=="m"&&!E.m)E.m={...E.d};Object.assign(k=="d"?E.d:E.m,{x:50,y:50,z:1});pinta()});
+ $("#cpIg").onchange=e=>{E.m=e.target.checked?null:{...E.d};pinta()};
+ $("#cpOutra").onclick=()=>{fecharM();capaEscolher(g)};
+ $("#cpOk").onclick=async()=>{g.capa_aj={id:cap.id,x:E.d.x,y:E.d.y,z:E.d.z,...(E.m?{mx:E.m.x,my:E.m.y,mz:E.m.z}:{})};await salvarJa();fecharM();toast("Capa enquadrada ✓");galDetalhe(g)};
+ pinta()}
+function capaEscolher(g){const F=(g.fotos||[]).filter(f=>!f.v);modal(`<div class="mh"><h2>Escolher a foto da capa</h2><button class="close" data-x>✕</button></div><div class="cpe-esc">${F.map(f=>`<button data-cpf="${f.id}" class="${f.id==g.capa?"on":""}"><img src="${f.t}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`,"wide");
+ document.querySelectorAll("[data-cpf]").forEach(b=>b.onclick=async()=>{g.capa=b.dataset.cpf;await salvarJa();fecharM();capaEditar(g)})}
+/* equipe: botão no topo do detalhe + mini capas enquadradas */
+const _galDetCapa=galDetalhe;
+galDetalhe=function(g){_galDetCapa(g);try{const i=document.querySelector("#main .glh-i");if(i&&(g.fotos||[]).length){capaMini(g,i.querySelector("img"));const b=document.createElement("button");b.className="cpe-b";b.innerHTML="✥ Ajustar capa";b.onclick=e=>{e.stopPropagation();capaEditar(g)};i.appendChild(b)}}catch(e){console.error(e)}};
+const _galListaCapa=Galerias;
+Galerias=function(){const r=_galListaCapa.apply(this,arguments);try{document.querySelectorAll("#main .glc[data-go]").forEach(c=>{const g=GAL.find(x=>String(x.id)==c.dataset.go);if(g)capaMini(g,c.querySelector(".glc-i img"))})}catch(e){}return r};
+/* "Usar como capa" já abre o enquadramento */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#gfCap");if(!b)return;setTimeout(()=>{const g=galAberta&&GAL.find(x=>String(x.id)==String(galAberta));if(g)capaEditar(g)},450)},true);
+/* cliente: aplica o enquadramento na capa */
+const _galCliCapa=galCliRender;
+galCliRender=function(){const r=_galCliCapa.apply(this,arguments);try{capaAplicar(GS.g)}catch(e){}return r};
 
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
