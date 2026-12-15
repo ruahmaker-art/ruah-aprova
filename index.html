@@ -884,6 +884,140 @@ a.glb-h{text-decoration:none;display:inline-flex;align-items:center;justify-cont
 .pubsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid #e3e6ee;border-radius:14px;box-shadow:0 12px 32px rgba(20,24,40,.14);padding:5px;max-height:320px;overflow:auto}
 .pubsug button{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:7px 8px;cursor:pointer;font:inherit}.pubsug button.on,.pubsug button:hover{background:#f2f4fa}
 .pubsug .pubsav{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;text-transform:uppercase;object-fit:cover}.pubsug b{font-size:13.5px}.pubsug small{color:#6b7180;font-size:12px}
+/* enviar para aprovação simples */
+.ap{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.apsec{display:flex;align-items:center;gap:8px;margin-top:4px}.apsec b{font-size:15px}.apsec small{color:#6b7180;font-size:12px}.apn{width:24px;height:24px;border-radius:50%;background:#16181d;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.apcli{display:flex;flex-wrap:wrap;gap:8px}.apc{display:flex;align-items:center;gap:8px;border:2px solid #e3e6ee;background:#fff;border-radius:14px;padding:7px 12px 7px 8px;cursor:pointer;font:inherit;font-weight:700;font-size:13.5px}.apc.on{border-color:#2541d4;background:#eef1fd;color:#2541d4}
+.apdrop{min-height:150px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #c9cede!important;border-radius:18px!important;background:#f8f9fc;cursor:pointer;text-align:center;font-size:14px}.apdrop.mini{min-height:0;padding:12px!important;font-weight:700;color:#2541d4}.apdi{font-size:28px}
+.apths{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.apth{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#f1f2f6;display:flex;align-items:center;justify-content:center}.apth img,.apth video{width:100%;height:100%;object-fit:cover}.apth>span{font-size:30px}.apth i{position:absolute;color:#fff;font-style:normal;font-size:22px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.apth small{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:10.5px;padding:14px 6px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apth button{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:10px}
+.aptipo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:#6b7180}.apt{border:1px solid #e3e6ee;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}.apt.on{background:#16181d;color:#fff;border-color:#16181d}
+.aplab{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}.aplab small{color:#8a8f9e;font-weight:500}.aplab input,.aplab textarea,.aplab select{font:inherit;font-weight:400}
+.apmais{align-self:flex-start;border:0;background:none;color:#2541d4;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px 0}.apx{display:flex;flex-direction:column;gap:10px;background:#f8f9fc;border-radius:14px;padding:12px}.ap2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* pix com imagem */
+.pxenv{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;margin-top:10px}.pxenv img{width:100%;border-radius:14px;border:1px solid #e8eaf0}
+.pxpasso{display:flex;gap:10px;margin-bottom:12px}.pxpasso span{width:26px;height:26px;border-radius:50%;background:#0d3b2c;color:#eafff3;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}.pxpasso b{display:block}.pxpasso small{color:#6b7180}
+.pxbts{display:flex;flex-direction:column;gap:8px;margin-top:6px}.pxbts .btn{text-align:center}
+@media(max-width:700px){.pxenv{grid-template-columns:1fr}.pxenv img{max-width:220px}.ap2{grid-template-columns:1fr}}
+/* ===== Decupagem (estilo XnView MP, grafite neutro) ===== */
+#main.dcw{max-width:none;padding:8px 12px 0}
+.dc{--bg:#1d1f22;--p1:#25282c;--p2:#2d3035;--ln:#3a3e44;--tx:#e8e9eb;--mu:#9aa0a8;--ac:#3e63dd;--ok:#30a46c;--al:#f5a524;--er:#e5484d;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);border-radius:14px;overflow:hidden;font-size:13px;box-shadow:0 10px 30px rgba(10,12,20,.18);min-height:520px}
+.dc button{font:inherit;color:inherit}
+.dc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dc-top{display:flex;align-items:center;gap:5px;padding:8px 10px;background:var(--p1);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.dc-sep{width:1px;height:22px;background:var(--ln);margin:0 2px}.dc-sp{flex:1}
+.dcb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:7px;border:1px solid var(--ln);background:var(--p2);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.dcb:hover{background:#383c42}.dcb:disabled{opacity:.45;cursor:default}.dcb.on{background:#3e63dd33;border-color:#3e63dd}
+.dcb.ic{width:30px;padding:0;justify-content:center;font-size:15px}.dcb.sm{height:26px;padding:0 9px;font-size:12px}
+.dcb.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}.dcb.pri:hover{background:#3557c7}
+.dcb.go{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}.dcb.go:hover{background:#2a9161}.dcb.go.run{background:var(--al);border-color:var(--al);color:#1d1f22}
+.dcb.big{height:44px;padding:0 22px;font-size:15px;border-radius:10px}
+.dcseg{display:flex;background:var(--p2);border:1px solid var(--ln);border-radius:7px;overflow:hidden}
+.dcseg button{height:28px;padding:0 8px;border:0;background:none;cursor:pointer;border-right:1px solid var(--ln)}.dcseg button:last-child{border-right:0}
+.dcseg button small{color:var(--mu);margin-left:3px}.dcseg button.on{background:#3e63dd;color:#fff}.dcseg button.on small{color:#dfe5ff}
+.dc-fz{display:flex;gap:2px}.dc-fz button{height:26px;padding:0 4px;border-radius:6px;border:1px solid transparent;background:none;cursor:pointer;color:var(--mu);font-size:12px}
+.dc-fz button.on{border-color:#f5c400;color:#f5c400}.dc-fz button:hover{color:var(--tx)}
+.dc-fc{display:flex;gap:4px;padding:0 4px}.dc-fc button{width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid transparent;cursor:pointer;opacity:.7}.dc-fc button.on{border-color:#fff;opacity:1;box-shadow:0 0 0 2px var(--c)}
+.dc-q,.dc-sel{height:30px;border-radius:7px;border:1px solid var(--ln);background:#17191b;color:var(--tx);padding:0 10px;font:inherit}.dc-q{width:120px}.dc-sel{padding:0 6px}
+#dcTam{width:64px;accent-color:var(--ac)}
+.dc-body{flex:1;display:grid;grid-template-columns:232px 1fr 300px;min-height:0}
+.dc-l,.dc-r{background:var(--p1);overflow:auto;min-height:0}.dc-l{border-right:1px solid var(--ln)}.dc-r{border-left:1px solid var(--ln)}
+.dc-c{overflow:auto;min-height:0;outline:none;background:var(--bg)}
+.dcl-s{padding:10px 10px 6px;border-bottom:1px solid var(--ln)}
+.dcl-s h4{margin:0 0 7px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);display:flex;align-items:center;justify-content:space-between}
+.dcl-lk{border:0;background:none;color:#8ea4ff;cursor:pointer;font-size:11px;text-transform:none;letter-spacing:0}
+.dcl-card{padding:9px 10px;border-radius:8px;background:var(--p2);border-left:3px solid var(--ok);margin-bottom:7px}.dcl-card.vaz{border-left-color:var(--ln)}.dcl-card.fora{border-left-color:var(--al)}
+.dcl-card b{display:block;font-size:13px}.dcl-card small{color:var(--mu);font-size:11.5px}
+.dcl-tree{display:flex;flex-direction:column;gap:1px;max-height:180px;overflow:auto}
+.dcl-tree button{display:flex;justify-content:space-between;gap:6px;padding:5px 8px;border:0;border-radius:5px;background:none;cursor:pointer;text-align:left;color:var(--tx);font-size:12px}
+.dcl-tree button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dcl-tree button small{color:var(--mu)}.dcl-tree button:hover{background:var(--p2)}.dcl-tree button.on{background:#3e63dd;color:#fff}.dcl-tree button.on small{color:#dfe5ff}
+.dca{display:flex;gap:9px;width:100%;padding:7px 6px;border:0;border-radius:7px;background:none;cursor:pointer;text-align:left;align-items:flex-start}.dca:hover{background:var(--p2)}
+.dca-d{flex:none;width:9px;height:9px;border-radius:50%;margin-top:4px;background:#5b6068}
+.dca.trabalhando .dca-d{background:#5b8cff;box-shadow:0 0 0 0 #5b8cff88;animation:dcpul 1.4s infinite}.dca.ok .dca-d,section.ok .dca-d{background:var(--ok)}.dca.alerta .dca-d,section.alerta .dca-d{background:var(--al)}
+@keyframes dcpul{0%{box-shadow:0 0 0 0 #5b8cff99}70%{box-shadow:0 0 0 7px #5b8cff00}100%{box-shadow:0 0 0 0 #5b8cff00}}
+.dca-t{min-width:0}.dca-t b{display:block;font-size:12.5px}.dca-t small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mu);font-size:11.5px;line-height:1.35}
+.dca.alerta small{color:#f3c879}
+.dcl-h{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--tx);border-left:3px solid var(--ok);margin-bottom:4px;background:var(--p2)}.dcl-h.erro,.dcl-h.incompleto{border-left-color:var(--er)}.dcl-h.enviando{border-left-color:#5b8cff}
+.dcl-h b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dcl-h small{color:var(--mu);font-size:11px}.dcl-v{color:var(--mu);font-size:12px;margin:2px 0 6px}
+.dcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw,180px),1fr));gap:10px;padding:12px}
+.dct{border-radius:8px;background:var(--p1);border:1px solid transparent;cursor:default;user-select:none;padding:6px;transition:border-color .12s,background .12s}
+.dct:hover{background:var(--p2)}.dct.sel{background:#2c3a66;border-color:#4a6cf0}.dct.fo{box-shadow:0 0 0 2px #7d98ff}.dct.rej .dct-i img{opacity:.28;filter:grayscale(1)}
+.dct-i{position:relative;height:0;padding-bottom:66.6%;border-radius:5px;overflow:hidden;background:#141517}
+.dct-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.dct-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:#5b6068;font-weight:700}
+.dct-bd{position:absolute;left:5px;top:5px;display:flex;gap:3px;flex-wrap:wrap;max-width:85%}
+.dct-bd i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.03em;padding:2px 5px;border-radius:4px;background:rgba(10,11,13,.72);color:#e8e9eb}.dct-bd i.sq{background:rgba(62,99,221,.85)}
+.dct-fl,.dct-sg{position:absolute;right:5px;top:5px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--c);color:#fff}.dct-sg{background:#f5c400;color:#1d1f22}
+.dct-du{position:absolute;left:5px;bottom:5px;font-size:10.5px;font-weight:700;padding:2px 5px;border-radius:4px;background:rgba(10,11,13,.75)}
+.dct-up{position:absolute;right:5px;bottom:5px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(10,11,13,.75)}
+.dct-up.ok{background:var(--ok);color:#fff}.dct-up.er{background:var(--er);color:#fff}.dct-up.no{color:#9aa0a8}.dct-up.fi{color:#cfd3d8}
+.dct-up.go{background:conic-gradient(#5b8cff calc(var(--p)*1%),rgba(10,11,13,.75) 0);padding:0 6px}.dct-up.go b{font-size:9.5px}
+.dct-n{display:flex;align-items:center;gap:5px;margin:6px 2px 1px;min-width:0}.dct-n b{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dct-c{flex:none;width:9px;height:9px;border-radius:2px;background:var(--c)}
+.dct-s{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px;min-height:17px}.dct-s small{color:var(--mu);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dct-k{font-size:9.5px;font-weight:700;color:#8ea4ff;letter-spacing:.05em}
+.dcz{display:inline-flex;gap:0}.dcz i{font-style:normal;color:#4a4f57;font-size:12px;cursor:pointer;padding:0 1px;line-height:1}.dcz i.on{color:#f5c400}.dcz i:hover{color:#ffe27a}.dcz.big i{font-size:20px;padding:0 2px}
+.dc-vz{max-width:560px;margin:7vh auto;text-align:center;padding:20px}.dc-vz.pq{margin-top:12vh}
+.dc-vz-i svg{width:86px;height:86px;stroke:#5b8cff;stroke-width:2.4}.dc-vz h2{font-size:22px;margin:14px 0 8px}.dc-vz p{color:var(--mu);line-height:1.55;margin:0 0 18px}
+.dc-pas{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px;text-align:left}.dc-pas li{background:var(--p1);padding:11px 14px;border-radius:9px;color:var(--mu);line-height:1.4}.dc-pas b{color:var(--tx)}
+.dc-av{color:#f3c879!important;margin-top:16px!important}
+.dc-spin{width:34px;height:34px;margin:6px auto;border-radius:50%;border:3px solid #3a3e44;border-top-color:#5b8cff;animation:dcgira .8s linear infinite}@keyframes dcgira{to{transform:rotate(360deg)}}
+.dcr-v{color:var(--mu);padding:18px;line-height:1.5}
+.dcr-pv{background:#141517;position:relative;height:0;padding-bottom:66.6%}.dcr-pv>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}.dcr-pv .dcr-au{display:grid;place-items:center}.dcr-pv audio{inset:auto 4% 12px;width:92%;height:40px}
+.dcr-au{font-size:40px;color:#5b6068}
+.dcr-n{padding:10px 12px 4px}.dcr-n b{display:block;font-size:14px;word-break:break-all}.dcr-n small{color:var(--mu);font-size:11.5px}
+.dcr-ed{display:flex;align-items:center;gap:10px;padding:4px 12px 8px;flex-wrap:wrap}
+.dcr-cores{display:flex;gap:5px}.dcr-cores button{width:18px;height:18px;border-radius:4px;background:var(--c);border:2px solid transparent;cursor:pointer}.dcr-cores button.on{border-color:#fff}.dcr-cores button.x{width:auto;background:none;border:1px solid var(--ln);color:var(--mu);font-size:11px;padding:0 6px}
+.dcr-up{margin:4px 12px 8px;padding:8px 10px;border-radius:7px;font-size:12px;line-height:1.4;background:var(--p2)}.dcr-up small{display:block;color:var(--mu);font-family:ui-monospace,monospace;font-size:10px;margin-top:2px;word-break:break-all}
+.dcr-up.ok{background:#30a46c26;color:#7ee2ad}.dcr-up.er{background:#e5484d26;color:#ff9a9d}.dcr-up.no{background:#f5a52422;color:#f3c879}.dcr-up.go{background:#3e63dd26;color:#a9bbff}.dcr-up.fo{color:var(--mu)}
+.dcr-cu{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 8px}.dcr-cu span{font-size:11px;padding:3px 7px;border-radius:5px;background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 70%,#fff)}.dcr-cu .ok{background:#f5c40026;color:#ffe27a}.dcr-cu .sq{background:#3e63dd33;color:#a9bbff}
+#dcHist{display:block;margin:0 12px 6px;width:calc(100% - 24px);height:56px;background:#17191b;border-radius:6px}
+.dc .dcr-t{width:100%;border-collapse:collapse;margin:2px 0 12px;background:transparent;box-shadow:none;border:0;border-radius:0}.dc .dcr-t tr{background:transparent}.dc .dcr-t th,.dc .dcr-t td{padding:5px 12px;text-align:left;font-size:12px;border:0;border-top:1px solid #2f3237;vertical-align:top;background:transparent;color:var(--tx)}.dc .dcr-t th{color:var(--mu);font-weight:500;width:38%;text-transform:none;letter-spacing:0}
+.dcr-nt{color:#f3c879;font-size:11.5px;padding:0 12px 12px;line-height:1.45;margin:0}
+.dcr-m{padding:18px 14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.dcr-m b{font-size:16px}.dcr-m small{color:var(--mu)}.dcr-m p{margin:6px 0 0;color:var(--mu)}
+.dc-bar{display:flex;align-items:center;gap:14px;padding:6px 12px;background:var(--p1);border-top:1px solid var(--ln);font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden}
+.dc-bar b{color:var(--tx)}.dcbar-p{width:160px;height:7px;border-radius:4px;background:#17191b;overflow:hidden;flex:none}.dcbar-p i{display:block;height:100%;background:linear-gradient(90deg,#3e63dd,#5b8cff);transition:width .4s}
+.dc-bar .okv{color:#7ee2ad;font-weight:600}.dc-bar .nok{color:#f3c879;font-weight:600}.dcbar-k{font-size:11px;opacity:.75}
+/* tela cheia */
+body.dcvon{overflow:hidden}
+#dcV{position:fixed;inset:0;z-index:9000;background:#0e0f11;color:#e8e9eb;display:flex;flex-direction:column;font-size:13px}
+#dcV .dcb{border-color:#3a3e44;background:#25282c;color:#e8e9eb}#dcV .dcb.on{background:#e5484d33;border-color:#e5484d}
+.dcv-top{display:flex;align-items:center;gap:12px;padding:9px 14px;background:#17191b;border-bottom:1px solid #2a2d31}.dcv-top small{color:#9aa0a8}
+.dcv-mid{flex:1;display:flex;min-height:0;position:relative}
+.dcv-img{flex:1;position:relative;min-width:0;overflow:hidden}.dcv-img img,.dcv-img video,.dcv-img audio{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}.dcv-img audio{height:54px;top:45%}
+.dcv-img.z{overflow:auto}.dcv-img img.z{position:static;width:auto;height:auto;max-width:none;object-fit:none}
+img.r6{transform:rotate(90deg)}img.r8{transform:rotate(-90deg)}img.r3{transform:rotate(180deg)}.dcv-img img.r6,.dcv-img img.r8{inset:auto;left:50%;top:50%;width:calc(100vh - 200px);height:calc(100vw - 360px);transform:translate(-50%,-50%) rotate(90deg)}.dcv-img img.r8{transform:translate(-50%,-50%) rotate(-90deg)}
+.dcv-ar{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:80px;border:0;border-radius:10px;background:rgba(37,40,44,.6);color:#fff;font-size:36px;cursor:pointer;z-index:2}.dcv-ar:hover{background:rgba(62,99,221,.8)}.dcv-ar.l{left:10px}.dcv-ar.r{right:10px}
+#dcV.inf .dcv-ar.r{right:270px}
+.dcv-inf{width:250px;flex:none;background:#17191b;border-left:1px solid #2a2d31;padding:14px;overflow:auto}.dcv-inf p{margin:0 0 12px}.dcv-inf small{display:block;color:#9aa0a8;font-size:11px;margin-bottom:2px}.dcv-inf b{font-weight:500}
+.dcv-tira{display:flex;gap:6px;padding:8px 12px;background:#17191b;border-top:1px solid #2a2d31;overflow-x:auto}
+.dcv-tira button{position:relative;flex:none;width:92px;height:62px;border-radius:5px;border:2px solid transparent;background:#25282c;padding:0;cursor:pointer;overflow:hidden;color:#9aa0a8}.dcv-tira button.on{border-color:#5b8cff}
+.dcv-tira img{width:100%;height:100%;object-fit:cover}.dcv-tira i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:10px;font-weight:700;color:#f5c400;text-shadow:0 1px 2px #000}.dcv-tira em{position:absolute;left:3px;bottom:3px;width:8px;height:8px;border-radius:2px;background:var(--c)}
+#dcV.rej .dcv-img img{opacity:.35;filter:grayscale(1)}
+.dcv-cmp{flex:1;display:grid;gap:8px;padding:8px;min-height:0}#dcV.n2 .dcv-cmp{grid-template-columns:1fr 1fr}#dcV.n3 .dcv-cmp{grid-template-columns:1fr 1fr 1fr}#dcV.n4 .dcv-cmp{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.dcv-cmp figure{margin:0;display:flex;flex-direction:column;min-height:0;border:2px solid transparent;border-radius:8px;background:#17191b;cursor:pointer;overflow:hidden}.dcv-cmp figure.on{border-color:#5b8cff}
+.dcv-cmp img{flex:1;min-height:0;width:100%;object-fit:contain}.dcv-cmp figcaption{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px;flex-wrap:wrap}
+.dcv-hint{text-align:center;color:#9aa0a8;font-size:12px;padding:6px}
+/* janelas */
+.dcm{display:flex;flex-direction:column;gap:12px}.dcm p{margin:0;line-height:1.5;color:#4b5262}
+.dcm label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.dcm label input{font-weight:400}
+.dcm label.ck{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400}
+.dcm-st{font-size:13px;padding:9px 11px;border-radius:8px;display:none}.dcm-st.go,.dcm-st.ok,.dcm-st.er{display:block}.dcm-st.go{background:#eef2ff}.dcm-st.ok{background:#e9f8ef;color:#18794e}.dcm-st.er{background:#fdecec;color:#c62a2f}
+.dcm-res{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px;border-radius:10px;background:#f3f5fb}.dcm-res b{font-size:15px}.dcm-res span{color:#4b5262}.dcm-res small{flex-basis:100%;color:#a35c00}
+.dcm-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}.dcm-ch small{flex-basis:100%;color:#6b7180;font-size:11.5px}.dcm-ch small.er{color:#c62a2f}
+.dcm-ch button{border:1px solid #d9dde7;background:#fff;border-radius:16px;padding:5px 11px;font-size:12.5px;cursor:pointer}.dcm-ch button:hover{border-color:#3e63dd;color:#3e63dd}.dcm-ch button small{display:inline;flex-basis:auto;margin-left:5px;color:#9aa0a8}
+.dcm-cam{padding:10px 12px;border-radius:9px;background:#16181d;color:#e8e9eb}.dcm-cam small{display:block;color:#9aa0a8;font-size:11px;margin-bottom:4px}.dcm-cam code{font-size:12.5px;line-height:1.5;word-break:break-word;white-space:normal}
+.dcm-nt{font-size:12.5px!important;color:#6b7180!important}
+.dca-m{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dca-m section{border:1px solid #e4e7ee;border-radius:10px;padding:10px 12px}.dca-m section.on{border-color:#3e63dd;box-shadow:0 0 0 2px #3e63dd22}
+.dca-m h4{margin:0;display:flex;align-items:center;gap:8px;font-size:14px}.dca-m .ds{font-size:12px!important;margin:3px 0 6px!important}.dca-m ul{list-style:none;padding:0;margin:0;max-height:150px;overflow:auto}.dca-m li{font-size:12px;padding:3px 0;border-top:1px solid #f0f1f5;color:#3b4150}.dca-m li small{color:#9aa0a8;margin-right:6px}
+.dcok{text-align:center;padding:14px 8px 4px;display:flex;flex-direction:column;align-items:center;gap:10px}.dcok-i{width:72px;height:72px;border-radius:50%;background:#30a46c;color:#fff;font-size:40px;display:grid;place-items:center;animation:dcpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes dcpop{from{transform:scale(.3);opacity:0}}.dcok h3{margin:4px 0 0;font-size:22px}.dcok p{margin:0;color:#4b5262;line-height:1.5;max-width:420px}
+.dcok-l{font-size:12.5px;color:#3e63dd;word-break:break-word;max-width:440px}.dcok-q{font-size:12.5px!important}.dcok-f{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:13px;background:#fff7e6;padding:10px 12px;border-radius:9px;max-width:440px}
+.dcok .btn{margin-top:6px;min-width:240px}.dcok .btn:disabled{opacity:.5}
+@media (max-width:1100px){.dc-body{grid-template-columns:200px 1fr 260px}.dcbar-k{display:none}}
+@media (max-width:1500px){#dcTam{display:none}.dc-q{width:104px}}
+@media (max-width:1380px){.dc-fz button[data-fz="1"],.dc-fz button[data-fz="2"]{display:none}.dcb.go span{max-width:150px;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:760px){.dc-bar>span:not(:first-child):not(.okv):not(.nok){display:none}.dc-bar{white-space:normal;flex-wrap:wrap;gap:6px 10px;padding-bottom:84px}.dcv-tira button{width:64px;height:44px}.dcv-top{flex-wrap:wrap}#main.dcw{padding:6px}.dc-body{grid-template-columns:1fr}.dc-l,.dc-r{display:none}.dc-top{gap:5px}.dc-fz,.dc-fc,#dcTam,.dc-sel,#dcCsv{display:none}.dc-q{flex:1;width:auto}.dcg{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:8px}.dcv-inf{display:none}#dcV.inf .dcv-ar.r{right:10px}}
+
 </style></head><body>
 
 <style>
@@ -1941,7 +2075,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-14m";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-15d";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -2169,7 +2303,7 @@ async function enviarCob(b){const code=pixCode(b.valor,"RUAH"+b.mes.replace("-",
  $("#fcp").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast("Pix copiado")}catch(e){$("#fcc").select()}};
  $("#fpdf").onclick=()=>pdfCob(b,code,qr);
  const marcar=async()=>{b.st="enviado";b.env=new Date().toISOString();await finSalvar("cobranca",b);fecharM();Financeiro(true);toast("Cobrança enviada · azul")};
- if(tel)$("#fwa").onclick=()=>{window.open(`https://wa.me/${tel.length<=11?"55"+tel:tel}?text=${encodeURIComponent(txt)}`,"_blank");marcar()};else $("#fmk").onclick=marcar}
+ if(tel)$("#fwa").onclick=()=>pixEnviar({nome:b.nome,valor:b.valor,ref:b.av?(b.servico||""):nomeMes(b.mes),venc:b.venc,msg:txt,tel,code,depois:marcar});else $("#fmk").onclick=marcar}
 function finDoc(tit,corpo){return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(tit)}</title><style>@page{size:A4;margin:16mm}body{font-family:Inter,Arial,sans-serif;color:#16181d;margin:0}.hd{display:flex;align-items:center;gap:12px;background:#0d3b2c;color:#eafff3;border-radius:16px;padding:16px 20px}.hd b{font-size:20px}.hd small{opacity:.7;display:block}h1{font-size:22px;margin:22px 0 4px}h2{font-size:15px;margin:22px 0 8px;border-bottom:2px solid #ecf35a;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 8px;border-bottom:1px solid #e5e5ea;text-align:left}th{background:#f3f3f7}.n{text-align:right;white-space:nowrap}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.k div{border-radius:12px;padding:10px;background:#f3f3f7}.k b{display:block;font-size:17px}.pill{display:inline-block;padding:2px 8px;border-radius:99px;color:#fff;font-size:11px;font-weight:700}.ft{margin-top:26px;font-size:11px;color:#8a8f9e}.bt{position:fixed;top:12px;right:12px;background:#16181d;color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:700;cursor:pointer}@media print{.bt{display:none}}</style></head><body><button class="bt" onclick="print()">Salvar PDF</button><div class="hd"><b>R$</b><div><b>Ruah Finanças</b><small>Ruah Company · CNPJ ${PIX.doc}</small></div></div>${corpo}<div class="ft">Gerado em ${new Date().toLocaleString("pt-BR")} pelo Ruah Aprova · documento interno dos sócios</div></body></html>`}
 function abrirFinDoc(tit,corpo){const w=window.open("","_blank");if(!w)return toast("Libere pop-ups para abrir o PDF");w.document.open();w.document.write(finDoc(tit,corpo));w.document.close()}
 function pdfCob(b,code,qr){const w=window.open("","_blank");if(!w)return toast("Libere pop-ups");w.document.open();w.document.write(finDoc("Cobrança "+b.nome,`<h1>Cobrança · ${esc(b.nome)}</h1><p>Referente a ${b.av?esc(b.servico||"serviço prestado"):nomeMes(b.mes)+(b.servico?" · "+esc(b.servico):"")}</p><div style="display:flex;gap:24px;align-items:center;margin:18px 0"><div style="width:220px">${qr}</div><div><div style="font-size:13px;color:#5b6070">Valor</div><div style="font-size:34px;font-weight:800">${fbrl(b.valor)}</div><div style="font-size:14px;margin-top:6px">Vencimento: <b>${D(b.venc).toLocaleDateString("pt-BR")}</b></div><div style="font-size:13px;margin-top:6px">Pix (CNPJ): <b>${PIX.doc}</b> · Ruah Company</div></div></div><h2>Pix copia e cola</h2><p style="word-break:break-all;font-family:monospace;font-size:12px;background:#f3f3f7;padding:12px;border-radius:10px">${esc(code)}</p><p style="font-size:12px;color:#5b6070">Abra o app do seu banco, escolha Pix › Ler QR code ou Pix copia e cola.</p>`));w.document.close()}
@@ -3083,7 +3217,7 @@ function Galerias(){const m=$("#main");m.className="wrap";const g=galAberta&&GAL
  ${arq.length?`<h3 class="csec">Arquivadas <small>${arq.length}</small></h3><div class="glgrid arq">${arq.map(cardG).join("")}</div>`:""}`;
  $("#gNova").onclick=()=>galConfig(null);m.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{galAberta=b.dataset.go;galFiltro="todas";galSecao="";Galerias();scrollTo(0,0)})}
 
-function galConfig(g){const novo=!g;g=g||{limite:50,preco:11,cor:"#2541d4",marca:true,data:iso(new Date())};const cls=Object.keys(CL).filter(c=>c!="RUAH");
+function galConfig(g){const novo=!g;g=g||{limite:50,preco:5,cor:"#2541d4",marca:true,data:iso(new Date())};const cls=Object.keys(CL).filter(c=>c!="RUAH");
  modal(`<div class="mh"><h2>${novo?"Nova galeria":"Informações da galeria"}</h2><button class="close" data-x>✕</button></div>
  <div class="cfrm"><label class="w">Nome do cliente (aparece na galeria)<input id="gfN" value="${esc(g.cliente||"")}" placeholder="Ex.: Família Souza"></label>
  <label class="w">Título<input id="gfT" value="${esc(g.titulo||"")}" placeholder="Ex.: Ensaio de Natal"></label>
@@ -3091,7 +3225,7 @@ function galConfig(g){const novo=!g;g=g||{limite:50,preco:11,cor:"#2541d4",marca
  <label class="w">Mensagem de boas-vindas · modelo<select id="gfMd"><option value="">Escolha um modelo…</option>${GAL_MODELOS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select></label>
  <label class="w">Texto da mensagem <small style="font-weight:500;color:#8a8f9e">· {nome}, {titulo} e {limite} mudam sozinhos para cada família</small><textarea id="gfM" rows="7">${esc(novo&&!g.msg?GAL_MODELOS[0][1]:(g.msg||""))}</textarea></label>
  <div class="w glprev"><small>Como a família vai ver</small><p id="gfPv"></p></div>
- <label>Fotos no pacote<input type="number" min="1" id="gfL" value="${+g.limite||50}"></label><label>Preço por foto extra (R$)<input type="number" min="0" step="0.01" id="gfP" value="${g.preco!=null?g.preco:11}"></label>
+ <label>Fotos no pacote<input type="number" min="1" id="gfL" value="${+g.limite||50}"></label><label>Preço por foto extra (R$)<input type="number" min="0" step="0.01" id="gfP" value="${g.preco!=null?g.preco:5}"></label>
  <label>Prazo para escolher<input type="date" id="gfE" value="${esc(g.expira||"")}"></label><label>Cor de destaque<input type="color" id="gfK" value="${esc(g.cor||"#2541d4")}"></label>
  <label class="w ck"><input type="checkbox" id="gfW" ${g.marca!==false?"checked":""}> Marca d'água "Ruah Lab · prévia" nas fotos que eu subir (protege contra print)</label></div>
  <div class="mf">${novo?"":`<button class="btn cx" id="gfA" style="margin-right:auto">${g.arquivada?"Desarquivar":"Arquivar"}</button>`}<button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="gfOk">${novo?"Criar galeria":"Salvar"}</button></div>`,"wide");
@@ -3331,10 +3465,17 @@ galToggle=function(id,deLb){if(GS.g&&GS.g.tipo=="entrega")return galEntFav(id);r
 
 /* ===== Anexos: arrastar e soltar em qualquer lugar do formulário, colar print (Cmd+V), envio em paralelo com progresso ===== */
 const ANX_MAX=50*1024*1024;
+/* ===== Armazenamento grande (Cloudflare R2): arquivo sobe direto do navegador, em qualidade original, sem o limite de 50 MB ===== */
+let R2OK=null,_r2p=null;
+function r2Disponivel(){if(R2OK!==null)return Promise.resolve(R2OK);return _r2p||(_r2p=igCall("r2_url",{nome:"teste.txt",pasta:"teste"}).then(r=>{R2OK=!!r.ok;return R2OK}).catch(()=>{R2OK=false;return false}))}
+async function r2Subir(f,pasta,onp){const r=await igCall("r2_url",{nome:f.name||"arquivo",pasta});if(!r.ok){if(/não configurado/.test(r.erro||""))R2OK=false;throw new Error(r.erro||"sem link de envio")}R2OK=true;
+ for(let t=1;;t++){try{await new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open("PUT",r.put);if(f.type)x.setRequestHeader("Content-Type",f.type);
+   x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(Math.round(e.loaded/e.total*100))};x.onload=()=>x.status<300?res():rej(new Error("o armazenamento respondeu "+x.status));x.onerror=()=>rej(new Error("a internet caiu no meio do envio"));x.send(f)});return r.url}
+  catch(e){if(t>=3)throw e;await new Promise(z=>setTimeout(z,2000*t))}}}
 async function lerArquivos(inp,arr,cb){const fs=[...(inp.files||[])];if(!fs.length)return;
  const lab=inp.closest?inp.closest("label.drop"):null;const box=lab?anxBox(lab,fs):null;let ok=0,err=0;const errs=[];
  const fila=fs.map((f,i)=>({f,i}));
- const um=async()=>{while(fila.length){const {f,i}=fila.shift();if(f.size>ANX_MAX){err++;errs.push(`${f.name}: maior que 50 MB (mande o link do Drive na descrição)`);anxMarca(box,i,"err","grande demais");continue}
+ const um=async()=>{while(fila.length){const {f,i}=fila.shift();if(f.size>45*1048576){anxMarca(box,i,"up","enviando em qualidade original…");try{const url=await r2Subir(f,"anexos",p=>anxMarca(box,i,"up",p+"%"));arr.push({name:f.name,type:f.type||"",url,size:f.size});ok++;anxMarca(box,i,"ok","✓")}catch(e){err++;errs.push(`${f.name}: ${R2OK===false?"maior que 50 MB e o armazenamento grande ainda não está ligado":e.message}`);anxMarca(box,i,"err","erro")}continue}
    const nome=f.name.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w.-]+/g,"_").slice(-80);anxMarca(box,i,"up","enviando…");let feito=false;
    for(let t=0;t<2&&!feito;t++){const path=`${Date.now()}-${Math.random().toString(36).slice(2,7)}-${nome}`;const {error}=await sb.storage.from("anexos").upload(path,f,{contentType:f.type||undefined});
     if(!error){arr.push({name:f.name,type:f.type||"",url:sb.storage.from("anexos").getPublicUrl(path).data.publicUrl,size:f.size});feito=true}else if(t==1){errs.push(`${f.name}: ${error.message}`)}}
@@ -3400,7 +3541,7 @@ function fPix(B){if(!PXF)PXF=pxNovo();const f=PXF;const code=num(f.valor)>0?pxCo
  $("#pxLp").onclick=()=>{PXF=pxNovo();fPix(B)};
  const reg=async()=>{ler();if(!f.nome.trim()||!(num(f.valor)>0))return null;if(!f.id)f.id=Date.now();let x=FIN.pixav.find(o=>o.id==f.id);
   if(!x){x={id:f.id,criado:new Date().toISOString(),por:eu,st:"enviado"};FIN.pixav.push(x)}Object.assign(x,{nome:f.nome.trim(),contato:f.contato.trim(),valor:num(f.valor),ref:f.ref.trim(),venc:f.venc,msg:f.msg,env:new Date().toISOString()});await finSalvar("pixav",x);return x};
- $("#pxWa").onclick=async()=>{const x=await reg();if(!x)return toast("Preencha nome e valor");const tel=String(x.contato).replace(/\D/g,"");window.open(tel?`https://wa.me/${tel.length<=11?"55"+tel:tel}?text=${encodeURIComponent(x.msg)}`:`https://wa.me/?text=${encodeURIComponent(x.msg)}`,"_blank");toast(tel?"Abrindo a conversa no WhatsApp":"Escolha o contato no WhatsApp");PXF=pxNovo();fPix(B)};
+ $("#pxWa").onclick=async()=>{const x=await reg();if(!x)return toast("Preencha nome e valor");pixEnviar({...x,tel:x.contato,code,depois:()=>{PXF=pxNovo();fPix(B)}})};
  $("#pxCm").onclick=async()=>{const x=await reg();if(!x)return toast("Preencha nome e valor");try{await navigator.clipboard.writeText(x.msg);toast("Mensagem copiada")}catch(e){prompt("Mensagem:",x.msg)}fPix(B)};
  $("#pxCp").onclick=async()=>{const x=await reg();if(!x)return;try{await navigator.clipboard.writeText(code);toast("Pix copia e cola copiado")}catch(e){prompt("Pix:",code)}};
  $("#pxIm").onclick=async()=>{const x=await reg();if(!x)return;pxImagem(x,code)};
@@ -3535,8 +3676,11 @@ function pubConverter(it){if(it.convP)return it.convP;it.conv="convertendo";it.c
    if(M.canEncodeVideo&&!(await M.canEncodeVideo(VC)))throw new Error("navegador sem H.264");
    const podeAAC=!M.canEncodeAudio||await M.canEncodeAudio(AC);
    const dim=it.w>=it.h?{width:Math.min(1920,it.w)}:{height:Math.min(1920,it.h)};
-   /* mira em até ~44 MB: assim o vídeo vai pelo caminho mais seguro (o Instagram baixa do nosso link) */
-   const dur=it.dur||60,br=Math.round(Math.max(3.5e6,Math.min(10e6,(44*8388608)/dur-300e3)));
+   const grande=await r2Disponivel();
+   /* com o armazenamento grande ligado: só converte o que passa de 1920 px (limite do Instagram), na qualidade máxima que ele aceita;
+      sem ele: mira em ~44 MB para ir pelo caminho seguro */
+   if(grande&&Math.max(it.w,it.h)<=1920&&it.mb<=PUB_MAX[PUB.tipo]){it.conv="";pubDesenhar();return it.f}
+   const dur=it.dur||60,br=Math.round(grande?Math.max(8e6,Math.min(25e6,(PUB_MAX[PUB.tipo]*0.9*8388608)/dur-300e3)):Math.max(3.5e6,Math.min(10e6,(44*8388608)/dur-300e3)));
    const tentativas=[
     {video:{...dim,fit:"contain",codec:VC,quality:new M.Quality({bitrate:br}),forceTranscode:true},audio:tr=>tr.codec==AC||!podeAAC?{}:{codec:AC,quality:new M.Quality({bitrate:256000})}},
     {video:{...dim,fit:"contain",codec:VC,quality:new M.Quality({bitrate:br}),forceTranscode:true,hardwareAcceleration:"prefer-software"},audio:{}},
@@ -3574,7 +3718,7 @@ function pubPronto(){const t=PUB.tipo,I=PUB.itens;if(!I.length)return false;if(t
  return !pubAvisos().some(a=>/limite|precisa|recusa|passou|aceita até|até 3/.test(a))}
 function pubDesenhar(){const L=$("#pubLista");if(!L)return;const I=PUB.itens;
  L.innerHTML=I.map((i,n)=>`<div class="pubit"><span class="pubn">${n+1}</span>${i.video?`<video src="${i.prev}" muted></video>`:`<img src="${i.prev}" alt="">`}<div class="pubin"><b>${esc(i.nome)}</b><small>${i.video?"Vídeo · "+(i.dur?Math.round(i.dur)+" s · ":""):"Foto · "}${i.orig?i.orig.w+"×"+i.orig.h+" → ":""}${i.w&&i.h?i.w+"×"+i.h+" · ":""}${i.mb.toFixed(1)} MB</small>
-  ${i.conv=="convertendo"?`<div class="pubcv" data-cv="${i.id}"><span><i style="width:${i.cpct||0}%"></i></span><small>Convertendo para 1080p · ${i.cpct||0}%</small></div>`:i.conv=="ok"?`<small class="pubok">✓ Convertido em alta qualidade para o padrão do Instagram</small>`:i.conv=="original"?`<small class="pubok" style="color:#8a5a00!important">Vai subir o arquivo original, como está</small>`:""}${i.semAudio?`<small class="neg">Atenção: o áudio deste vídeo não pôde ser mantido</small>`:""}</div>
+  ${i.conv=="convertendo"?`<div class="pubcv" data-cv="${i.id}"><span><i style="width:${i.cpct||0}%"></i></span><small>Convertendo para 1080p · ${i.cpct||0}%</small></div>`:i.conv=="ok"?`<small class="pubok">✓ Ajustado para o tamanho máximo que o Instagram aceita, em alta qualidade</small>`:i.conv=="original"?`<small class="pubok" style="color:#8a5a00!important">Vai subir o arquivo original, como está</small>`:""}${i.semAudio?`<small class="neg">Atenção: o áudio deste vídeo não pôde ser mantido</small>`:""}</div>
   <div class="pubib">${I.length>1?`<button data-up="${n}" ${n==0?"disabled":""} title="Subir">↑</button><button data-dn="${n}" ${n==I.length-1?"disabled":""} title="Descer">↓</button>`:""}<button data-rm="${n}" title="Tirar">✕</button></div></div>`).join("");
  L.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{const n=+b.dataset.up;[I[n-1],I[n]]=[I[n],I[n-1]];pubDesenhar()});
  L.querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>{const n=+b.dataset.dn;[I[n+1],I[n]]=[I[n],I[n+1]];pubDesenhar()});
@@ -3640,6 +3784,7 @@ pubEnviar=async function(c){if(PUB.enviando)return;PUB.enviando=true;const conta
   const alvo=pubAlvo();const I=PUB.itens.slice();
   if(PUB.tipo=="REELS"&&PUB.capa){pubProg("Enviando a capa…");const cb=await pubJpeg({f:PUB.capa},null);const path=`${base}-capa.jpg`;const {error}=await sb.storage.from("insta-pub").upload(path,cb,{contentType:"image/jpeg"});if(!error){enviados.push(path);capaUrl=sb.storage.from("insta-pub").getPublicUrl(path).data.publicUrl}}
   for(let n=0;n<I.length;n++){const it=I[n];pubProg(`Preparando e enviando ${n+1} de ${I.length}`,Math.round(n/I.length*100));
+   if(it.video&&it.mb>PUB_MB&&await r2Disponivel()){const url=await r2Subir(it.f,"instagram",p=>pubProg(`Enviando vídeo ${n+1} de ${I.length} em qualidade máxima`,p));midias.push({url,video:true});continue}
    if(it.video&&it.mb>PUB_MB){pubProg(`Enviando vídeo ${n+1} de ${I.length} direto para o Instagram (${it.mb.toFixed(0)} MB)…`);
     const ini=await igCall("up_iniciar",{conta,tipo:PUB.tipo,filho:PUB.tipo=="CARROSSEL",legenda:PUB.legenda,no_feed:PUB.noFeed,colab:PUB.colab,capa:capaUrl||undefined});if(!ini.ok)throw new Error(ini.erro||"o Instagram não abriu o envio");
     const {data:dd,error:ee}=await sb.functions.invoke(IG_FN,{body:it.f,headers:{"x-acao":"up_parte","x-conta":encodeURIComponent(conta),"x-container":ini.id,"x-total":String(it.f.size),"Content-Type":"application/octet-stream"}});
@@ -3673,6 +3818,89 @@ async function pubPartes(f,conta,cid,prog){const CH=4*1048576,tot=f.size;
    if(tent>=3)throw new Error("o vídeo não subiu ("+m+")");await new Promise(r=>setTimeout(r,1500*tent))}}
  prog(100)}
 
+/* ===== Enviar para aprovação · versão simples (arrasta, escolhe o cliente, envia) ===== */
+function apAuto(fl){const im=fl.filter(f=>/^image\//.test(f.type)).length,vi=fl.filter(f=>/^video\//.test(f.type)).length,pdf=fl.filter(f=>/pdf/.test(f.type)).length;
+ if(vi==1&&!im)return "Reels";if(vi>1&&!im)return "Vídeo";if(im>1||(im&&vi))return "Carrossel";if(im==1)return "Post";if(pdf)return "Apresentação";return ""}
+async function apReduz(f,onp){const m=await pubLerVideo(f);const dur=m.dur||60;if(typeof VideoEncoder=="undefined")return f;
+ try{const M=await mbLoad();if(M.canEncodeVideo&&!(await M.canEncodeVideo("avc")))return f;
+  const dim=(m.w||1)>=(m.h||0)?{width:Math.min(1920,m.w||1920)}:{height:Math.min(1920,m.h||1920)};
+  const br=Math.round(Math.max(2e6,Math.min(8e6,(44*8388608)/dur-300000)));
+  const input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(f)});const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:"in-memory"}),target:new M.BufferTarget()});
+  const conv=await M.Conversion.init({input,output,showWarnings:false,video:{...dim,fit:"contain",codec:"avc",quality:new M.Quality({bitrate:br}),forceTranscode:true},audio:tr=>tr.codec=="aac"?{}:{codec:"aac",quality:new M.Quality({bitrate:192000})}});
+  if(!conv.isValid)return f;conv.onProgress=p=>onp&&onp(Math.round(p*100));await conv.execute();
+  return new File([output.target.buffer],f.name.replace(/\.[^.]+$/,"")+".mp4",{type:"video/mp4"})}catch(e){console.warn(e);return f}}
+function enviarPeca(ed,pre0){const st={fl:[...((ed&&ed.fl)||(pre0&&pre0.fl)||[])],mais:false,fAuto:!ed};let ult="";try{ult=localStorage.getItem("ra_ult_cli")||""}catch(e){}
+ const cls=Object.keys(CL).filter(c=>c!="RUAH");
+ let pre=ed?{...ed}:{c:cls.includes(ult)?ult:"Concept House",f:"",t:"",cap:"",dia:"",obs:"",link:"",e:"",...(pre0||{})};delete pre.fl;
+ const tipos=["Post","Carrossel","Reels","Stories","Vídeo","Outro"];
+ const draw=()=>{if(st.fAuto&&!pre._fManual){const a=apAuto(st.fl);if(a)pre.f=a}
+  const thumbs=st.fl.map((f,i)=>`<div class="apth">${/^image\//.test(f.type)?`<img src="${esc(f.url)}" alt="">`:/^video\//.test(f.type)?`<video src="${esc(f.url)}#t=0.5" muted preload="metadata"></video><i>▶</i>`:`<span>📄</span>`}<small>${esc(f.name)}</small><button data-rmf="${i}" title="Tirar">✕</button></div>`).join("");
+  modal(`<div class="mh"><h2>${ed?"Editar peça":"Enviar para aprovação"}</h2><button class="close" data-x>✕</button></div>
+  <div class="ap">
+   <div class="apsec"><span class="apn">1</span><b>Para qual cliente?</b></div>
+   <div class="apcli">${cls.map(c=>`<button class="apc ${c==pre.c?"on":""}" data-cl="${esc(c)}">${logo(c,26)}<span>${esc(c)}</span></button>`).join("")}</div>
+   <div class="apsec"><span class="apn">2</span><b>Arraste os arquivos</b><small>artes, vídeo ou PDF · em qualidade original, sem limite de tamanho</small></div>
+   <label class="drop apdrop ${st.fl.length?"mini":""}">${st.fl.length?"＋ Adicionar mais arquivos":`<span class="apdi">⬆</span><b>Arraste aqui ou clique para escolher</b>`}<input type="file" id="ef3" multiple hidden></label>
+   ${st.fl.length?`<div class="apths">${thumbs}</div>`:""}
+   ${st.fl.length||ed?`<div class="aptipo"><span>Tipo:</span>${tipos.map(t=>`<button class="apt ${t==pre.f||(t=="Outro"&&pre.f&&!tipos.includes(pre.f))?"on":""}" data-tp="${t}">${t}</button>`).join("")}</div>
+   <label class="aplab">Nome da peça <small>(opcional)</small><input id="et2" value="${esc(pre.t)}" placeholder="${esc((pre.f||"Peça")+" · "+new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}))}"></label>
+   <button class="apmais" id="apM">${st.mais?"− Menos opções":"＋ Legenda, recado para o cliente, data ou link"}</button>
+   ${st.mais?`<div class="apx">${EMP[pre.c]?`<label class="aplab">Empreendimento<select id="ee2"><option value="">—</option>${EMP[pre.c].map(x=>`<option ${x==pre.e?"selected":""}>${x}</option>`).join("")}</select></label>`:""}
+    <label class="aplab">Legenda<textarea id="el2" rows="3" placeholder="Se já tiver a legenda, cole aqui">${esc(pre.cap||"")}</textarea></label>
+    <label class="aplab">Recado para o cliente<textarea id="eob" rows="2" placeholder="Ex.: fizemos duas opções de capa">${esc(pre.obs||"")}</textarea></label>
+    <div class="ap2"><label class="aplab">Data de postagem<input type="date" id="ed2" value="${pre.dia||""}"></label><label class="aplab">Link (Drive, YouTube…)<input id="elk" value="${esc(pre.link||"")}" placeholder="https://"></label></div></div>`:""}`:""}
+  </div>
+  <div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="es2" ${!st.fl.length&&!pre.link?"disabled":""}>${ed?"Salvar e reenviar":"Enviar para o cliente"}</button></div>`,"wide");
+  const md=$("#md");
+  md.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{keep();pre.c=b.dataset.cl;try{localStorage.setItem("ra_ult_cli",pre.c)}catch(e){}draw()});
+  md.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{keep();pre._fManual=true;pre.f=b.dataset.tp=="Outro"?(prompt("Qual é o formato?",tipos.includes(pre.f)?"":pre.f)||"Outro"):b.dataset.tp;draw()});
+  md.querySelectorAll("[data-rmf]").forEach(b=>b.onclick=e=>{e.preventDefault();keep();st.fl.splice(+b.dataset.rmf,1);draw()});
+  const m=$("#apM");if(m)m.onclick=()=>{keep();st.mais=!st.mais;draw()};
+  $("#ef3").onchange=async e=>{keep();const lab=e.target.closest("label");const fs=[...e.target.files];const out=[];
+   const temR2=await r2Disponivel();
+   for(const f of fs){if(!temR2&&/^video\//.test(f.type)&&f.size>45*1048576){lab.innerHTML=`<span class="apdi">🎬</span><b>Preparando o vídeo ${esc(f.name)}…</b><small id="apP">0%</small>`;
+     const nf=await apReduz(f,p=>{const x=$("#apP");if(x)x.textContent=p+"%"});out.push(nf)}else out.push(f)}
+   await lerArquivos({files:out,closest:()=>lab,value:""},st.fl,()=>{});draw()};
+  $("#es2").onclick=()=>{keep();if(!st.fl.length&&!pre.link)return toast("Suba um arquivo");
+   if(!pre.f)pre.f=apAuto(st.fl)||"Post";if(!pre.t.trim())pre.t=pre.f+" · "+new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});const p={...pre};delete p._fManual;
+   if(ed){guardarVersao(ed);Object.assign(ed,p,{fl:st.fl,st:"com o cliente",aj:"",env:""})}else{POSTS.unshift({...p,id:Date.now(),fl:st.fl,st:"com o cliente",env:""});if(p._tid){const tt=T.find(x=>x.id==p._tid);if(tt)tt.enviado=Date.now()}}
+   fecharM();Aprovacoes();enviarCliente(p.c)}};
+ const keep=()=>{const g=id=>{const e=$(id);return e?e.value:null};const t=g("#et2");if(t!=null)pre.t=t;const ee=g("#ee2");if(ee!=null)pre.e=ee;const c=g("#el2");if(c!=null)pre.cap=c;const o=g("#eob");if(o!=null)pre.obs=o;const d=g("#ed2");if(d!=null)pre.dia=d;const l=g("#elk");if(l!=null)pre.link=l.trim()};
+ if(ed||pre.cap||pre.obs||pre.dia||pre.link)st.mais=!!(pre.cap||pre.obs||pre.dia||pre.link);draw()}
+
+/* ===== Pix: manda a imagem com o QR (e a mensagem) em vez de só texto ===== */
+async function pxImagemBlob(x,code){await carregarJS("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js");
+ const W=1080,H=1440,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const F="Inter,Helvetica Neue,Arial,sans-serif";
+ g.fillStyle="#f4f4f1";g.fillRect(0,0,W,H);const r=(x0,y0,w,h,rr,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x0,y0,w,h,rr);g.fill()};
+ r(60,60,W-120,H-120,48,"#ffffff");g.fillStyle="#16181d";g.textAlign="center";
+ g.font=`700 30px ${F}`;g.letterSpacing="10px";g.fillText("RUAH COMPANY",W/2,170);g.letterSpacing="0px";
+ g.fillStyle="#8a8f9e";g.font=`500 34px ${F}`;g.fillText("Pagamento via Pix",W/2,232);
+ g.fillStyle="#16181d";g.font=`800 112px ${F}`;g.fillText(fbrl(num(x.valor)),W/2,370);
+ g.fillStyle="#3a3f4c";g.font=`500 36px ${F}`;const ref=String(x.ref||"").slice(0,48);if(ref)g.fillText(ref,W/2,436);
+ if(x.venc){g.fillStyle="#8a8f9e";g.font=`500 30px ${F}`;g.fillText("Vencimento "+D(x.venc).toLocaleDateString("pt-BR"),W/2,ref?486:436)}
+ const q=qrcode(0,"M");q.addData(code);q.make();const n=q.getModuleCount(),S=560,cs=Math.floor(S/n),qs=cs*n,qx=(W-qs)/2,qy=560;
+ r(qx-34,qy-34,qs+68,qs+68,36,"#ffffff");g.strokeStyle="#e8eaf0";g.lineWidth=3;g.beginPath();g.roundRect(qx-34,qy-34,qs+68,qs+68,36);g.stroke();
+ g.fillStyle="#16181d";for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))g.fillRect(qx+j*cs,qy+i*cs,cs,cs);
+ const yb=qy+qs+110;g.fillStyle="#16181d";g.font=`700 34px ${F}`;g.fillText("Abra o app do banco › Pix › Ler QR code",W/2,yb);
+ g.fillStyle="#8a8f9e";g.font=`500 28px ${F}`;g.fillText("ou use o Pix copia e cola enviado na mensagem",W/2,yb+48);
+ g.fillStyle="#3a3f4c";g.font=`600 28px ${F}`;g.fillText(`Chave CNPJ ${PIX.doc} · Ruah Company`,W/2,H-130);
+ return await new Promise(res=>c.toBlob(res,"image/png"))}
+const pxNomeArq=x=>`pix-${String(x.nome||"cliente").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.png`;
+pxImagem=async function(x,code){let b;try{b=await pxImagemBlob(x,code)}catch(e){return toast("Sem internet para gerar o QR")}const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=pxNomeArq(x);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Imagem do Pix baixada")}
+async function pixEnviar(o){let blob;try{blob=await pxImagemBlob(o,o.code)}catch(e){toast("Não gerou a imagem do Pix (sem internet?)");blob=null}
+ const tel=String(o.tel||"").replace(/\D/g,""),wa=tel?`https://wa.me/${tel.length<=11?"55"+tel:tel}?text=${encodeURIComponent(o.msg)}`:`https://wa.me/?text=${encodeURIComponent(o.msg)}`;
+ const file=blob?new File([blob],pxNomeArq(o),{type:"image/png"}):null;const podeShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));const url=blob?URL.createObjectURL(blob):"";
+ modal(`<div class="mh"><div><h2>Enviar Pix para ${esc(o.nome||"cliente")}</h2><p class="tag" style="margin:2px 0 0">Vai a imagem com o QR code e a mensagem com o Pix copia e cola.</p></div><button class="close" data-x>✕</button></div>
+ <div class="pxenv">${url?`<img src="${url}" alt="">`:""}<div><div class="pxpasso"><span>1</span><div><b>${podeShare?"Compartilhe direto no WhatsApp":"Copie a imagem e abra a conversa"}</b><small>${podeShare?"Escolha o WhatsApp na janela que abrir e o contato do cliente.":"A imagem vai para a área de transferência e a conversa abre com a mensagem pronta."}</small></div></div>
+  ${podeShare?"":`<div class="pxpasso"><span>2</span><div><b>Na conversa, cole a imagem (⌘V) e envie</b><small>Depois envie também a mensagem, que já vem escrita.</small></div></div>`}
+  <div class="pxbts">${podeShare?`<button class="btn pri" id="pxSh">📤 Compartilhar no WhatsApp</button><button class="btn cx" id="pxCo">Copiar imagem e abrir conversa</button>`:`<button class="btn pri" id="pxCo">📋 Copiar imagem e abrir WhatsApp</button>`}${url?`<a class="btn cx" href="${url}" download="${pxNomeArq(o)}">⬇ Baixar imagem</a>`:""}</div></div></div>
+ <div class="mf"><button class="btn cx" data-x>Fechar</button><button class="btn ok" id="pxFeito">✓ Já enviei</button></div>`,"wide");
+ const feito=()=>{fecharM();o.depois&&o.depois()};
+ const sh=$("#pxSh");if(sh)sh.onclick=async()=>{try{await navigator.share({files:[file],text:o.msg});feito()}catch(e){if(e.name!="AbortError")toast("Não abriu o compartilhar: use o outro botão")}};
+ $("#pxCo").onclick=async()=>{let ok=false;if(blob&&window.ClipboardItem){try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);ok=true}catch(e){}}
+  window.open(wa,"_blank");toast(ok?"Imagem copiada ✓ · na conversa, aperte ⌘V para colar":"Abri a conversa · baixe a imagem e anexe")};
+ $("#pxFeito").onclick=feito}
+
 /* ponte do Agente de Atendimento (tarefa agendada): cria demandas vindas do WhatsApp */
 document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e.detail||"{}");
  if(q.op=="status")r={ok:true,socio:souSocio(),logado:mode=="equipe"&&!!eu,pronto:!!pronto,eu:eu||"",cards:T.length,ultima_leitura:CFG.crm&&CFG.crm.ultima?new Date(CFG.crm.ultima).toISOString():null};
@@ -3691,7 +3919,457 @@ document.addEventListener("ruah-agente",async e=>{let r;try{const q=JSON.parse(e
  else if(String(q.op||"").startsWith("fin_"))r=(await finPonte(q))||{ok:false,txt:"op desconhecida"}
  else r={ok:false,txt:"op desconhecida"}}catch(err){r={ok:false,txt:String(err&&err.message||err)}}
  document.documentElement.dataset.agente=JSON.stringify(r)});
+/* ===================== DECUPAGEM · núcleo (cartão, dados, miniaturas, curadoria, analista) ===================== */
+ET.splice(Math.max(0,ET.findIndex(e=>e[0]=="galerias")+1),0,["decupagem","Decupagem"]);
+IC.decupagem='<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v4M12 3v4M15 3v4M8 13h8M8 17h5"/>';
+const DEC=[];COLS.cartao=()=>DEC;
+CFG.drive={u:"https://script.google.com/macros/s/AKfycbx5Qa8M5mERO0bYC4MShT8ESAP18ry93I3yBL1S4P5mMGaw4ViJyzBoEBhDK8FRWyP4fQ/exec",log:"1Wbd8Ashe7aA-73XI8pFRIQBExW89cjCm",raiz:"001. LOG (ARQUIVOS BRUTOS)",cam:true};
+window.__T=()=>T;
+const DC=window.DC={h:null,it:[],sel:new Set(),foco:null,f:{t:"tudo",n:0,c:"",q:"",sug:false,pasta:""},ord:"data",tam:180,sig:"",nome:"",lido:0,lendo:false,busy:false,ag:{},tok:null,exp:0,ro:false,bk:null,aba:"info",v:null,fila:0,notas:{}};
+const AGS=[["sup","Supervisor","Confere arquivo por arquivo no Drive e só libera formatar com 100%"],["ide","Identificação","Reconhece câmera, datas e de qual trabalho é o cartão"],["col","Coleta","Sobe os vídeos brutos pro LOG e retoma sozinho se a internet cair"],["ges","Gestão","Monta as pastas do LOG e abre o card no Quadro"],["cur","Curadoria","Acha foto tremida, escura, estourada e a melhor de cada sequência"],["ana","Analista de dados","Lê codec, resolução, fps, perfil, ISO, lente e acha buracos na numeração"]];
+AGS.forEach(([k])=>DC.ag[k]={st:"parado",msg:"Esperando cartão",log:[]});
+function ag(k,st,msg){const a=DC.ag[k];if(!a)return;a.st=st;if(msg&&msg!==a.msg){a.msg=msg;a.log.unshift([Date.now(),msg]);if(a.log.length>80)a.log.length=80}try{dcAgDraw()}catch(e){}}
+const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+const X_VID=/^(mp4|mov|mxf|mts|m2ts|avi|insv|braw|r3d|crm)$/i,X_RAW=/^(arw|cr2|cr3|nef|nrw|raf|dng|orf|rw2|pef|srw|3fr|iiq)$/i,X_FOT=/^(jpe?g|heic|hif|heif|png|tiff?)$/i,X_AUD=/^(wav|mp3|m4a|aac|aif|aiff|flac)$/i;
+const dcExt=n=>(String(n).split(".").pop()||"").toLowerCase(),dcBase=n=>String(n).replace(/\.[^.]+$/,"");
+const gb=b=>b>=1e9?(b/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})+" GB":b>=1e6?(b/1e6).toLocaleString("pt-BR",{maximumFractionDigits:0})+" MB":Math.max(1,Math.round(b/1e3))+" KB";
+const dur=s=>{if(!(s>0))return"";s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}h${String(m).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
+function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+
+/* ---------- IndexedDB (cartão lembrado + envios para retomar) ---------- */
+const idb={db:null,async abre(){if(this.db)return this.db;this.db=await new Promise((ok,er)=>{const r=indexedDB.open("ruah-decupagem",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)});return this.db},
+ async op(m,f){const db=await this.abre();return new Promise((ok,er)=>{const t=db.transaction("kv",m),s=t.objectStore("kv"),r=f(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>er(t.error)})},
+ get(k){return this.op("readonly",s=>s.get(k)).catch(()=>null)},set(k,v){return this.op("readwrite",s=>s.put(v,k)).catch(()=>null)},del(k){return this.op("readwrite",s=>s.delete(k)).catch(()=>null)}};
+
+/* ---------- leitura do cartão ---------- */
+async function dcWalk(h,base,out,prof=0){if(prof>9)return;for await(const [n,e] of h.entries()){if(n.startsWith(".")||/^(System Volume Information|\$RECYCLE\.BIN)$/i.test(n))continue;const rel=base?base+"/"+n:n;if(e.kind=="directory")await dcWalk(e,rel,out,prof+1);else out.push({rel,n,h:e,dir:h})}}
+async function dcAssinar(h){const out=[];await dcWalk(h,"",out);const fs=[];for(const r of out){try{r.f=await r.h.getFile();fs.push(r)}catch(e){}}const sig=fs.length+"|"+fs.reduce((s,r)=>s+r.f.size,0)+"|"+fs.reduce((m,r)=>Math.max(m,r.f.lastModified),0);return{fs,sig}}
+function dcMontar(raw){const xml={},thm={},g={},it=[];
+ raw.forEach(r=>{const e=dcExt(r.n),b=dcBase(r.n).toUpperCase();if(e=="xml"&&/M\d\d$/.test(b))xml[b.replace(/M\d\d$/,"")]=r;else if(/^jpe?g$/.test(e)&&/THMBNL/i.test(r.rel)&&/T\d\d$/.test(b))thm[b.replace(/T\d\d$/,"")]=r});
+ for(const r of raw){const e=dcExt(r.n);if(/THMBNL/i.test(r.rel))continue;const t=X_VID.test(e)?"video":X_RAW.test(e)||X_FOT.test(e)?"foto":X_AUD.test(e)?"audio":null;if(!t)continue;
+  if(t=="foto"){const k=r.rel.replace(/\.[^.]+$/,"").toUpperCase();(g[k]||(g[k]={tipo:"foto",fs:[]})).fs.push(r);continue}
+  const b=dcBase(r.n).toUpperCase();it.push({tipo:t,fs:[r],xml:xml[b]||null,thm:thm[b]||null})}
+ Object.values(g).forEach(o=>it.push(o));
+ it.forEach((o,i)=>{const rw=o.fs.find(r=>X_RAW.test(dcExt(r.n))),jp=o.fs.find(r=>!X_RAW.test(dcExt(r.n)));o.main=o.tipo=="foto"?(rw||jp):o.fs[0];o.raw=rw||null;o.jpg=jp||null;o.n=o.main.n;o.rel=o.main.rel;o.pasta=o.rel.includes("/")?o.rel.slice(0,o.rel.lastIndexOf("/")):"(raiz)";o.b=o.fs.reduce((s,r)=>s+r.f.size,0)+(o.xml?o.xml.f.size:0);o.mt=o.main.f.lastModified;o.k=o.rel+"|"+o.main.f.size+"|"+o.mt;o.id="i"+i;o.ext=o.fs.map(r=>dcExt(r.n).toUpperCase()).sort().join("+");o.m={};o.fl=[];o.cr=null;o.th=null;o.pv=null;o.up=null;const nt=dcNotaDe(o.k);o.nota=nt[0];o.cor=nt[1];o.rej=nt[2]});
+ return it}
+function dcNotaDe(k){if(DC.notas[k])return DC.notas[k];for(const c of DEC){const v=c.notas&&c.notas[k];if(v)return v}return[0,"",false]}
+
+/* ---------- TIFF / EXIF (ARW, NEF, DNG, JPG) ---------- */
+function tifIFD(dv,off,le){if(off+2>dv.byteLength)return null;const n=dv.getUint16(off,le);if(n>600)return null;const tags={};for(let i=0;i<n;i++){const p=off+2+i*12;if(p+12>dv.byteLength)break;tags[dv.getUint16(p,le)]={typ:dv.getUint16(p+2,le),cnt:dv.getUint32(p+4,le),p:p+8}}const q=off+2+n*12;return{tags,nxt:q+4<=dv.byteLength?dv.getUint32(q,le):0}}
+function tifVal(dv,t,le,base){if(!t)return;const sz={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[t.typ]||1,tot=sz*t.cnt,at=tot<=4?t.p:base+dv.getUint32(t.p,le);if(at<0||at+Math.min(tot,256)>dv.byteLength)return;
+ if(t.typ==2){let s="";for(let i=0;i<Math.min(t.cnt,200);i++){const c=dv.getUint8(at+i);if(!c)break;s+=String.fromCharCode(c)}return s.trim()}
+ const rd=i=>t.typ==3?dv.getUint16(at+i*2,le):t.typ==4?dv.getUint32(at+i*4,le):t.typ==9?dv.getInt32(at+i*4,le):t.typ==5?dv.getUint32(at+i*8,le)/(dv.getUint32(at+i*8+4,le)||1):t.typ==10?dv.getInt32(at+i*8,le)/(dv.getInt32(at+i*8+4,le)||1):dv.getUint8(at+i);
+ return t.cnt==1?rd(0):Array.from({length:Math.min(t.cnt,24)},(_,i)=>rd(i))}
+function tifLer(dv,base){const bo=dv.getUint16(base);if(bo!=0x4949&&bo!=0x4d4d)return null;const le=bo==0x4949;if(dv.getUint16(base+2,le)!=42)return null;const tg={},pv=[],vis=new Set();
+ const anda=(off,prof,nome)=>{if(!off||prof>4||vis.has(off))return;vis.add(off);const d=tifIFD(dv,base+off,le);if(!d)return;const T_=d.tags,v=k=>tifVal(dv,T_[k],le,base);
+  if(nome=="0"||nome=="exif")for(const k in T_)if(tg[k]===undefined){const x=v(+k);if(x!==undefined&&!(Array.isArray(x)&&x.length>20))tg[k]=x}
+  const o1=v(0x201),l1=v(0x202);if(o1&&l1>2000)pv.push({o:base+o1,l:l1});const cp=v(0x103),so=v(0x111),sb=v(0x117);if((cp==6||cp==7)&&typeof so=="number"&&typeof sb=="number"&&sb>20000)pv.push({o:base+so,l:sb});
+  const ex=v(0x8769);if(ex)anda(ex,prof+1,"exif");let sub=v(0x14a);if(sub!=null)(Array.isArray(sub)?sub:[sub]).forEach(s=>anda(s,prof+1,"sub"));if(d.nxt&&nome!="exif")anda(d.nxt,prof+1,nome=="0"?"1":"n")};
+ anda(dv.getUint32(base+4,le),0,"0");return{tg,pv}}
+function jpgExif(dv){if(dv.getUint16(0)!=0xFFD8)return null;let p=2;while(p+4<dv.byteLength){const mk=dv.getUint16(p),ln=dv.getUint16(p+2);if(mk==0xFFE1&&dv.getUint32(p+4)==0x45786966)return tifLer(dv,p+10);if((mk&0xFF00)!=0xFF00||mk==0xFFDA)break;p+=2+ln}return null}
+const dtExif=s=>{const m=String(s||"").match(/(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d):(\d\d)/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime():null};
+function exifMeta(tg){const g=k=>tg[k];const m={mk:g(0x10F),mo:g(0x110),dt:dtExif(g(0x9003)||g(0x132)),ex:g(0x829A),f:g(0x829D),iso:Array.isArray(g(0x8827))?g(0x8827)[0]:g(0x8827),fl:g(0x920A),fl35:g(0xA405),lens:g(0xA434),w:g(0xA002),h:g(0xA003),wb:g(0xA403),ev:g(0x9204),ori:g(0x112),ser:g(0xA431),flash:g(0x9209)};if(m.iso==65535&&g(0x8832))m.iso=g(0x8832);return m}
+async function jpegScan(f){const n=Math.min(f.size,8e6),u=new Uint8Array(await f.slice(0,n).arrayBuffer()),so=[];for(let i=0;i<u.length-3;i++)if(u[i]==0xFF&&u[i+1]==0xD8&&u[i+2]==0xFF)so.push(i);let best=null;
+ for(let j=0;j<so.length;j++){const s=so[j],lim=j+1<so.length?so[j+1]:u.length;let e=-1;for(let i=lim-2;i>s;i--)if(u[i]==0xFF&&u[i+1]==0xD9){e=i+2;break}if(e>0&&(!best||e-s>best.l))best={o:s,l:e-s}}return best&&best.l>8000?best:null}
+
+/* ---------- MP4 / MOV ---------- */
+async function mp4Ler(f){const rd=async(o,n)=>new DataView(await f.slice(o,o+n).arrayBuffer());let o=0,moov=null;
+ for(let k=0;k<60&&o+8<=f.size;k++){const h=await rd(o,16);let sz=h.getUint32(0),hl=8;const tp=String.fromCharCode(h.getUint8(4),h.getUint8(5),h.getUint8(6),h.getUint8(7));if(sz==1&&h.byteLength>=16){sz=Number(h.getBigUint64(8));hl=16}else if(sz==0)sz=f.size-o;if(tp=="moov"){if(sz>80e6)return null;moov=await rd(o+hl,sz-hl);break}if(sz<8)break;o+=sz}
+ if(!moov)return null;const m={},tr=[];const tp=(dv,p)=>String.fromCharCode(dv.getUint8(p),dv.getUint8(p+1),dv.getUint8(p+2),dv.getUint8(p+3));
+ const anda=(dv,a,b,cb)=>{let p=a;while(p+8<=b){let s=dv.getUint32(p),hl=8;const t=tp(dv,p+4);if(s==1){s=Number(dv.getBigUint64(p+8));hl=16}if(s<8||p+s>b)s=b-p;cb(t,p+hl,p+s);p+=s}};
+ anda(moov,0,moov.byteLength,(t,a,b)=>{if(t=="mvhd"){const v=moov.getUint8(a);const ts=moov.getUint32(a+(v?20:12)),du=v?Number(moov.getBigUint64(a+24)):moov.getUint32(a+16);if(ts)m.dur=du/ts}
+  if(t=="trak"){const k={};anda(moov,a,b,(t2,a2,b2)=>{if(t2=="tkhd"){const v=moov.getUint8(a2),w=v?88:76;if(a2+w+8<=b2){k.w=moov.getUint32(a2+w)>>>16;k.h=moov.getUint32(a2+w+4)>>>16}}
+   if(t2=="mdia")anda(moov,a2,b2,(t3,a3,b3)=>{if(t3=="mdhd"){const v=moov.getUint8(a3);k.ts=moov.getUint32(a3+(v?20:12))}if(t3=="hdlr")k.hd=tp(moov,a3+8);if(t3=="minf")anda(moov,a3,b3,(t4,a4,b4)=>{if(t4=="stbl")anda(moov,a4,b4,(t5,a5,b5)=>{if(t5=="stsd"&&a5+16<=b5)k.cod=tp(moov,a5+12);if(t5=="stts"&&a5+16<=b5){const n=moov.getUint32(a5+4);if(n)k.dl=moov.getUint32(a5+12)}})})})});tr.push(k)}});
+ const v=tr.find(k=>k.hd=="vide"),s=tr.find(k=>k.hd=="soun");if(v){m.w=v.w;m.h=v.h;m.cod=v.cod;if(v.ts&&v.dl)m.fps=Math.round(v.ts/v.dl*100)/100}if(s)m.aud=true;return m}
+async function sonyXML(r){try{const t=await r.f.text(),d=new DOMParser().parseFromString(t,"text/xml"),a=(s,k)=>{const e=d.querySelector(s);return e?e.getAttribute(k):null},m={};
+ m.fps=a("VideoFrame","formatFps")||a("VideoFrame","captureFps");m.cap=a("VideoFrame","captureFps");m.cods=a("VideoFrame","videoCodec");const du=+a("Duration","value"),fn=parseFloat(m.fps)||0;if(du&&fn)m.dur=du/fn;
+ const px=a("VideoLayout","pixel"),ln=a("VideoLayout","numOfVerticalLine");if(px&&ln){m.w=+px;m.h=+ln}m.mk=a("Device","manufacturer");m.mo=a("Device","modelName");m.ser=a("Device","serialNo");m.lens=a("Lens","modelName");const cd=a("CreationDate","value");if(cd)m.dt=Date.parse(cd)||null;m.ch=a("AudioFormat","numOfChannel");
+ d.querySelectorAll("Item").forEach(i=>{const n=i.getAttribute("name"),v=i.getAttribute("value");if(n=="CaptureGammaEquation")m.gama=v;else if(n=="CaptureColorPrimaries")m.prim=v});return m}catch(e){return{}}}
+async function wavLer(f){try{const dv=new DataView(await f.slice(0,4096).arrayBuffer());if(dv.getUint32(0)!=0x52494646)return{};let p=12;const m={};while(p+8<dv.byteLength){const id=String.fromCharCode(dv.getUint8(p),dv.getUint8(p+1),dv.getUint8(p+2),dv.getUint8(p+3)),sz=dv.getUint32(p+4,true);if(id=="fmt "){m.ch=dv.getUint16(p+10,true);m.sr=dv.getUint32(p+12,true);m.bits=dv.getUint16(p+22,true)}if(id=="data"){m.dur=(f.size-p-8)/((m.sr||48000)*(m.ch||2)*((m.bits||24)/8));break}p+=8+sz+(sz&1)}return m}catch(e){return{}}}
+const CAMS={"ILCE-7M4":"Sony A7 IV","ILCE-7M3":"Sony A7 III","ILCE-7SM3":"Sony A7S III","ILCE-7RM5":"Sony A7R V","ILCE-7CM2":"Sony A7C II","ILCE-1":"Sony A1","ILME-FX3":"Sony FX3","ILME-FX30":"Sony FX30","ILME-FX6V":"Sony FX6","ZV-E1":"Sony ZV-E1","ILCE-6700":"Sony A6700"};
+const camNome=m=>{if(!m||!m.mo)return"";const mo=String(m.mo).trim();if(CAMS[mo])return CAMS[mo];if(/^FC\d|DJI/i.test(mo)||/dji/i.test(m.mk||""))return"Drone DJI "+mo;const mk=String(m.mk||"").replace(/CORPORATION|Corporation|CO\.,?\s*LTD\.?|Inc\.?/g,"").trim();return(mo.toLowerCase().startsWith(mk.toLowerCase().split(" ")[0])?mo:(mk+" "+mo)).trim()};
+const camId=o=>{const n=camNome(o.m);if(!n)return"";const s=String(o.m.ser||"").replace(/\W/g,"");return n+(s.length>=4?" · "+s.slice(-4):"")};
+const gamaNome=g=>!g?"":/s-?log3/i.test(g)?"S-Log3":/s-?log2/i.test(g)?"S-Log2":/hlg/i.test(g)?"HLG":/cine/i.test(g)?"S-Cinetone/Cine":/709/i.test(g)?"Rec.709":g;
+const codNome=o=>{const c=o.m.cods||"",f=o.m.cod||"";if(/HEVC|hvc1|hev1/i.test(c+f))return"H.265"+(/422/.test(c)?" 4:2:2 10-bit":/M420|10/.test(c)?" 10-bit":"");if(/AVC|avc1/i.test(c+f))return"H.264"+(/422/.test(c)?" 4:2:2 10-bit":"");if(/ap4|apch|apcn|apcs|apco/i.test(f))return"ProRes";return f||c};
+const resNome=o=>{const w=o.m.w,h=o.m.h;if(!w)return"";return w>=3800?"4K":w>=2600?"2.7K":w>=1900?"Full HD":w>=1200?"HD":w+"×"+h};
+const fpsNome=f=>{const n=parseFloat(f);if(!n)return"";const r=[23.976,24,25,29.97,30,50,59.94,60,100,119.88,120].find(x=>Math.abs(x-n)<.06);return String(r?(r%1?r.toFixed(r==23.976?3:2).replace(/0+$/,""):r):n)+"p"};
+
+/* ---------- miniaturas (fila) ---------- */
+const DCQ=[];let dcQon=0;
+function dcFila(o,pri){if(o._fila)return;o._fila=1;pri?DCQ.unshift(o):DCQ.push(o);dcRoda()}
+function dcRoda(){while(dcQon<3&&DCQ.length){const o=DCQ.shift();dcQon++;dcProcessa(o).catch(()=>{}).finally(()=>{dcQon--;o._ok=1;dcTileUpd(o);if(!DCQ.length&&!dcQon)dcFimLeitura();dcRoda()})}}
+async function dcBmp(blob,w,ori){const b=await createImageBitmap(blob,{imageOrientation:"from-image"});const r=(ori==6||ori==8),W=r?b.height:b.width,H=r?b.width:b.height,s=Math.min(1,w/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.round(W*s);c.height=Math.round(H*s);const x=c.getContext("2d");x.save();if(ori==6){x.translate(c.width,0);x.rotate(Math.PI/2)}else if(ori==8){x.translate(0,c.height);x.rotate(-Math.PI/2)}else if(ori==3){x.translate(c.width,c.height);x.rotate(Math.PI)}x.drawImage(b,0,0,r?c.height:c.width,r?c.width:c.height);x.restore();b.close&&b.close();return c}
+const cvUrl=c=>new Promise(ok=>c.toBlob(b=>ok(b?URL.createObjectURL(b):""),"image/jpeg",.82));
+async function dcProcessa(o){
+ if(o.tipo=="foto"){const r=o.raw||o.jpg,f=r.f;let pv=null,ori=1;
+  if(o.raw&&!/^cr3$/i.test(dcExt(o.raw.n))){const dv=new DataView(await f.slice(0,Math.min(f.size,1048576)).arrayBuffer()),t=tifLer(dv,0);if(t){o.m=exifMeta(t.tg);ori=o.m.ori||1;const b=t.pv.filter(p=>p.o+p.l<=f.size).sort((a,b)=>b.l-a.l)[0];if(b)pv=f.slice(b.o,b.o+b.l,"image/jpeg")}}
+  if(o.jpg&&(!o.m.mo||!pv)){const dv=new DataView(await o.jpg.f.slice(0,262144).arrayBuffer()),t=jpgExif(dv);if(t&&!o.m.mo)o.m=exifMeta(t.tg);if(!pv){pv=o.jpg.f;ori=1}}
+  if(!pv&&o.raw){const s=await jpegScan(o.raw.f);if(s)pv=f.slice(s.o,s.o+s.l,"image/jpeg")}
+  if(pv){o.pv=pv;o.pvOri=pv===o.jpg?.f?1:ori;try{const c=await dcBmp(pv,520,o.pvOri);o.th=await cvUrl(c);o.tw=c.width;o.thh=c.height;o.cr=dcAnalisa(c)}catch(e){}}
+  return}
+ if(o.tipo=="video"){if(o.xml)Object.assign(o.m,await sonyXML(o.xml));try{const mm=await mp4Ler(o.main.f);if(mm)for(const k in mm)if(o.m[k]==null)o.m[k]=mm[k]}catch(e){}
+  if(o.thm){try{const c=await dcBmp(o.thm.f,520,1);o.th=await cvUrl(c)}catch(e){}}
+  if(!o.th)await dcVidThumb(o);if(!o.m.dt)o.m.dt=o.mt;return}
+ if(o.tipo=="audio"){Object.assign(o.m,/wav$/i.test(o.n)?await wavLer(o.main.f):{});if(!o.m.dur)o.m.dur=await new Promise(ok=>{const a=new Audio();a.preload="metadata";a.onloadedmetadata=()=>ok(a.duration||0);a.onerror=()=>ok(0);a.src=URL.createObjectURL(o.main.f);setTimeout(()=>ok(0),4000)});o.m.dt=o.mt}}
+let dcVQ=Promise.resolve();
+function dcVidThumb(o){return dcVQ=dcVQ.then(()=>new Promise(ok=>{const v=document.createElement("video"),u=URL.createObjectURL(o.main.f);let fim=false;const sai=r=>{if(fim)return;fim=true;clearTimeout(tm);v.removeAttribute("src");v.load();URL.revokeObjectURL(u);ok(r)};const tm=setTimeout(()=>{o.m.semPlay=true;sai()},6000);
+ v.muted=true;v.preload="auto";v.playsInline=true;v.onloadedmetadata=()=>{if(!o.m.dur)o.m.dur=v.duration;if(!o.m.w){o.m.w=v.videoWidth;o.m.h=v.videoHeight}v.currentTime=Math.min(1,(v.duration||2)/3)};
+ v.onseeked=async()=>{try{if(!v.videoWidth){o.m.semPlay=true;return sai()}const c=document.createElement("canvas"),s=Math.min(1,520/v.videoWidth);c.width=v.videoWidth*s;c.height=v.videoHeight*s;c.getContext("2d").drawImage(v,0,0,c.width,c.height);o.th=await cvUrl(c)}catch(e){}sai()};v.onerror=()=>{o.m.semPlay=true;sai()};v.src=u}))}
+
+/* ---------- curadoria (nitidez, exposição, sequências) ---------- */
+function dcAnalisa(c){const W=Math.min(320,c.width),H=Math.round(c.height*W/c.width),k=document.createElement("canvas");k.width=W;k.height=H;const x=k.getContext("2d",{willReadFrequently:true});x.drawImage(c,0,0,W,H);const d=x.getImageData(0,0,W,H).data,g=new Float32Array(W*H),hs=new Uint32Array(64);let s=0,hi=0,lo=0;
+ for(let i=0,j=0;i<d.length;i+=4,j++){const y=.299*d[i]+.587*d[i+1]+.114*d[i+2];g[j]=y;s+=y;if(y>=250)hi++;if(y<=6)lo++;hs[Math.min(63,y>>2)]++}
+ let n=0,ms=0,ms2=0;for(let yy=1;yy<H-1;yy++)for(let xx=1;xx<W-1;xx++){const i=yy*W+xx,l=4*g[i]-g[i-1]-g[i+1]-g[i-W]-g[i+W];ms+=l;ms2+=l*l;n++}const va=n?ms2/n-(ms/n)**2:0;
+ return{lum:s/(W*H),hi:hi/(W*H),lo:lo/(W*H),nit:va,hs:Array.from(hs)}}
+function dcCurar(){const F=DC.it.filter(o=>o.tipo=="foto"&&o.cr);if(!F.length){ag("cur","ok","Sem fotos neste cartão");return}
+ const ns=F.map(o=>o.cr.nit).sort((a,b)=>a-b),med=ns[Math.floor(ns.length/2)]||1;
+ F.forEach(o=>{o.fl=o.fl.filter(x=>!x.c);const c=o.cr;if(c.nit<med*.28)o.fl.push({c:1,t:"Tremida ou fora de foco",cor:"#e5484d"});if(c.lum<42||c.lo>.35)o.fl.push({c:1,t:"Escura demais",cor:"#6e56cf"});if(c.hi>.09)o.fl.push({c:1,t:"Altas luzes estouradas",cor:"#f76808"});o.sug=false;o.seq=null});
+ const ord=F.slice().sort((a,b)=>(a.m.dt||a.mt)-(b.m.dt||b.mt));let grp=[],seqs=0;const fecha=()=>{if(grp.length>1){seqs++;const b=grp.slice().sort((a,b)=>(b.cr.nit-b.fl.length*1e6)-(a.cr.nit-a.fl.length*1e6))[0];grp.forEach(o=>{o.seq={n:seqs,tot:grp.length,melhor:o===b}})}grp=[]};
+ ord.forEach((o,i)=>{const p=ord[i-1];if(p&&Math.abs((o.m.dt||o.mt)-(p.m.dt||p.mt))<=1500&&o.pasta==p.pasta)grp.push(o);else{fecha();grp=[o]}});fecha();
+ F.forEach(o=>{o.sug=!o.fl.some(x=>x.c)&&(!o.seq||o.seq.melhor)});
+ const tr=F.filter(o=>o.fl.some(x=>/Tremida/.test(x.t))).length,es=F.filter(o=>o.fl.some(x=>/Escura/.test(x.t))).length,st=F.filter(o=>o.fl.some(x=>/estour/.test(x.t))).length,sg=F.filter(o=>o.sug).length;
+ ag("cur",tr+es+st?"alerta":"ok",`${sg} de ${F.length} fotos sugeridas · ${seqs} sequências · ${tr} tremidas · ${es} escuras · ${st} estouradas`)}
+
+/* ---------- analista de dados ---------- */
+function dcAnalista(){const V=DC.it.filter(o=>o.tipo=="video"),F=DC.it.filter(o=>o.tipo=="foto"),A=DC.it.filter(o=>o.tipo=="audio"),av=[];
+ const cont=(arr,f)=>{const c={};arr.forEach(o=>{const v=f(o);if(v)c[v]=(c[v]||0)+1});return c},top=c=>Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${k} (${n})`).join(", ");
+ const r={nV:V.length,nF:F.length,nA:A.length,bV:V.reduce((s,o)=>s+o.b,0),bF:F.reduce((s,o)=>s+o.b,0),bA:A.reduce((s,o)=>s+o.b,0),durV:V.reduce((s,o)=>s+(o.m.dur||0),0),
+  cams:cont(DC.it,o=>camNome(o.m)),res:cont(V,o=>[resNome(o),fpsNome(o.m.fps)].filter(Boolean).join(" ")),cod:cont(V,codNome),gama:cont(V,o=>gamaNome(o.m.gama)),lens:cont(DC.it,o=>o.m.lens),
+  iso:F.map(o=>o.m.iso).filter(Boolean).sort((a,b)=>a-b),raw:F.filter(o=>o.raw).length,jpgSo:F.filter(o=>!o.raw).length};
+ const datas=DC.it.map(o=>o.m.dt||o.mt).filter(Boolean).sort((a,b)=>a-b);r.ini=datas[0];r.fim=datas[datas.length-1];
+ const pre={};DC.it.forEach(o=>{const m=dcBase(o.n).match(/^(.*?)(\d{3,})$/);if(!m)return;const k=o.pasta+"|"+m[1]+"|"+m[2].length+"|"+o.tipo;(pre[k]||(pre[k]=[])).push(+m[2])});
+ const fal=[];for(const k in pre){const ns=[...new Set(pre[k])].sort((a,b)=>a-b);if(ns.length<3)continue;const [,p,L]=k.split("|");for(let i=1;i<ns.length;i++)if(ns[i]-ns[i-1]>1&&ns[i]-ns[i-1]<40)for(let n=ns[i-1]+1;n<ns[i];n++)fal.push(p+String(n).padStart(+L,"0"))}
+ r.falta=fal;if(fal.length)av.push(`Numeração com buraco: falta${fal.length>1?"m":""} ${fal.slice(0,8).join(", ")}${fal.length>8?` e mais ${fal.length-8}`:""} — pode ter sido apagado na câmera`);
+ if(Object.keys(cont(V,o=>fpsNome(o.m.fps))).length>1)av.push("Vídeos com fps misturados: "+top(cont(V,o=>fpsNome(o.m.fps)))+" — combinar a timeline antes de editar");
+ if(Object.keys(r.gama).length>1)av.push("Perfis de cor diferentes no mesmo cartão: "+top(r.gama)+" — cuidado na correção");
+ const cur=V.filter(o=>o.m.dur&&o.m.dur<3);if(cur.length)av.push(`${cur.length} clipe(s) com menos de 3 s (provável disparo sem querer): `+cur.slice(0,6).map(o=>o.n).join(", "));
+ const iA=F.filter(o=>o.m.iso>=6400).length;if(iA)av.push(`${iA} foto(s) com ISO 6400 ou mais — conferir ruído`);
+ if(r.jpgSo&&F.length)av.push(`${r.jpgSo} foto(s) só em JPG (sem RAW) — a estrela delas não vai pro Lightroom`);
+ const np=V.filter(o=>o.m.semPlay).length;if(np)av.push(`${np} vídeo(s) não tocam no navegador (formato da câmera, ex.: 4:2:2 10-bit) — o backup sobe normal`);
+ cur.forEach(o=>{if(!o.fl.some(x=>x.a))o.fl.push({a:1,t:"Clipe muito curto",cor:"#f76808"})});
+ r.av=av;DC.ana=r;ag("ana",av.length?"alerta":"ok",`${r.nV} vídeos (${dur(r.durV)||"0:00"}) · ${r.nF} fotos · ${r.nA} áudios · ${gb(r.bV+r.bF+r.bA)}${av.length?` · ${av.length} aviso(s)`:""}`);return r}
+function dcRelTxt(){const r=DC.ana||dcAnalista();const L=[];L.push(`Cartão: ${DC.nome} · lido por ${eu||"equipe"} em ${new Date().toLocaleString("pt-BR")}`);
+ if(r.ini)L.push(`Gravado de ${new Date(r.ini).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})} até ${new Date(r.fim).toLocaleTimeString("pt-BR",{timeStyle:"short"})}`);
+ L.push(`Vídeos: ${r.nV} · ${dur(r.durV)||"0:00"} de material · ${gb(r.bV)}`);const k=(t,o)=>Object.keys(o).length&&L.push(t+": "+Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`${a} (${n})`).join(", "));
+ k("Câmeras",r.cams);k("Formato",r.res);k("Codec",r.cod);k("Perfil de cor",r.gama);k("Lentes",r.lens);
+ if(r.nF)L.push(`Fotos: ${r.nF} (${r.raw} em RAW) · ${gb(r.bF)}${r.iso.length?` · ISO ${r.iso[0]}–${r.iso[r.iso.length-1]}`:""} — não sobem pro Drive`);if(r.nA)L.push(`Áudios: ${r.nA} · ${gb(r.bA)}`);
+ if(r.av.length){L.push("Avisos do analista:");r.av.forEach(a=>L.push("• "+a))}return L.join("\n")}
+function dcCSV(){const cab=["arquivo","pasta","tipo","tamanho_mb","data","camera","serie","lente","resolucao","fps","codec","perfil","duracao_s","iso","obturador","abertura","focal_mm","estrelas","cor","rejeitada","curadoria","backup"];
+ const q=v=>{v=v==null?"":String(v);return /[",;\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+ const L=DC.it.map(o=>[o.n,o.pasta,o.tipo,(o.b/1e6).toFixed(1),o.m.dt?new Date(o.m.dt).toISOString():"",camNome(o.m),o.m.ser||"",o.m.lens||"",o.m.w?o.m.w+"x"+o.m.h:"",o.m.fps||"",codNome(o),gamaNome(o.m.gama),o.m.dur?o.m.dur.toFixed(1):"",o.m.iso||"",o.m.ex?(o.m.ex<1?"1/"+Math.round(1/o.m.ex):o.m.ex):"",o.m.f||"",o.m.fl||"",o.nota||"",o.cor||"",o.rej?"sim":"",o.fl.map(x=>x.t).join(" | "),o.up?o.up.st:""].map(q).join(";"));
+ const b=new Blob(["﻿"+cab.join(";")+"\n"+L.join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`decupagem-${(DC.nome||"cartao").replace(/\W+/g,"-")}.csv`;a.click()}
+
+/* ---------- identificação ---------- */
+function dcIdent(){const it=DC.it;const cams={};it.forEach(o=>{const c=camNome(o.m);if(c)cams[c]=(cams[c]||0)+1});
+ const dd={};it.forEach(o=>{const t=o.m.dt||o.mt;if(t){const k=iso(new Date(t));dd[k]=(dd[k]||0)+1}});const dias=Object.entries(dd).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ let est="";const nm=DC.nome||"";if(it.some(o=>/M4ROOT|XDROOT/i.test(o.rel)))est="Sony (XAVC)";else if(it.some(o=>/GOPRO/i.test(o.rel)))est="GoPro";else if(it.some(o=>/DJI/i.test(o.rel)))est="DJI";
+ const sug=[];dias.slice(0,3).forEach(d=>{T.filter(t=>t.d==d).forEach(t=>sug.push({c:t.c||"",t:String(t.n||"").replace(/^\[[^\]]*\]\s*/,"").slice(0,48),de:"Quadro"}));EV.filter(e=>e.d==d).forEach(e=>sug.push({c:e.c||"",t:String(e.t||"").slice(0,48),de:"Agenda"}))});
+ const vist=new Set();DC.sugs=sug.filter(s=>{const k=s.c+"|"+s.t;if(vist.has(k)||!s.t)return false;vist.add(k);return true}).slice(0,6);DC.dias=dias;DC.cams=cams;
+ const cn=Object.keys(cams);ag("ide","ok",`${cn.length?cn.join(" + "):est||"Câmera não identificada"} · gravado em ${dias.slice(0,2).map(d=>d.split("-").reverse().slice(0,2).join("/")).join(", ")||"data desconhecida"}${DC.sugs.length?` · parece ser: ${DC.sugs[0].t}`:""}`)}
+
+/* ===================== DECUPAGEM · Drive (ponte, pastas do LOG, envio retomável, conferência MD5) ===================== */
+const MESES_DC=["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];
+const AD_L="supportsAllDrives=true&includeItemsFromAllDrives=true",AD_C="supportsAllDrives=true",PASTA_MT="application/vnd.google-apps.folder";
+const nrmP=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/^\s*\d+\s*[.\-–]\s*/,"").replace(/[^\w ]+/g," ").replace(/\s+/g," ").trim().toLowerCase();
+async function dvTok(forca){if(!forca&&DC.tok&&DC.exp>Date.now()+120000)return DC.tok;const u=CFG.drive&&CFG.drive.u;if(!u)throw new Error("O Drive ainda não foi ligado ao app (⚙ na Decupagem)");
+ const {data}=await sb.auth.getSession(),jwt=data&&data.session&&data.session.access_token;let j;for(let t=0;t<3;t++){try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({jwt,quem:eu})});j=await r.json();break}catch(e){if(t==2)throw new Error("Não consegui falar com a ponte do Drive");await dorme(1500)}}
+ if(!j||!j.ok)throw new Error(j&&j.erro?"Drive: "+j.erro:"Drive recusou o acesso");DC.tok=j.token;DC.exp=j.exp||Date.now()+45*60000;return DC.tok}
+async function dv(path,o={}){let f401=false;for(let t=0;t<6;t++){const tok=await dvTok(f401);let r;try{r=await fetch(path.startsWith("http")?path:"https://www.googleapis.com/drive/v3/"+path,{...o,headers:{...(o.headers||{}),Authorization:"Bearer "+tok}})}catch(e){await dorme(1200*2**t);continue}
+ if(r.status==401){f401=true;DC.tok=null;continue}if(r.status==429||r.status>=500){await dorme(1200*2**t);continue}return r}throw new Error("O Drive não respondeu")}
+async function dvJ(path,o){const r=await dv(path,o),j=await r.json().catch(()=>({}));if(j.error)throw new Error("Drive: "+(j.error.message||r.status));return j}
+async function dvFilhos(pid){const out=[];let pt="";do{const q=encodeURIComponent(`'${pid}' in parents and trashed=false`);const j=await dvJ(`files?q=${q}&fields=nextPageToken,files(id,name,mimeType,size,md5Checksum)&pageSize=1000&${AD_L}${pt?"&pageToken="+encodeURIComponent(pt):""}`);out.push(...(j.files||[]));pt=j.nextPageToken}while(pt);return out}
+async function dvCria(pid,nome){return dvJ(`files?${AD_C}&fields=id,name`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:nome,mimeType:PASTA_MT,parents:[pid]})})}
+async function dvPasta(pid,nome,num){const fs=(await dvFilhos(pid)).filter(x=>x.mimeType==PASTA_MT);const a=fs.find(x=>x.name.trim().toLowerCase()==nome.trim().toLowerCase())||fs.find(x=>nrmP(x.name)==nrmP(nome)&&nrmP(nome));if(a)return{id:a.id,name:a.name};
+ let n=nome;if(num){const mx=fs.reduce((m,x)=>{const k=x.name.match(/^\s*(\d+)\s*\./);return k?Math.max(m,+k[1]):m},0);n=String(mx+1).padStart(3,"0")+". "+nome.toUpperCase()}const c=await dvCria(pid,n);return{id:c.id,name:c.name||n,nova:1}}
+const dvLink=id=>`https://drive.google.com/drive/folders/${id}`;
+async function dvMes(data){const d=new Date(data+"T12:00:00"),ano=await dvPasta(CFG.drive.log,String(d.getFullYear())),mn=String(d.getMonth()+1).padStart(3,"0")+". "+MESES_DC[d.getMonth()],mes=await dvPasta(ano.id,mn);return{ano,mes}}
+
+/* ---------- MD5 em segundo plano (Web Worker) ---------- */
+let MDW=null,mdR=0;const mdP={};
+function mdW(){if(MDW)return MDW;const src=document.getElementById("sparkmd5").textContent+`\nconst S={};onmessage=async e=>{const q=e.data;try{if(q.ini)S[q.h]=new SparkMD5.ArrayBuffer();if(q.b)S[q.h].append(await q.b.arrayBuffer());if(q.fim){const v=S[q.h].end();delete S[q.h];postMessage({r:q.r,v})}else postMessage({r:q.r})}catch(err){postMessage({r:q.r,er:String(err)})}}`;
+ MDW=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));MDW.onmessage=e=>{const p=mdP[e.data.r];if(!p)return;delete mdP[e.data.r];e.data.er?p[1](new Error(e.data.er)):p[0](e.data.v)};return MDW}
+const md5Msg=q=>new Promise((ok,er)=>{q.r=++mdR;mdP[q.r]=[ok,er];mdW().postMessage(q)});
+const MD5CH=16*1048576;
+class Hasher{constructor(){this.h="h"+(++mdR)+Math.random().toString(36).slice(2,6);this.n=0;this.p=md5Msg({h:this.h,ini:1})}add(b){this.p=this.p.then(()=>md5Msg({h:this.h,b}));this.n+=b.size;return this.p}async fim(){await this.p;return md5Msg({h:this.h,fim:1})}}
+async function md5Arquivo(f,prog){const H=new Hasher();for(let p=0;p<f.size;p+=MD5CH){await H.add(f.slice(p,Math.min(f.size,p+MD5CH)));prog&&prog(Math.min(f.size,p+MD5CH))}return H.fim()}
+
+/* ---------- envio retomável ---------- */
+const CH_UP=32*1048576;
+function xhrPut(u,body,cr,tok,onp){return new Promise(ok=>{const x=new XMLHttpRequest();x.open("PUT",u);x.setRequestHeader("Content-Range",cr);if(tok)x.setRequestHeader("Authorization","Bearer "+tok);x.upload.onprogress=e=>onp&&onp(e.loaded);x.onload=()=>ok({st:x.status,rg:x.getResponseHeader("Range"),txt:x.responseText});x.onerror=()=>ok({st:0});x.ontimeout=()=>ok({st:0});x.timeout=20*60000;x.send(body)})}
+async function upStatus(u,size){for(let t=0;t<4;t++){const r=await xhrPut(u,null,`bytes */${size}`,await dvTok());if(r.st==308)return{off:r.rg?+r.rg.split("-")[1]+1:null};if(r.st==200||r.st==201)return{fim:JSON.parse(r.txt||"{}")};if(r.st==404||r.st==410)return{perdeu:1};await dorme(2000*2**t)}return{off:null}}
+async function upArquivo(r,pid,nome,onp){const f=r.f,key="up:"+hash32(DC.sig+"|"+r.rel+"|"+pid);let ses=await idb.get(key),u=ses&&ses.u,off=0,fim=null;const H={o:null,n:0};
+ const nova=async()=>{const x=await dv(`https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&${AD_C}&fields=id,name,size,md5Checksum`,{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":f.type||"application/octet-stream","X-Upload-Content-Length":String(f.size)},body:JSON.stringify({name:nome,parents:[pid],modifiedTime:new Date(f.lastModified).toISOString(),description:`Backup bruto · Ruah Aprova · cartão ${DC.nome} · ${eu||"equipe"} · ${new Date().toLocaleString("pt-BR")}`})});
+  if(!x.ok)throw new Error(`O Drive não abriu o envio de ${nome} (${x.status})`);const L=x.headers.get("Location");if(!L)throw new Error("O Drive não devolveu o endereço de envio");u=L;await idb.set(key,{u,em:Date.now()});return u};
+ if(u){const s=await upStatus(u,f.size);if(s.fim)fim=s.fim;else if(s.perdeu||s.off==null){u=null}else off=s.off}
+ if(!u&&!fim){await nova();off=0}
+ const sync0=async()=>{if(H.n===off&&H.o)return;H.o=new Hasher();H.n=0;for(let p=0;p<off;p+=MD5CH){const e=Math.min(off,p+MD5CH);await H.o.add(f.slice(p,e));H.n=e}};
+ let falhas=0;
+ while(!fim){if(DC.pausa)throw new Error("Backup pausado");await sync0();const end=Math.min(f.size,off+CH_UP),pedaco=f.slice(off,end);H.o.add(pedaco);H.n=end;
+  const res=await xhrPut(u,pedaco,`bytes ${off}-${end-1}/${f.size}`,await dvTok(),l=>onp&&onp(off+l));
+  if(res.st==308){const n=res.rg?+res.rg.split("-")[1]+1:end;if(n!==end){H.o=null}off=n;falhas=0;onp&&onp(off);continue}
+  if(res.st==200||res.st==201){fim=JSON.parse(res.txt||"{}");break}
+  if(res.st==404||res.st==410){await idb.del(key);H.o=null;off=0;await nova();continue}
+  falhas++;H.o=null;if(falhas>40)throw new Error(`A internet caiu muitas vezes no ${nome}. O envio continua de onde parou quando você clicar em Retomar.`);ag("col","alerta",`Internet oscilou no ${nome} — tentando de novo (${falhas})`);await dorme(Math.min(60000,2000*falhas));
+  const s=await upStatus(u,f.size);if(s.fim){fim=s.fim;break}if(s.perdeu){await idb.del(key);off=0;await nova();continue}if(s.off!=null)off=s.off}
+ let md5;if(H.o&&H.n===f.size)md5=await H.o.fim();else md5=await md5Arquivo(f);await idb.del(key);
+ if(!fim.md5Checksum||fim.size==null){const j=await dvJ(`files/${fim.id}?fields=id,size,md5Checksum&${AD_C}`);fim={...fim,...j}}
+ return{id:fim.id,md5,md5d:fim.md5Checksum,size:+fim.size}}
+
+/* ---------- registro do cartão (histórico + notas) ---------- */
+function dcReg(){if(!DC.sig)return null;const id="c"+hash32(DC.sig);let c=DEC.find(x=>x.id==id);if(!c){c={id,sig:DC.sig,nome:DC.nome,em:Date.now(),quem:eu,notas:{},bk:[]};DEC.unshift(c)}return c}
+function dcSalvaNota(o){DC.notas[o.k]=[o.nota,o.cor,o.rej];const c=dcReg();if(c){c.notas=c.notas||{};if(!o.nota&&!o.cor&&!o.rej)delete c.notas[o.k];else c.notas[o.k]=[o.nota,o.cor,o.rej]}clearTimeout(dcSalvaNota.t);dcSalvaNota.t=setTimeout(()=>{try{sync()}catch(e){}},1500)}
+function dcJaTem(o){for(const c of DEC)for(const b of c.bk||[]){const x=(b.it||[]).find(i=>i.k==o.k&&i.st=="ok");if(x)return{...x,b}}return null}
+function dcSupCheca(){const V=DC.it.filter(o=>o.tipo!="foto");if(!V.length){ag("sup","ok",DC.it.length?"Só fotos neste cartão: nada vai pro Drive. Importe no Lightroom antes de formatar.":"Esperando cartão");return}
+ let ok=0;V.forEach(o=>{const j=dcJaTem(o);if(j){ok++;o.up=o.up||{st:"ok",pct:100,ja:1,did:j.did,pasta:j.b.pasta}}});
+ if(ok==V.length)ag("sup","ok",`Esse cartão já tem backup conferido de ${ok} de ${V.length} arquivos. Pode formatar depois de importar as fotos.`);
+ else if(ok)ag("sup","alerta",`Atenção: ${V.length-ok} de ${V.length} vídeos/áudios ainda NÃO têm backup. Não formate.`);
+ else ag("sup","alerta",`${V.length} vídeos/áudios sem backup. Não formate o cartão antes do backup.`)}
+
+/* ---------- o backup ---------- */
+async function dcBackup(dest){if(DC.busy)return;const L=DC.it.filter(o=>o.tipo!="foto"&&!(o.up&&o.up.st=="ok"));if(!L.length)return toast("Tudo já está no Drive");
+ DC.busy=true;DC.bk={ini:Date.now(),tot:L.reduce((s,o)=>s+o.b,0),feito:0,vel:0,amostras:[],n:L.length,ok:0,erro:0,dest};dcWake(true);dcPintar();
+ let reg=dcReg(),sess={id:Date.now(),em:Date.now(),quem:eu,cliente:dest.cliente,trab:dest.trab,data:dest.data,cam:"",pasta:"",link:"",it:[],st:"enviando"};reg.bk=reg.bk||[];reg.bk.unshift(sess);
+ try{ag("ges","trabalhando","Montando as pastas no LOG…");const {ano,mes}=await dvMes(dest.data);const cli=await dvPasta(mes.id,dest.cliente,true);const dd=dest.data.split("-"),tn=`${dd[2]}-${dd[1]} ${dest.trab}`.trim();const tb=await dvPasta(cli.id,tn);const br=await dvPasta(tb.id,"BRUTO");
+  sess.caminho=[CFG.drive.raiz,ano.name,mes.name,cli.name,tb.name,"BRUTO"];sess.pasta=br.id;sess.link=dvLink(tb.id);ag("ges","ok",`Pasta pronta: ${sess.caminho.slice(1).join(" › ")}`);
+  const sub={},existe={};const alvo=async o=>{const cam=CFG.drive.cam!==false?(camId(o)||(o.tipo=="audio"?"ÁUDIO":"OUTRA CÂMERA")):"";if(!cam)return br.id;if(!sub[cam])sub[cam]=dvPasta(br.id,cam.toUpperCase());return(await sub[cam]).id};
+  const lista=async pid=>existe[pid]||(existe[pid]=dvFilhos(pid).then(a=>{const m={};a.forEach(x=>m[x.name]=x);return m}));
+  let i=0;const fila=L.slice();
+  const trabalha=async()=>{while(fila.length&&DC.busy){const o=fila.shift();i++;const pid=await alvo(o);const ex=await lista(pid);o.up={st:"enviando",pct:0,feito:0};dcTileUpd(o);
+   const arqs=[o.main,...(o.xml?[o.xml]:[])],tot=arqs.reduce((s,r)=>s+r.f.size,0);let base=0,okAll=true,res0=null;
+   for(const r of arqs){let nome=r.n;const j=ex[nome];
+    if(j&&+j.size==r.f.size&&j.md5Checksum){ag("sup","trabalhando",`${nome} já está no Drive — conferindo se é idêntico…`);const md=await md5Arquivo(r.f);if(md==j.md5Checksum){if(r===o.main)res0={id:j.id,md5:md,md5d:md};base+=r.f.size;DC.bk.feito+=r.f.size;continue}nome=dcBase(nome)+"_2."+dcExt(nome)}
+    else if(j)nome=dcBase(nome)+"_2."+dcExt(nome);
+    ag("col","trabalhando",`Subindo ${nome} · ${Math.min(i,L.length)} de ${L.length}`);let ult=0;
+    try{const res=await upArquivo(r,pid,nome,b=>{const d=b-ult;ult=b;DC.bk.feito+=d;dcVel(d);o.up.feito=base+b;o.up.pct=Math.round((base+b)/tot*100);dcBarDraw();dcTileUpd(o,true)});
+     const d=r.f.size-ult;if(d>0)DC.bk.feito+=d;base+=r.f.size;
+     if(res.md5!==res.md5d||res.size!==r.f.size){okAll=false;o._tent=(o._tent||0)+1;o.up.erro=`${nome}: arquivo no Drive diferente do cartão (MD5)`;if(o._tent<3){ag("sup","alerta",`⚠ ${nome} chegou diferente no Drive. Vou mandar de novo.`);fila.push(o);o.up.st="fila"}else{o.up.st="erro";ag("sup","alerta",`⚠ ${nome} chegou diferente no Drive 3 vezes. NÃO formate: confira esse arquivo.`)}break}
+     if(r===o.main)res0=res}catch(e){okAll=false;o.up.st="erro";o.up.erro=String(e.message||e);ag("col","alerta",o.up.erro);break}}
+   if(okAll&&res0){o.up={st:"ok",pct:100,did:res0.id,md5:res0.md5};DC.bk.ok++;sess.it.push({k:o.k,n:o.n,b:o.b,did:res0.id,md5:res0.md5,st:"ok"});ag("sup","trabalhando",`Conferido idêntico (MD5): ${DC.bk.ok} de ${L.length}`)}
+   else if(o.up.st=="erro"){DC.bk.erro++;sess.it.push({k:o.k,n:o.n,b:o.b,st:"erro",er:o.up.erro})}
+   dcTileUpd(o);dcBarDraw();try{sync()}catch(e){}}};
+  await Promise.all([trabalha(),trabalha()]);
+  sess.cam=Object.keys(DC.cams||{}).join(" + ");sess.st=DC.bk.erro?"incompleto":"ok";sess.fim=Date.now();
+  const okT=L.filter(o=>o.up&&o.up.st=="ok").length;
+  if(okT==L.length){ag("sup","ok",`✓ ${okT} de ${okT} conferidos no Drive, byte a byte (MD5). Pode formatar depois de importar as fotos.`);ag("col","ok",`Backup completo · ${gb(DC.bk.tot)} em ${dur((Date.now()-DC.bk.ini)/1000)}`);dcCardQuadro(sess);dcPronto(sess)}
+  else{ag("sup","alerta",`${L.length-okT} arquivo(s) ainda sem backup. NÃO formate. Clique em Retomar backup.`);try{bip()}catch(e){}notif("⚠ Backup incompleto",`${L.length-okT} arquivo(s) ainda não subiram. Não formate o cartão.`,"decupagem")}
+ }catch(e){sess.st="erro";sess.er=String(e.message||e);ag("ges","alerta",sess.er);ag("sup","alerta","Backup parou antes de terminar. NÃO formate. "+sess.er);notif("⚠ Backup parou",sess.er,"decupagem");L.forEach(o=>{if(o.up&&o.up.st!="ok")o.up.st="erro"})}
+ finally{DC.busy=false;dcWake(false);try{sync()}catch(e){}dcPintar()}}
+function dcVel(d){const b=DC.bk;if(!b)return;const t=Date.now();b.amostras.push([t,d]);while(b.amostras.length&&t-b.amostras[0][0]>20000)b.amostras.shift();const s=b.amostras.reduce((a,x)=>a+x[1],0),dt=(t-(b.amostras[0]?b.amostras[0][0]:t))/1000;if(dt>2)b.vel=s/dt}
+function dcCardQuadro(sess){const r=DC.ana||dcAnalista();const cli=Object.keys(CL).find(k=>nrmP(k)==nrmP(sess.cliente))||sess.cliente;const F=DC.it.filter(o=>o.tipo=="foto"),est=F.filter(o=>o.nota>0&&!o.rej).length;
+ const t={id:Date.now(),n:`DECUPAR / EDITAR · ${sess.cliente} · ${sess.trab}`.toUpperCase(),s:"entrada",r:[],c:CL[cli]?cli:"",p:"normal",d:"",drive:sess.link,cm:[],tg:["Edição"],fl:[],by:eu||"Equipe",
+  desc:`Backup bruto conferido (MD5): ${sess.it.filter(x=>x.st=="ok").length} arquivo(s) · ${gb(DC.bk?DC.bk.tot:0)}\nPasta no LOG: ${(sess.caminho||[]).join(" › ")}\n${sess.link}\n\n${dcRelTxt()}${F.length?`\n\nFotos escolhidas na decupagem: ${est} com estrela (gravadas pro Lightroom)`:""}`};
+ T.unshift(t);sess.card=t.id;ag("ges","ok",`Card criado no Quadro: ${t.n}`);try{sync()}catch(e){}}
+let dcWL=null;async function dcWake(on){try{if(on&&navigator.wakeLock){dcWL=await navigator.wakeLock.request("screen")}else if(dcWL){await dcWL.release();dcWL=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&DC.busy)dcWake(true)});
+addEventListener("beforeunload",e=>{if(DC.busy){e.preventDefault();e.returnValue="O backup do cartão está rodando. Se fechar, ele para."}});
+{const _f0=window.fetch;window.fetch=function(u,o){try{if(DC.busy&&typeof u=="string"&&u.startsWith(location.pathname))return Promise.resolve(new Response(`const APPV="${APPV}"`))}catch(e){}return _f0.apply(this,arguments)}}
+
+/* ===================== DECUPAGEM · tela (estilo XnView MP) ===================== */
+const COR_DC={vermelho:"#e5484d",amarelo:"#f5c400",verde:"#30a46c",azul:"#3e63dd",roxo:"#8e4ec6"},COR_LR={vermelho:"Red",amarelo:"Yellow",verde:"Green",azul:"Blue",roxo:"Purple"},COR_K=["vermelho","amarelo","verde","azul"];
+const estr=(n,cl)=>`<span class="dcz${cl?" "+cl:""}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}" data-nz="${i}">★</i>`).join("")}</span>`;
+function dcLista(){const f=DC.f,q=f.q.trim().toLowerCase();let L=DC.it.filter(o=>(f.t=="tudo"||o.tipo==f.t)&&(!f.pasta||o.pasta==f.pasta)&&(!f.n||(f.n==-1?o.rej:o.nota>=f.n&&!o.rej))&&(!f.c||o.cor==f.c)&&(!f.sug||o.sug)&&(!q||o.n.toLowerCase().includes(q)));
+ const k={data:o=>(o.m.dt||o.mt),nome:o=>o.n,tam:o=>-o.b,nota:o=>-(o.nota*10+(o.cor?1:0))}[DC.ord]||(o=>o.n);L.sort((a,b)=>{const x=k(a),y=k(b);return x<y?-1:x>y?1:a.n.localeCompare(b.n)});return L}
+function Decupagem(){const m=$("#main");if(m.querySelector("#dcRoot")){dcPintar();return}m.className="wrap dcw";
+ m.innerHTML=`<div id="dcRoot" class="dc"><div class="dc-top">
+  <button class="dcb pri" id="dcLer" title="Ler o cartão de memória"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v4M12 3v4M15 3v4"/></svg>Ler cartão</button>
+  <button class="dcb ic" id="dcAdd" title="Adicionar mais uma pasta do cartão (ex.: PRIVATE)">＋</button>
+  <button class="dcb go" id="dcBk"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-9.96A7 7 0 0 1 20 9.5 4.5 4.5 0 0 1 17.5 18"/><path d="M12 12v9M8.5 15.5 12 12l3.5 3.5"/></svg><span>Backup no Drive</span></button>
+  <span class="dc-sep"></span><div class="dcseg" id="dcTipo"></div><span class="dc-sep"></span>
+  <div class="dc-fz" id="dcFz" title="Filtrar por estrelas"></div><div class="dc-fc" id="dcFc" title="Filtrar por cor"></div>
+  <button class="dcb" id="dcSug" title="Mostrar só o que a Curadoria sugeriu">✦ Sugeridas</button>
+  <input id="dcQ" class="dc-q" placeholder="Buscar arquivo…" autocomplete="off">
+  <select id="dcOrd" class="dc-sel" title="Ordenar"><option value="data">Por hora</option><option value="nome">Por nome</option><option value="nota">Por estrelas</option><option value="tam">Por tamanho</option></select>
+  <input type="range" id="dcTam" min="110" max="340" step="10" title="Tamanho das miniaturas">
+  <span class="dc-sp"></span>
+  <button class="dcb ic" id="dcCsv" title="Baixar planilha com os dados de cada arquivo">⇩</button><button class="dcb ic" id="dcCfg" title="Ligação com o Drive">⚙</button>
+ </div><div class="dc-body"><aside class="dc-l" id="dcL"></aside><section class="dc-c" id="dcC" tabindex="0"></section><aside class="dc-r" id="dcR"></aside></div><div class="dc-bar" id="dcBar"></div>
+ <input type="file" id="dcIn" webkitdirectory multiple hidden></div>`;
+ dcAltura();$("#dcTam").value=DC.tam;$("#dcOrd").value=DC.ord;$("#dcQ").value=DC.f.q;dcBind();dcPintar();dcAuto()}
+function dcPintar(){if(!$("#dcRoot"))return;dcTopDraw();dcLDraw();dcGrid();dcRDraw();dcBarDraw()}
+function dcTopDraw(){const c=t=>DC.it.filter(o=>t=="tudo"||o.tipo==t).length;$("#dcTipo").innerHTML=[["tudo","Tudo"],["foto","Fotos"],["video","Vídeos"],["audio","Áudio"]].map(([k,l])=>`<button data-tp="${k}" class="${DC.f.t==k?"on":""}">${l} <small>${c(k)}</small></button>`).join("");
+ $("#dcFz").innerHTML=`<button data-fz="0" class="${!DC.f.n?"on":""}">★ Todas</button>${[1,2,3,4,5].map(n=>`<button data-fz="${n}" class="${DC.f.n==n?"on":""}">${n}★</button>`).join("")}<button data-fz="-1" class="${DC.f.n==-1?"on":""}" title="Rejeitadas">✕</button>`;
+ $("#dcFc").innerHTML=Object.entries(COR_DC).map(([k,v])=>`<button data-fc="${k}" class="${DC.f.c==k?"on":""}" style="--c:${v}" title="${k}"></button>`).join("");$("#dcSug").classList.toggle("on",DC.f.sug);
+ const bk=$("#dcBk"),pend=DC.it.filter(o=>o.tipo!="foto"&&!(o.up&&o.up.st=="ok")).length,er=DC.it.some(o=>o.up&&o.up.st=="erro");bk.disabled=!DC.it.length;bk.classList.toggle("run",DC.busy);
+ bk.querySelector("span").textContent=DC.busy?"Pausar backup":!DC.it.length?"Backup no Drive":!pend?"Backup completo ✓":er?"Retomar backup":`Backup no Drive · ${pend}`}
+function dcLDraw(){const el=$("#dcL");if(!el)return;const P={};DC.it.forEach(o=>P[o.pasta]=(P[o.pasta]||0)+1);const tot=DC.it.reduce((s,o)=>s+o.b,0);
+ const hist=[];DEC.forEach(c=>(c.bk||[]).forEach(b=>hist.push({...b,nome:c.nome})));hist.sort((a,b)=>b.em-a.em);
+ el.innerHTML=`<div class="dcl-s"><h4>Cartão</h4>${DC.it.length?`<div class="dcl-card${DC.ausente?" fora":""}"><b>${esc(DC.nome||"Cartão")}</b><small>${DC.ausente?"Cartão removido — a lista continua aqui":`${DC.it.length} itens · ${gb(tot)}`}</small></div>`:`<div class="dcl-card vaz"><b>Nenhum cartão</b><small>Pluga e clica em Ler cartão</small></div>`}
+  ${DC.it.length?`<div class="dcl-tree"><button data-ps="" class="${!DC.f.pasta?"on":""}"><span>▣ Tudo</span><small>${DC.it.length}</small></button>${Object.entries(P).sort().map(([p,n])=>`<button data-ps="${esc(p)}" class="${DC.f.pasta==p?"on":""}" title="${esc(p)}"><span>▸ ${esc(p.split("/").slice(-2).join("/"))}</span><small>${n}</small></button>`).join("")}</div>`:""}</div>
+  <div class="dcl-s"><h4>Agentes <button class="dcl-lk" id="dcAgV">ver tudo</button></h4><div id="dcAg"></div></div>
+  <div class="dcl-s"><h4>Últimos backups</h4>${hist.slice(0,5).map(b=>`<a class="dcl-h ${b.st}" ${b.link?`href="${b.link}" target="_blank" rel="noopener"`:""}><b>${esc(b.cliente||"")} · ${esc(b.trab||"")}</b><small>${b.st=="ok"?"✓ conferido":b.st=="enviando"?"enviando…":"⚠ incompleto"} · ${esc(b.quem||"")} · ${new Date(b.em).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}</small></a>`).join("")||`<p class="dcl-v">Nenhum ainda.</p>`}</div>`;dcAgDraw()}
+function dcAgDraw(){const el=$("#dcAg");if(!el)return;el.innerHTML=AGS.map(([k,n,d])=>{const a=DC.ag[k];return `<button class="dca ${a.st}" data-ag="${k}" title="${esc(d)}"><span class="dca-d"></span><span class="dca-t"><b>${n}</b><small>${esc(a.msg)}</small></span></button>`}).join("")}
+function dcBadges(o){const b=[];if(o.tipo=="foto")b.push(o.raw&&o.jpg?"RAW+JPG":o.ext);else{const r=resNome(o),f=fpsNome(o.m.fps);if(r)b.push(r+(f?" "+f:""));const g=gamaNome(o.m.gama);if(g&&g!="Rec.709")b.push(g)}
+ const fl=o.fl.length?`<span class="dct-fl" style="--c:${o.fl[0].cor}" title="${esc(o.fl.map(x=>x.t).join(" · "))}">!</span>`:o.sug&&o.tipo=="foto"?`<span class="dct-sg" title="Sugerida pela Curadoria">✦</span>`:"";
+ return `<span class="dct-bd">${b.map(x=>`<i>${esc(x)}</i>`).join("")}${o.seq?`<i class="sq" title="Sequência">${o.seq.melhor?"★ ":""}seq ${o.seq.n}</i>`:""}</span>${fl}${o.tipo=="video"&&o.m.dur?`<span class="dct-du">${dur(o.m.dur)}</span>`:""}`}
+function dcUpBadge(o){if(o.tipo=="foto"||!o.up)return o.tipo!="foto"?`<span class="dct-up no" title="Sem backup ainda">☁</span>`:"";const u=o.up;
+ return u.st=="ok"?`<span class="dct-up ok" title="${u.ja?"Já estava no Drive (conferido)":"No Drive, idêntico (MD5)"}">✓</span>`:u.st=="erro"?`<span class="dct-up er" title="${esc(u.erro||"")}">${/pausad/i.test(u.erro||"")?"❚❚":"⚠"}</span>`:u.st=="fila"?`<span class="dct-up fi" title="Na fila">…</span>`:`<span class="dct-up go" style="--p:${u.pct||0}"><b>${u.pct||0}%</b></span>`}
+function dcInfoCurta(o){if(o.tipo=="video")return[camNome(o.m).replace(/^Sony /,""),codNome(o)].filter(Boolean).join(" · ")||gb(o.b);if(o.tipo=="audio")return[dur(o.m.dur),o.m.sr?(o.m.sr/1000)+"kHz":"",o.m.bits?o.m.bits+"bit":""].filter(Boolean).join(" · ");
+ const ex=o.m.ex?(o.m.ex<1?"1/"+Math.round(1/o.m.ex):o.m.ex+"s"):"";return[o.m.iso?"ISO "+o.m.iso:"",ex,o.m.f?"f/"+(+o.m.f).toFixed(1).replace(".0",""):""].filter(Boolean).join(" · ")||gb(o.b)}
+function dcTile(o){return `<div class="dct${DC.sel.has(o.id)?" sel":""}${DC.foco==o.id?" fo":""}${o.rej?" rej":""}${o.tipo=="foto"?"":" v"}" data-i="${o.id}"><div class="dct-i">${o.th?`<img src="${o.th}" alt="" draggable="false">`:`<span class="dct-ph">${o.tipo=="video"?"▶":o.tipo=="audio"?"♪":o._ok?"RAW":"…"}</span>`}${dcBadges(o)}${dcUpBadge(o)}</div>
+ <div class="dct-n">${o.cor?`<span class="dct-c" style="--c:${COR_DC[o.cor]}"></span>`:""}<b title="${esc(o.rel)}">${esc(o.n)}</b></div><div class="dct-s">${o.tipo=="foto"?estr(o.nota):`<span class="dct-k">${o.tipo=="video"?"VÍDEO":"ÁUDIO"}</span>`}<small>${esc(dcInfoCurta(o))}</small></div></div>`}
+let dcIO=null;
+function dcGrid(){const el=$("#dcC");if(!el)return;el.style.setProperty("--tw",DC.tam+"px");
+ if(!DC.it.length){const h=DC.hPend;el.innerHTML=`<div class="dc-vz"><div class="dc-vz-i"><svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="5"/><path d="M24 6v10M32 6v10M40 6v10M22 34h20M22 42h12"/></svg></div>
+  <h2>${DC.lendo?"Lendo o cartão…":"Pluga o cartão de memória"}</h2><p>${DC.lendo?"A Identificação está lendo cada arquivo.":"Coloque o cartão no leitor do computador e clique em <b>Ler cartão</b>. Na primeira vez o Chrome pergunta qual é o cartão e se pode editar (é pra gravar as estrelas pro Lightroom). Depois disso, toda vez que esse cartão entrar, o app lê sozinho."}</p>
+  ${h&&!DC.lendo?`<button class="dcb pri big" id="dcLib">Liberar o cartão “${esc(h.name)}”</button>`:!DC.lendo?`<button class="dcb pri big" id="dcLer2">Ler cartão</button>`:`<div class="dc-spin"></div>`}
+  <ol class="dc-pas"><li><b>Coleta</b> sobe os vídeos e áudios brutos pro LOG do Drive</li><li><b>Supervisor</b> confere cada arquivo byte a byte e avisa quando pode formatar</li><li><b>Fotos</b> você decupa aqui com estrelas e cores, que vão pro Lightroom</li></ol>
+  ${!window.showDirectoryPicker?`<p class="dc-av">Este navegador só consegue ler o cartão (não grava as estrelas nem lê sozinho). Use o Google Chrome.</p>`:""}</div>`;return}
+ const L=dcLista();if(!L.length){el.innerHTML=`<div class="dc-vz pq"><h2>Nada com esse filtro</h2><p>Mude o tipo, as estrelas ou a cor lá em cima.</p></div>`;return}
+ el.innerHTML=`<div class="dcg">${L.map(dcTile).join("")}</div>`;
+ if(dcIO)dcIO.disconnect();dcIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const o=DC.it.find(x=>x.id==e.target.dataset.i);if(o&&!o._ok){const i=DCQ.indexOf(o);if(i>0){DCQ.splice(i,1);DCQ.unshift(o)}}}}),{root:el,rootMargin:"400px"});el.querySelectorAll(".dct").forEach(t=>dcIO.observe(t))}
+function dcTileUpd(o,leve){const t=document.querySelector(`.dct[data-i="${o.id}"]`);if(!t)return;if(leve){const u=t.querySelector(".dct-up");if(u)u.outerHTML=dcUpBadge(o);return}const n=document.createElement("div");n.innerHTML=dcTile(o);const x=n.firstElementChild;t.replaceWith(x);if(dcIO)dcIO.observe(x);if(DC.foco==o.id)dcRDraw();if(DC.v&&DC.v.id==o.id)dcVDraw()}
+function dcFoco(){return DC.it.find(o=>o.id==DC.foco)}
+function dcRDraw(){const el=$("#dcR");if(!el)return;const o=dcFoco();
+ if(DC.sel.size>1){const S=DC.it.filter(x=>DC.sel.has(x.id)),fs=S.filter(x=>x.tipo=="foto");el.innerHTML=`<div class="dcr-m"><b>${S.length} selecionados</b><small>${gb(S.reduce((s,x)=>s+x.b,0))}</small>${fs.length?`<p>Marcar as ${fs.length} fotos:</p>${estr(0,"big")}<div class="dcr-cores">${Object.entries(COR_DC).map(([k,v])=>`<button data-cr="${k}" style="--c:${v}"></button>`).join("")}<button data-cr="" class="x">sem cor</button></div><button class="dcb" data-rj="1">✕ Rejeitar</button>`:""}<button class="dcb" id="dcCmp" ${fs.length>=2&&fs.length<=4?"":"disabled"}>Comparar lado a lado (C)</button></div>`;return}
+ if(!o){el.innerHTML=`<div class="dcr-v">${DC.it.length?"Clique numa miniatura pra ver os dados. Duplo clique abre em tela cheia.":""}</div>`;return}
+ const m=o.m,row=(k,v)=>v||v===0?`<tr><th>${k}</th><td>${esc(v)}</td></tr>`:"";
+ const pv=o.tipo=="video"&&!m.semPlay?`<video src="${dcUrl(o)}" controls preload="metadata" ${o.th?`poster="${o.th}"`:""}></video>`:o.tipo=="audio"?`<div class="dcr-au">♪</div><audio src="${dcUrl(o)}" controls></audio>`:o.th?`<img src="${o.th}" alt="">`:`<div class="dcr-au">${o.tipo=="video"?"▶":"…"}</div>`;
+ const up=o.tipo=="foto"?`<div class="dcr-up fo">Foto: fica no cartão (sem backup). A nota vai pro Lightroom${o.raw?"":" só se tiver RAW"}.</div>`:o.up&&o.up.st=="ok"?`<div class="dcr-up ok">✓ No Drive e conferido byte a byte (MD5)${o.up.md5?`<small>${o.up.md5}</small>`:""}</div>`:o.up&&o.up.st=="erro"?`<div class="dcr-up er">⚠ ${esc(o.up.erro||"Falhou")}</div>`:o.up?`<div class="dcr-up go">Subindo… ${o.up.pct||0}%</div>`:`<div class="dcr-up no">Ainda sem backup — não formate</div>`;
+ const ex=m.ex?(m.ex<1?"1/"+Math.round(1/m.ex)+" s":m.ex+" s"):"";
+ const info=o.tipo=="foto"?row("Câmera",camNome(m))+row("Lente",m.lens)+row("Data",m.dt?new Date(m.dt).toLocaleString("pt-BR"):"")+row("ISO",m.iso)+row("Obturador",ex)+row("Abertura",m.f?"f/"+(+m.f).toFixed(1):"")+row("Focal",m.fl?Math.round(m.fl)+" mm"+(m.fl35&&m.fl35!=Math.round(m.fl)?` (${m.fl35} mm eq.)`:""):"")+row("Compensação",m.ev?(m.ev>0?"+":"")+(+m.ev).toFixed(1)+" EV":"")+row("Balanço",m.wb==1?"Manual":m.wb===0?"Automático":"")+row("Tamanho",m.w?`${m.w}×${m.h}`:"")
+  :o.tipo=="video"?row("Câmera",camNome(m))+row("Série",m.ser)+row("Lente",m.lens)+row("Gravado",m.dt?new Date(m.dt).toLocaleString("pt-BR"):"")+row("Duração",dur(m.dur))+row("Resolução",m.w?`${m.w}×${m.h} (${resNome(o)})`:"")+row("Quadros",fpsNome(m.fps)+(m.cap&&parseFloat(m.cap)!=parseFloat(m.fps)?` · gravado a ${fpsNome(m.cap)} (câmera lenta)`:""))+row("Codec",codNome(o))+row("Perfil",gamaNome(m.gama))+row("Cor",m.prim)+row("Taxa",m.dur?Math.round(o.main.f.size*8/m.dur/1e6)+" Mbps":"")+row("Áudio",m.ch?m.ch+" canais":"")
+  :row("Duração",dur(m.dur))+row("Formato",[m.sr?(m.sr/1000)+" kHz":"",m.bits?m.bits+" bit":"",m.ch?m.ch+" canais":""].filter(Boolean).join(" · "));
+ const cur=o.tipo=="foto"&&o.cr?`<div class="dcr-cu">${o.fl.map(x=>`<span style="--c:${x.cor}">${esc(x.t)}</span>`).join("")}${o.sug?`<span class="ok">✦ Sugerida pela Curadoria</span>`:""}${o.seq?`<span class="sq">Sequência ${o.seq.n} · ${o.seq.tot} fotos${o.seq.melhor?" · a mais nítida":""}</span>`:""}</div><canvas id="dcHist" width="240" height="56"></canvas>`:o.fl.length?`<div class="dcr-cu">${o.fl.map(x=>`<span style="--c:${x.cor}">${esc(x.t)}</span>`).join("")}</div>`:"";
+ el.innerHTML=`<div class="dcr-pv">${pv}</div><div class="dcr-n"><b>${esc(o.n)}</b><small>${esc(o.pasta)} · ${o.ext} · ${gb(o.b)}</small></div>
+  ${o.tipo=="foto"?`<div class="dcr-ed">${estr(o.nota,"big")}<div class="dcr-cores">${Object.entries(COR_DC).map(([k,v])=>`<button data-cr="${k}" class="${o.cor==k?"on":""}" style="--c:${v}" title="${k}"></button>`).join("")}</div><button class="dcb sm${o.rej?" on":""}" data-rj="1" title="Rejeitar (X)">✕</button></div>`:""}
+  ${up}${cur}<table class="dcr-t">${info||`<tr><td class="dcr-v">Lendo os dados…</td></tr>`}</table>${o.tipo=="video"&&m.semPlay?`<p class="dcr-nt">Esse vídeo não toca no navegador (formato pesado da câmera). O backup sobe normal e o DaVinci abre.</p>`:""}`;
+ const hc=$("#dcHist");if(hc&&o.cr){const x=hc.getContext("2d"),h=o.cr.hs,mx=Math.max(...h)||1;x.clearRect(0,0,240,56);x.fillStyle="rgba(255,255,255,.55)";h.forEach((v,i)=>{const H=v/mx*52;x.fillRect(i*3.75,56-H,3,H)})}}
+function dcUrl(o){return o._u||(o._u=URL.createObjectURL(o.main.f))}
+function dcBarDraw(){const el=$("#dcBar");if(!el)return;const b=DC.bk,F=DC.it.filter(o=>o.tipo=="foto"),V=DC.it.filter(o=>o.tipo!="foto"),est=F.filter(o=>o.nota&&!o.rej).length,ok=V.filter(o=>o.up&&o.up.st=="ok").length;
+ let p="";if(DC.busy&&b){const pc=b.tot?Math.min(100,b.feito/b.tot*100):0,rest=b.vel>0?(b.tot-b.feito)/b.vel:0;p=`<span class="dcbar-p"><i style="width:${pc.toFixed(1)}%"></i></span><b>${pc.toFixed(0)}%</b><span>${gb(b.feito)} de ${gb(b.tot)}</span>${b.vel?`<span>${(b.vel/1e6).toFixed(1).replace(".",",")} MB/s · faltam ${dur(rest)||"menos de 1 min"}</span>`:"<span>medindo a velocidade…</span>"}<span>${DC.bk.ok} de ${b.n} conferidos</span>`}
+ else if(V.length)p=`<span class="${ok==V.length?"okv":"nok"}">${ok==V.length?"✓ Backup completo e conferido":`☁ ${V.length-ok} de ${V.length} sem backup — não formate`}</span>`;
+ el.innerHTML=`<span>${DC.it.length?`${F.length} fotos · ${DC.it.filter(o=>o.tipo=="video").length} vídeos · ${DC.it.filter(o=>o.tipo=="audio").length} áudios · ${gb(DC.it.reduce((s,o)=>s+o.b,0))}`:"Sem cartão"}</span>${F.length?`<span>★ ${est} escolhidas</span>`:""}${DC.sel.size>1?`<span>${DC.sel.size} selecionados</span>`:""}${p}<span class="dc-sp"></span><span class="dcbar-k">1–5 estrelas · 6–9 cores · X rejeitar · Enter tela cheia · C comparar</span>`}
+
+/* ---------- notas → Lightroom (XMP ao lado do RAW) ---------- */
+const dcXQ={};
+function dcNotar(ids,mud){const S=DC.it.filter(o=>ids.includes(o.id)&&o.tipo=="foto");if(!S.length)return;S.forEach(o=>{if("nota" in mud){o.nota=mud.nota;if(mud.nota)o.rej=false}if("cor" in mud)o.cor=o.cor==mud.cor&&S.length==1?"":mud.cor;if("rej" in mud){o.rej=S.length==1?!o.rej:mud.rej;if(o.rej)o.nota=0}dcSalvaNota(o);clearTimeout(dcXQ[o.id]);dcXQ[o.id]=setTimeout(()=>dcXmp(o),700);dcTileUpd(o)});dcRDraw();dcBarDraw();if(DC.v)dcVDraw()}
+async function dcXmp(o){if(!o.raw||!o.raw.dir)return;if(DC.ro){if(!DC.roAv){DC.roAv=1;toast("Sem permissão pra gravar no cartão: a nota fica só no app")}return}
+ const nm=dcBase(o.raw.n)+".xmp",rt=o.rej?-1:o.nota||0,lb=COR_LR[o.cor]||"";
+ try{let x=null;try{const fh=await o.raw.dir.getFileHandle(nm);x=await (await fh.getFile()).text()}catch(e){}
+  if(x&&!/Ruah Aprova/.test(x)){x=/xmp:Rating="[^"]*"/.test(x)?x.replace(/xmp:Rating="[^"]*"/,`xmp:Rating="${rt}"`):x.replace(/<rdf:Description\b/,`<rdf:Description xmp:Rating="${rt}"`);x=/xmp:Label="[^"]*"/.test(x)?x.replace(/xmp:Label="[^"]*"/,`xmp:Label="${lb}"`):lb?x.replace(/<rdf:Description\b/,`<rdf:Description xmp:Label="${lb}"`):x;if(!/xmlns:xmp=/.test(x))x=x.replace(/<rdf:Description\b/,'<rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/"')}
+  else x=`<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>\n<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Ruah Aprova">\n <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n  <rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmp:Rating="${rt}"${lb?` xmp:Label="${lb}"`:""}/>\n </rdf:RDF>\n</x:xmpmeta>\n<?xpacket end="w"?>\n`;
+  const fh=await o.raw.dir.getFileHandle(nm,{create:true}),w=await fh.createWritable();await w.write(x);await w.close();o.xmp=true}
+ catch(e){if(!DC.xmpAv){DC.xmpAv=1;ag("cur","alerta","Não deu pra gravar a nota no cartão (cartão travado na trava lateral ou sem permissão). A nota fica salva no app.")}}}
+
+/* ---------- tela cheia / comparar ---------- */
+function dcPvUrl(o){if(o.tipo!="foto")return o.th||"";if(!o.pv)return o.th||"";return o._pu||(o._pu=URL.createObjectURL(o.pv))}
+function dcVer(id,cmp){DC.v={id,cmp:!!cmp,zoom:false,info:DC.v?DC.v.info:true};dcVDraw()}
+function dcVDraw(){let v=$("#dcV");if(!DC.v){if(v){v.querySelectorAll("video").forEach(x=>x.pause());v.remove()}document.body.classList.remove("dcvon");return}
+ if(!v){v=document.createElement("div");v.id="dcV";document.body.appendChild(v);v.addEventListener("click",dcVClick)}document.body.classList.add("dcvon");
+ if(DC.v.cmp){const S=DC.it.filter(o=>DC.sel.has(o.id)&&o.tipo=="foto").slice(0,4);v.className="cmp n"+S.length;v.innerHTML=`<div class="dcv-top"><b>Comparando ${S.length} fotos</b><span class="dc-sp"></span><button class="dcb" data-vx="1">Fechar (Esc)</button></div><div class="dcv-cmp">${S.map(o=>`<figure class="${DC.v.id==o.id?"on":""}" data-vi="${o.id}"><img src="${dcPvUrl(o)}" class="r${o.pv&&o.pv!==(o.jpg&&o.jpg.f)?o.pvOri||1:1}" alt=""><figcaption><b>${esc(o.n)}</b>${estr(o.nota)}${o.cor?`<span class="dct-c" style="--c:${COR_DC[o.cor]}"></span>`:""}${o.sug?" ✦":""}${o.fl.map(x=>` · ${esc(x.t)}`).join("")}</figcaption></figure>`).join("")}</div><div class="dcv-hint">Clique numa foto pra escolher qual recebe a nota · 1–5 estrelas · 6–9 cor · X rejeitar</div>`;return}
+ const L=dcLista(),i=Math.max(0,L.findIndex(o=>o.id==DC.v.id)),o=L[i]||dcFoco();if(!o){DC.v=null;return dcVDraw()}DC.foco=o.id;
+ const md=o.tipo=="video"&&!o.m.semPlay?`<video src="${dcUrl(o)}" controls autoplay ${o.th?`poster="${o.th}"`:""}></video>`:o.tipo=="audio"?`<audio src="${dcUrl(o)}" controls autoplay></audio>`:`<img src="${dcPvUrl(o)}" class="r${o.tipo=="foto"&&o.pv&&o.pv!==(o.jpg&&o.jpg.f)?o.pvOri||1:1}${DC.v.zoom?" z":""}" alt="">`;
+ const tira=L.slice(Math.max(0,i-12),i+13).map(x=>`<button data-vi="${x.id}" class="${x.id==o.id?"on":""}">${x.th?`<img src="${x.th}" alt="">`:`<span>${x.tipo=="video"?"▶":"♪"}</span>`}${x.nota?`<i>${x.nota}★</i>`:""}${x.cor?`<em style="--c:${COR_DC[x.cor]}"></em>`:""}</button>`).join("");
+ v.className=(DC.v.info?"inf":"")+(o.rej?" rej":"");v.innerHTML=`<div class="dcv-top"><b>${esc(o.n)}</b><small>${i+1} de ${L.length}</small>${o.tipo=="foto"?estr(o.nota,"big")+`<div class="dcr-cores">${Object.entries(COR_DC).map(([k,c])=>`<button data-cr="${k}" class="${o.cor==k?"on":""}" style="--c:${c}"></button>`).join("")}</div><button class="dcb sm${o.rej?" on":""}" data-rj="1">✕ Rejeitar</button>`:""}<span class="dc-sp"></span>${o.tipo=="foto"?`<button class="dcb sm" data-vz="1">${DC.v.zoom?"Ajustar (Z)":"100% (Z)"}</button>`:""}<button class="dcb sm" data-vin="1">Dados (I)</button><button class="dcb" data-vx="1">Fechar (Esc)</button></div>
+  <div class="dcv-mid"><button class="dcv-ar l" data-vg="-1">‹</button><div class="dcv-img${DC.v.zoom?" z":""}">${md}</div><button class="dcv-ar r" data-vg="1">›</button>${DC.v.info?`<aside class="dcv-inf">${dcInfoV(o)}</aside>`:""}</div><div class="dcv-tira">${tira}</div>`;
+ const on=v.querySelector(".dcv-tira .on");on&&on.scrollIntoView({inline:"center",block:"nearest"})}
+function dcInfoV(o){const m=o.m,r=(k,v)=>v?`<p><small>${k}</small><b>${esc(v)}</b></p>`:"";const ex=m.ex?(m.ex<1?"1/"+Math.round(1/m.ex):m.ex+"s"):"";
+ return r("Câmera",camNome(m))+r("Lente",m.lens)+r("Hora",m.dt?new Date(m.dt).toLocaleTimeString("pt-BR"):"")+(o.tipo=="foto"?r("Exposição",[m.iso?"ISO "+m.iso:"",ex,m.f?"f/"+(+m.f).toFixed(1):"",m.fl?Math.round(m.fl)+"mm":""].filter(Boolean).join(" · ")):r("Formato",[resNome(o),fpsNome(m.fps),codNome(o),gamaNome(m.gama)].filter(Boolean).join(" · "))+r("Duração",dur(m.dur)))+r("Arquivo",`${o.ext} · ${gb(o.b)}`)+(o.fl.length?`<p><small>Curadoria</small>${o.fl.map(x=>`<b style="color:${x.cor}">${esc(x.t)}</b>`).join("<br>")}</p>`:o.sug?`<p><small>Curadoria</small><b>✦ Sugerida</b></p>`:"")}
+function dcVGo(d){const L=dcLista(),i=L.findIndex(o=>o.id==DC.v.id),n=L[Math.min(L.length-1,Math.max(0,i+d))];if(n){DC.v.id=n.id;DC.v.zoom=false;DC.foco=n.id;DC.sel=new Set([n.id]);dcVDraw();dcMarcaFoco()}}
+function dcVClick(e){const b=e.target.closest("button,figure,[data-nz]");if(!b){if(e.target.id=="dcV")return;return}
+ if(b.dataset.vx){DC.v=null;dcVDraw();dcGrid();return}if(b.dataset.vg)return dcVGo(+b.dataset.vg);if(b.dataset.vi){if(DC.v.cmp){DC.v.id=b.dataset.vi;return dcVDraw()}DC.v.id=b.dataset.vi;DC.v.zoom=false;return dcVDraw()}
+ if(b.dataset.vz){DC.v.zoom=!DC.v.zoom;return dcVDraw()}if(b.dataset.vin){DC.v.info=!DC.v.info;return dcVDraw()}
+ const alvo=DC.v.cmp?[DC.v.id]:[DC.v.id];if(b.dataset.nz){const o=DC.it.find(x=>x.id==DC.v.id);dcNotar(alvo,{nota:o&&o.nota==+b.dataset.nz?0:+b.dataset.nz});return}if(b.dataset.cr!=null)return dcNotar(alvo,{cor:b.dataset.cr});if(b.dataset.rj)return dcNotar(alvo,{rej:true})}
+
+/* ---------- eventos ---------- */
+function dcMarcaFoco(){document.querySelectorAll("#dcC .dct").forEach(t=>{t.classList.toggle("sel",DC.sel.has(t.dataset.i));t.classList.toggle("fo",t.dataset.i==DC.foco)});const t=document.querySelector(`#dcC .dct[data-i="${DC.foco}"]`);t&&t.scrollIntoView({block:"nearest"});dcRDraw();dcBarDraw()}
+function dcBind(){const R=$("#dcRoot");
+ R.addEventListener("click",e=>{const b=e.target.closest("button,[data-nz],.dct,a[data-x]");if(!b)return;
+  if(b.id=="dcLer"||b.id=="dcLer2")return dcLer();if(b.id=="dcAdd")return dcLer(true);if(b.id=="dcLib")return dcLiberar();if(b.id=="dcCfg")return dcCfgM();if(b.id=="dcCsv")return DC.it.length?dcCSV():toast("Leia um cartão primeiro");
+  if(b.id=="dcBk")return DC.busy?dcPausa():dcBkM();if(b.id=="dcSug"){DC.f.sug=!DC.f.sug;return dcPintar()}if(b.id=="dcAgV")return dcAgM();if(b.id=="dcCmp")return dcVer([...DC.sel][0],true);
+  if(b.dataset.tp){DC.f.t=b.dataset.tp;return dcPintar()}if(b.dataset.fz!=null){DC.f.n=+b.dataset.fz;return dcPintar()}if(b.dataset.fc){DC.f.c=DC.f.c==b.dataset.fc?"":b.dataset.fc;return dcPintar()}if(b.dataset.ps!=null){DC.f.pasta=b.dataset.ps;return dcPintar()}
+  if(b.dataset.ag)return dcAgM(b.dataset.ag);
+  const tile=e.target.closest(".dct");if(tile){const id=tile.dataset.i,z=e.target.closest("[data-nz]");if(z){DC.foco=id;DC.sel=new Set([id]);const o=dcFoco();dcNotar([id],{nota:o.nota==+z.dataset.nz?0:+z.dataset.nz});return dcMarcaFoco()}
+   if(e.shiftKey&&DC.foco){const L=dcLista(),a=L.findIndex(o=>o.id==DC.foco),c=L.findIndex(o=>o.id==id);L.slice(Math.min(a,c),Math.max(a,c)+1).forEach(o=>DC.sel.add(o.id))}else if(e.metaKey||e.ctrlKey){DC.sel.has(id)?DC.sel.delete(id):DC.sel.add(id)}else DC.sel=new Set([id]);DC.foco=id;dcMarcaFoco();$("#dcC").focus({preventScroll:true});return}
+  const alvo=DC.sel.size>1?[...DC.sel]:DC.foco?[DC.foco]:[];
+  if(b.dataset.nz&&b.closest("#dcR")){const o=dcFoco();dcNotar(alvo,{nota:alvo.length==1&&o&&o.nota==+b.dataset.nz?0:+b.dataset.nz});return}
+  if(b.dataset.cr!=null&&b.closest("#dcR"))return dcNotar(alvo,{cor:b.dataset.cr});if(b.dataset.rj&&b.closest("#dcR"))return dcNotar(alvo,{rej:DC.sel.size>1?true:undefined});
+});
+ R.addEventListener("dblclick",e=>{const t=e.target.closest(".dct");if(t)dcVer(t.dataset.i)});
+ $("#dcQ").addEventListener("input",e=>{DC.f.q=e.target.value;clearTimeout(dcBind.t);dcBind.t=setTimeout(dcGrid,150)});$("#dcOrd").onchange=e=>{DC.ord=e.target.value;dcGrid()};
+ $("#dcTam").addEventListener("input",e=>{DC.tam=+e.target.value;$("#dcC").style.setProperty("--tw",DC.tam+"px")});
+ $("#dcIn").onchange=e=>{const fs=[...e.target.files];if(!fs.length)return;DC.ro=true;dcCarregar(null,fs.map(f=>({rel:f.webkitRelativePath||f.name,n:f.name,f,h:null,dir:null})));e.target.value=""}}
+document.addEventListener("keydown",e=>{if(view!="decupagem"||mode!="equipe"||!$("#dcRoot"))return;const a=document.activeElement;if(a&&["INPUT","TEXTAREA","SELECT"].includes(a.tagName))return;if($("#md").classList.contains("on"))return;
+ const k=e.key,vw=!!DC.v;if(k=="Escape"){if(vw){DC.v=null;dcVDraw();dcGrid()}else{DC.sel=new Set(DC.foco?[DC.foco]:[]);dcMarcaFoco()}return}
+ if(!DC.it.length)return;const alvo=vw?[DC.v.id]:DC.sel.size?[...DC.sel]:DC.foco?[DC.foco]:[];
+ if(/^[0-5]$/.test(k)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();return dcNotar(alvo,{nota:+k})}if(/^[6-9]$/.test(k)){e.preventDefault();return dcNotar(alvo,{cor:COR_K[+k-6]})}if(k=="x"||k=="X"){e.preventDefault();return dcNotar(alvo,{rej:alvo.length>1?true:undefined})}
+ if(vw){if(k=="ArrowRight"||k=="ArrowDown"){e.preventDefault();return dcVGo(1)}if(k=="ArrowLeft"||k=="ArrowUp"){e.preventDefault();return dcVGo(-1)}if(k=="z"||k=="Z"){DC.v.zoom=!DC.v.zoom;return dcVDraw()}if(k=="i"||k=="I"){DC.v.info=!DC.v.info;return dcVDraw()}if(k==" "||k=="Enter"){e.preventDefault();DC.v=null;dcVDraw();dcGrid()}return}
+ if((k=="a"||k=="A")&&(e.metaKey||e.ctrlKey)){e.preventDefault();DC.sel=new Set(dcLista().map(o=>o.id));return dcMarcaFoco()}
+ if((k=="c"||k=="C")&&!e.metaKey&&!e.ctrlKey){const n=DC.it.filter(o=>DC.sel.has(o.id)&&o.tipo=="foto").length;if(n>=2&&n<=4)dcVer([...DC.sel][0],true);else toast("Selecione de 2 a 4 fotos (Cmd + clique) pra comparar");return}
+ if(k=="Enter"||k==" "){if(DC.foco){e.preventDefault();dcVer(DC.foco)}return}
+ if(/^Arrow/.test(k)){e.preventDefault();const L=dcLista();if(!L.length)return;const g=$("#dcC .dcg"),t=g&&g.querySelector(".dct"),cols=t?Math.max(1,Math.round(g.clientWidth/(t.offsetWidth+10))):1;let i=L.findIndex(o=>o.id==DC.foco);if(i<0)i=0;else i+=k=="ArrowRight"?1:k=="ArrowLeft"?-1:k=="ArrowDown"?cols:-cols;i=Math.max(0,Math.min(L.length-1,i));const id=L[i].id;if(e.shiftKey)DC.sel.add(id);else DC.sel=new Set([id]);DC.foco=id;dcMarcaFoco()}});
+
+/* ---------- ler cartão ---------- */
+async function dcLer(somar){if(DC.busy)return toast("Espere o backup terminar antes de trocar de cartão");
+ if(!window.showDirectoryPicker){$("#dcIn").click();return}
+ try{const h=await showDirectoryPicker({id:"cartao",mode:"readwrite",startIn:"desktop"});DC.ro=false;const hs=somar&&DC.hs?[...DC.hs.filter(x=>x.name!=h.name),h]:[h];await idb.set("cartoes",hs);DC.hPend=null;await dcCarregar(hs)}
+ catch(e){if(e&&e.name=="AbortError")return;try{const h=await showDirectoryPicker({id:"cartao",startIn:"desktop"});DC.ro=true;await dcCarregar([h])}catch(e2){if(e2&&e2.name!="AbortError")toast("O Chrome não deixou abrir essa pasta. Escolha a pasta DCIM ou PRIVATE do cartão.")}}}
+async function dcLiberar(){const h=DC.hPend;if(!h)return dcLer();try{let p=await h.requestPermission({mode:"readwrite"});DC.ro=p!="granted";if(p!="granted")p=await h.requestPermission({mode:"read"});if(p=="granted"){DC.hPend=null;const hs=(await idb.get("cartoes"))||[h];await dcCarregar(hs)}}catch(e){dcLer()}}
+async function dcCarregar(hs,lista){if(DC.lendo)return;DC.lendo=true;DC.ausente=false;DC.hs=hs||null;DCQ.length=0;DC.it.forEach(o=>{o._u&&URL.revokeObjectURL(o._u);o._pu&&URL.revokeObjectURL(o._pu);o.th&&URL.revokeObjectURL(o.th)});DC.it=[];DC.sel=new Set();DC.foco=null;DC.ana=null;DC.f.pasta="";DC.notas={};
+ ag("ide","trabalhando","Lendo o cartão…");AGS.forEach(([k])=>{if(k!="ide"){DC.ag[k].st="parado";DC.ag[k].msg="Esperando a leitura"}});dcPintar();
+ try{let raw=[];if(lista)raw=lista;else for(const h of hs){const out=[];await dcWalk(h,"",out);out.forEach(r=>{if(hs.length>1)r.rel=h.name+"/"+r.rel});for(const r of out){try{r.f=await r.h.getFile();raw.push(r)}catch(e){}}}
+  DC.nome=lista?(String(lista[0]&&lista[0].rel||"").split("/")[0]||"Cartão"):hs.map(h=>h.name).join(" + ");DC.sig=raw.length+"|"+raw.reduce((s,r)=>s+r.f.size,0)+"|"+raw.reduce((m,r)=>Math.max(m,r.f.lastModified),0);DC.lido=Date.now();
+  DC.it=dcMontar(raw);DC.lendo=false;if(!DC.it.length){ag("ide","alerta","Não achei fotos, vídeos nem áudios nessa pasta. Escolha a raiz do cartão.");dcPintar();return}
+  dcIdent();dcSupCheca();ag("ana","trabalhando","Lendo os dados de cada arquivo…");if(DC.it.some(o=>o.tipo=="foto"))ag("cur","trabalhando","Analisando as fotos…");
+  const L=dcLista();L.forEach(o=>dcFila(o));dcPintar();try{bip()}catch(e){}toast(`Cartão lido: ${DC.it.length} itens`)}
+ catch(e){DC.lendo=false;ag("ide","alerta","Não consegui ler: "+(e.message||e));dcPintar()}}
+function dcFimLeitura(){if(!DC.it.length)return;dcIdent();dcCurar();dcAnalista();dcSupCheca();ag("ges","parado",DC.sugs&&DC.sugs[0]?`Pronto pra montar a pasta: ${DC.sugs[0].c||"cliente"} › ${DC.sugs[0].t}`:"Pronto pra montar as pastas do LOG quando o backup começar");const pend=DC.it.filter(o=>o.tipo!="foto"&&!(o.up&&o.up.st=="ok")).length;if(pend)ag("col","parado",`${pend} arquivo(s) prontos pra subir. Clique em Backup no Drive.`);else if(DC.it.some(o=>o.tipo!="foto"))ag("col","ok","Nada pendente: tudo já está no Drive");else ag("col","ok","Só fotos: nada sobe pro Drive");dcPintar()}
+let dcAutoT=null;
+function dcAuto(){if(dcAutoT)return;dcAutoT=setInterval(async()=>{if(view!="decupagem"||mode!="equipe"||document.hidden||DC.busy||DC.lendo||!window.showDirectoryPicker)return;
+ try{const hs=DC.hs||(await idb.get("cartoes"));if(!hs||!hs.length)return;const h=hs[0];const p=await h.queryPermission({mode:"readwrite"}),pr=p=="granted"?p:await h.queryPermission({mode:"read"});
+  if(pr!="granted"){if(!DC.it.length&&DC.hPend!==h){DC.hPend=h;dcGrid()}return}
+  let ok=true;try{for await(const _ of h.keys())break}catch(e){ok=false}
+  if(!ok){if(DC.it.length&&!DC.ausente){DC.ausente=true;dcLDraw();ag("ide","parado","Cartão removido. Pluga o próximo que eu leio sozinho.")}return}
+  if(!DC.it.length||DC.ausente){DC.ro=p!="granted";await dcCarregar(hs)}}catch(e){}},3500)}
+function dcPausa(){if(!DC.busy)return;DC.pausa=true;toast("Pausando… o arquivo atual para e retoma de onde parou");ag("col","parado","Pausado pela equipe");setTimeout(()=>{DC.pausa=false},100)}
+
+/* ---------- janelas ---------- */
+function dcCfgM(){const d=CFG.drive;modal(`<div class="mh"><h2>Ligação com o Drive</h2><button class="close" data-x>✕</button></div><div class="dcm">
+ <p>O backup vai direto pra pasta <b>${esc(d.raiz)}</b> do Drive da Ruah. A ligação é uma ponte da conta ruah.maker: só quem está logado na equipe do app consegue usar.</p>
+ <label>Endereço da ponte do Drive<input id="dcU" value="${esc(d.u)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+ <label>ID da pasta LOG<input id="dcLog" value="${esc(d.log)}"></label>
+ <label class="ck"><input type="checkbox" id="dcCam" ${d.cam!==false?"checked":""}> Separar os brutos por câmera dentro de BRUTO (evita misturar C0001 de duas câmeras)</label>
+ <div id="dcTst" class="dcm-st"></div></div><div class="mf"><button class="btn cx" id="dcTe">Testar ligação</button><button class="btn pri" id="dcSv">Salvar</button></div>`);
+ const sv=()=>{d.u=$("#dcU").value.trim();d.log=$("#dcLog").value.trim()||d.log;d.cam=$("#dcCam").checked;DC.tok=null;try{sync()}catch(e){}};
+ $("#dcSv").onclick=()=>{sv();fecharM();toast("Ligação salva pra equipe toda")};
+ $("#dcTe").onclick=async()=>{sv();const st=$("#dcTst");st.className="dcm-st go";st.textContent="Testando…";try{await dvTok(true);const j=await dvJ(`files/${d.log}?fields=id,name&${AD_C}`),fs=await dvFilhos(d.log);st.className="dcm-st ok";st.innerHTML=`✓ Conectado: <b>${esc(j.name)}</b> · ${fs.filter(x=>x.mimeType==PASTA_MT).map(x=>esc(x.name)).join(", ")||"vazia"}`}catch(e){st.className="dcm-st er";st.textContent="✕ "+(e.message||e)}}}
+function dcAgM(k){modal(`<div class="mh"><h2>Agentes da decupagem</h2><button class="close" data-x>✕</button></div><div class="dcm dca-m">${AGS.map(([id,n,d])=>{const a=DC.ag[id];return `<section class="${id==k?"on":""} ${a.st}"><h4><span class="dca-d"></span>${n}</h4><p class="ds">${esc(d)}</p><ul>${a.log.slice(0,12).map(([t,x])=>`<li><small>${new Date(t).toLocaleTimeString("pt-BR",{timeStyle:"short"})}</small>${esc(x)}</li>`).join("")||"<li><small>—</small>Esperando cartão</li>"}</ul></section>`}).join("")}</div>`,"wide")}
+async function dcBkM(){if(!CFG.drive.u)return dcCfgM();const L=DC.it.filter(o=>o.tipo!="foto"&&!(o.up&&o.up.st=="ok"));if(!L.length)return toast("Tudo deste cartão já está no Drive e conferido");
+ if(DC.bk&&DC.bk.dest&&L.some(o=>o.up&&o.up.st=="erro"))return dcBackup(DC.bk.dest);
+ const s0=DC.sugs&&DC.sugs[0],cli0=s0&&s0.c||"",dt0=DC.dias&&DC.dias[0]||iso(new Date()),nV=L.filter(o=>o.tipo=="video").length,nA=L.filter(o=>o.tipo=="audio").length,nX=L.filter(o=>o.xml).length,tb=L.reduce((s,o)=>s+o.b,0),nF=DC.it.filter(o=>o.tipo=="foto").length;
+ const clis=Object.keys(CL).filter(k=>!/teste/i.test(k));
+ modal(`<div class="mh"><h2>Backup dos brutos no Drive</h2><button class="close" data-x>✕</button></div><div class="dcm">
+  <div class="dcm-res"><b>${nV} vídeo(s)${nX?` + ${nX} XML da câmera`:""}${nA?` · ${nA} áudio(s)`:""}</b><span>${gb(tb)}</span>${nF?`<small>As ${nF} fotos ficam no cartão (não sobem). Importe no Lightroom antes de formatar.</small>`:""}</div>
+  <label>Cliente<input id="dcCli" list="dcCliL" value="${esc(cli0)}" placeholder="Ex.: PIB Cuiabá"><datalist id="dcCliL">${clis.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></label><div class="dcm-ch" id="dcCliD"></div>
+  <label>Trabalho<input id="dcTr" value="${esc(s0?s0.t:"")}" placeholder="Ex.: Culto 09h, Ensaio Valle do Sol"></label>
+  ${DC.sugs&&DC.sugs.length?`<div class="dcm-ch">${DC.sugs.map((s,i)=>`<button data-sg="${i}">${esc(s.t)}${s.c?` · ${esc(s.c)}`:""}<small>${s.de}</small></button>`).join("")}</div>`:""}
+  <label>Data da gravação<input type="date" id="dcDt" value="${dt0}"></label>
+  <div class="dcm-cam" id="dcPath"></div>
+  <p class="dcm-nt">Cada arquivo é conferido byte a byte (MD5) no Drive. Se a internet cair, ele retoma de onde parou. Deixe o computador ligado e essa aba aberta até aparecer “pode formatar”.</p>
+ </div><div class="mf"><button class="btn cx" data-x>Cancelar</button><button class="btn pri" id="dcGo">Começar backup</button></div>`);
+ const desenha=()=>{const c=$("#dcCli").value.trim(),t=$("#dcTr").value.trim(),d=$("#dcDt").value||dt0,dd=d.split("-"),M=MESES_DC[+dd[1]-1];const cams=[...new Set(L.map(o=>camId(o)).filter(Boolean))];
+  $("#dcPath").innerHTML=`<small>Vai ficar assim no Drive</small><code>${esc(CFG.drive.raiz)} › ${dd[0]} › ${dd[1].padStart(3,"0")}. ${M} › ${esc(c?c.toUpperCase():"CLIENTE")} › ${dd[2]}-${dd[1]} ${esc(t||"Trabalho")} › BRUTO${CFG.drive.cam!==false&&cams.length?` › ${esc(cams.join(" | ").toUpperCase())}`:""}</code>`};
+ ["dcCli","dcTr","dcDt"].forEach(i=>$("#"+i).addEventListener("input",desenha));desenha();
+ $("#md").querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>{const s=DC.sugs[+b.dataset.sg];if(s.c)$("#dcCli").value=s.c;$("#dcTr").value=s.t;desenha()});
+ (async()=>{try{const d=$("#dcDt").value||dt0,dt=new Date(d+"T12:00:00"),ys=(await dvFilhos(CFG.drive.log)).find(x=>x.name.trim()==String(dt.getFullYear()));if(!ys)return;const ms=(await dvFilhos(ys.id)).find(x=>nrmP(x.name)==nrmP(MESES_DC[dt.getMonth()]));if(!ms)return;const fs=(await dvFilhos(ms.id)).filter(x=>x.mimeType==PASTA_MT);const el=$("#dcCliD");if(el&&fs.length){el.innerHTML=`<small>Já existe em ${esc(ms.name)}:</small>`+fs.map(x=>`<button data-cf="${esc(x.name)}">${esc(x.name)}</button>`).join("");el.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{$("#dcCli").value=b.dataset.cf.replace(/^\s*\d+\s*\.\s*/,"");desenha()})}}catch(e){const el=$("#dcCliD");if(el)el.innerHTML=`<small class="er">Não consegui olhar o Drive agora: ${esc(e.message||e)}</small>`}})();
+ $("#dcGo").onclick=()=>{const c=$("#dcCli").value.trim().replace(/^\s*\d+\s*\.\s*/,""),t=$("#dcTr").value.trim(),d=$("#dcDt").value;if(!c)return toast("Diga de qual cliente é");if(!t)return toast("Diga qual foi o trabalho");if(!d)return toast("Coloque a data");fecharM();dcBackup({cliente:c,trab:t,data:d})}}
+function dcPronto(sess){try{bip()}catch(e){}notif("✓ Backup conferido",`${sess.it.length} arquivo(s) idênticos no Drive. Pode formatar o cartão depois de importar as fotos.`,"decupagem");
+ try{if("Notification" in window&&Notification.permission=="granted")new Notification("Backup conferido ✓",{body:`${sess.cliente} · ${sess.trab}: pode formatar o cartão.`})}catch(e){}
+ const nF=DC.it.filter(o=>o.tipo=="foto").length;
+ modal(`<div class="dcok"><div class="dcok-i">✓</div><h3>Backup conferido</h3><p><b>${sess.it.length} arquivo(s)</b> estão no Drive idênticos aos do cartão, conferidos byte a byte.</p>
+  <a class="dcok-l" href="${sess.link}" target="_blank" rel="noopener">${esc((sess.caminho||[]).slice(1).join(" › "))}</a><p class="dcok-q">Card “Decupar / Editar” criado no Quadro, com o relatório do analista.</p>
+  ${nF?`<label class="dcok-f"><input type="checkbox" id="dcOkF"> Já importei as ${nF} fotos no Lightroom (elas não têm backup no Drive)</label>`:""}
+  <button class="btn pri" id="dcOkB" ${nF?"disabled":""}>${nF?"Marque acima pra liberar":"Pode formatar o cartão"}</button></div>`);
+ const f=$("#dcOkF");if(f)f.onchange=()=>{const b=$("#dcOkB");b.disabled=!f.checked;b.textContent=f.checked?"Pode formatar o cartão":"Marque acima pra liberar"};$("#dcOkB").onclick=()=>{fecharM();ag("sup","ok","Liberado pra formatar ✓")}}
+{const _go=go;go=function(){if(mode=="equipe"&&view=="decupagem"&&!TOKC){const _sc=guardarScroll();document.body.classList.remove("finmode","tvmode");tabs();try{bnav()}catch(e){}clearInterval(tick);return Decupagem()}const r=$("#dcRoot");if(r&&DC.v){DC.v=null;dcVDraw()}return _go()}}
+
+function dcAltura(){const r=$("#dcRoot");if(!r)return;const t=r.getBoundingClientRect().top+scrollY;r.style.height=Math.max(520,innerHeight-t-(innerWidth<760?70:14))+"px"}addEventListener("resize",()=>{if($("#dcRoot"))dcAltura()});
+
+window.__dcf={camNome,fpsNome,resNome,codNome,gamaNome,camId};
+
 if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
 }
+</script><script type="text/plain" id="sparkmd5">/* spark-md5 (MIT) */
+(function(factory){if(typeof exports==="object"){module.exports=factory()}else if(typeof define==="function"&&define.amd){define(factory)}else{var glob;try{glob=window}catch(e){glob=self}glob.SparkMD5=factory()}})(function(undefined){"use strict";var add32=function(a,b){return a+b&4294967295},hex_chr=["0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"];function cmn(q,a,b,x,s,t){a=add32(add32(a,q),add32(x,t));return add32(a<<s|a>>>32-s,b)}function md5cycle(x,k){var a=x[0],b=x[1],c=x[2],d=x[3];a+=(b&c|~b&d)+k[0]-680876936|0;a=(a<<7|a>>>25)+b|0;d+=(a&b|~a&c)+k[1]-389564586|0;d=(d<<12|d>>>20)+a|0;c+=(d&a|~d&b)+k[2]+606105819|0;c=(c<<17|c>>>15)+d|0;b+=(c&d|~c&a)+k[3]-1044525330|0;b=(b<<22|b>>>10)+c|0;a+=(b&c|~b&d)+k[4]-176418897|0;a=(a<<7|a>>>25)+b|0;d+=(a&b|~a&c)+k[5]+1200080426|0;d=(d<<12|d>>>20)+a|0;c+=(d&a|~d&b)+k[6]-1473231341|0;c=(c<<17|c>>>15)+d|0;b+=(c&d|~c&a)+k[7]-45705983|0;b=(b<<22|b>>>10)+c|0;a+=(b&c|~b&d)+k[8]+1770035416|0;a=(a<<7|a>>>25)+b|0;d+=(a&b|~a&c)+k[9]-1958414417|0;d=(d<<12|d>>>20)+a|0;c+=(d&a|~d&b)+k[10]-42063|0;c=(c<<17|c>>>15)+d|0;b+=(c&d|~c&a)+k[11]-1990404162|0;b=(b<<22|b>>>10)+c|0;a+=(b&c|~b&d)+k[12]+1804603682|0;a=(a<<7|a>>>25)+b|0;d+=(a&b|~a&c)+k[13]-40341101|0;d=(d<<12|d>>>20)+a|0;c+=(d&a|~d&b)+k[14]-1502002290|0;c=(c<<17|c>>>15)+d|0;b+=(c&d|~c&a)+k[15]+1236535329|0;b=(b<<22|b>>>10)+c|0;a+=(b&d|c&~d)+k[1]-165796510|0;a=(a<<5|a>>>27)+b|0;d+=(a&c|b&~c)+k[6]-1069501632|0;d=(d<<9|d>>>23)+a|0;c+=(d&b|a&~b)+k[11]+643717713|0;c=(c<<14|c>>>18)+d|0;b+=(c&a|d&~a)+k[0]-373897302|0;b=(b<<20|b>>>12)+c|0;a+=(b&d|c&~d)+k[5]-701558691|0;a=(a<<5|a>>>27)+b|0;d+=(a&c|b&~c)+k[10]+38016083|0;d=(d<<9|d>>>23)+a|0;c+=(d&b|a&~b)+k[15]-660478335|0;c=(c<<14|c>>>18)+d|0;b+=(c&a|d&~a)+k[4]-405537848|0;b=(b<<20|b>>>12)+c|0;a+=(b&d|c&~d)+k[9]+568446438|0;a=(a<<5|a>>>27)+b|0;d+=(a&c|b&~c)+k[14]-1019803690|0;d=(d<<9|d>>>23)+a|0;c+=(d&b|a&~b)+k[3]-187363961|0;c=(c<<14|c>>>18)+d|0;b+=(c&a|d&~a)+k[8]+1163531501|0;b=(b<<20|b>>>12)+c|0;a+=(b&d|c&~d)+k[13]-1444681467|0;a=(a<<5|a>>>27)+b|0;d+=(a&c|b&~c)+k[2]-51403784|0;d=(d<<9|d>>>23)+a|0;c+=(d&b|a&~b)+k[7]+1735328473|0;c=(c<<14|c>>>18)+d|0;b+=(c&a|d&~a)+k[12]-1926607734|0;b=(b<<20|b>>>12)+c|0;a+=(b^c^d)+k[5]-378558|0;a=(a<<4|a>>>28)+b|0;d+=(a^b^c)+k[8]-2022574463|0;d=(d<<11|d>>>21)+a|0;c+=(d^a^b)+k[11]+1839030562|0;c=(c<<16|c>>>16)+d|0;b+=(c^d^a)+k[14]-35309556|0;b=(b<<23|b>>>9)+c|0;a+=(b^c^d)+k[1]-1530992060|0;a=(a<<4|a>>>28)+b|0;d+=(a^b^c)+k[4]+1272893353|0;d=(d<<11|d>>>21)+a|0;c+=(d^a^b)+k[7]-155497632|0;c=(c<<16|c>>>16)+d|0;b+=(c^d^a)+k[10]-1094730640|0;b=(b<<23|b>>>9)+c|0;a+=(b^c^d)+k[13]+681279174|0;a=(a<<4|a>>>28)+b|0;d+=(a^b^c)+k[0]-358537222|0;d=(d<<11|d>>>21)+a|0;c+=(d^a^b)+k[3]-722521979|0;c=(c<<16|c>>>16)+d|0;b+=(c^d^a)+k[6]+76029189|0;b=(b<<23|b>>>9)+c|0;a+=(b^c^d)+k[9]-640364487|0;a=(a<<4|a>>>28)+b|0;d+=(a^b^c)+k[12]-421815835|0;d=(d<<11|d>>>21)+a|0;c+=(d^a^b)+k[15]+530742520|0;c=(c<<16|c>>>16)+d|0;b+=(c^d^a)+k[2]-995338651|0;b=(b<<23|b>>>9)+c|0;a+=(c^(b|~d))+k[0]-198630844|0;a=(a<<6|a>>>26)+b|0;d+=(b^(a|~c))+k[7]+1126891415|0;d=(d<<10|d>>>22)+a|0;c+=(a^(d|~b))+k[14]-1416354905|0;c=(c<<15|c>>>17)+d|0;b+=(d^(c|~a))+k[5]-57434055|0;b=(b<<21|b>>>11)+c|0;a+=(c^(b|~d))+k[12]+1700485571|0;a=(a<<6|a>>>26)+b|0;d+=(b^(a|~c))+k[3]-1894986606|0;d=(d<<10|d>>>22)+a|0;c+=(a^(d|~b))+k[10]-1051523|0;c=(c<<15|c>>>17)+d|0;b+=(d^(c|~a))+k[1]-2054922799|0;b=(b<<21|b>>>11)+c|0;a+=(c^(b|~d))+k[8]+1873313359|0;a=(a<<6|a>>>26)+b|0;d+=(b^(a|~c))+k[15]-30611744|0;d=(d<<10|d>>>22)+a|0;c+=(a^(d|~b))+k[6]-1560198380|0;c=(c<<15|c>>>17)+d|0;b+=(d^(c|~a))+k[13]+1309151649|0;b=(b<<21|b>>>11)+c|0;a+=(c^(b|~d))+k[4]-145523070|0;a=(a<<6|a>>>26)+b|0;d+=(b^(a|~c))+k[11]-1120210379|0;d=(d<<10|d>>>22)+a|0;c+=(a^(d|~b))+k[2]+718787259|0;c=(c<<15|c>>>17)+d|0;b+=(d^(c|~a))+k[9]-343485551|0;b=(b<<21|b>>>11)+c|0;x[0]=a+x[0]|0;x[1]=b+x[1]|0;x[2]=c+x[2]|0;x[3]=d+x[3]|0}function md5blk(s){var md5blks=[],i;for(i=0;i<64;i+=4){md5blks[i>>2]=s.charCodeAt(i)+(s.charCodeAt(i+1)<<8)+(s.charCodeAt(i+2)<<16)+(s.charCodeAt(i+3)<<24)}return md5blks}function md5blk_array(a){var md5blks=[],i;for(i=0;i<64;i+=4){md5blks[i>>2]=a[i]+(a[i+1]<<8)+(a[i+2]<<16)+(a[i+3]<<24)}return md5blks}function md51(s){var n=s.length,state=[1732584193,-271733879,-1732584194,271733878],i,length,tail,tmp,lo,hi;for(i=64;i<=n;i+=64){md5cycle(state,md5blk(s.substring(i-64,i)))}s=s.substring(i-64);length=s.length;tail=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];for(i=0;i<length;i+=1){tail[i>>2]|=s.charCodeAt(i)<<(i%4<<3)}tail[i>>2]|=128<<(i%4<<3);if(i>55){md5cycle(state,tail);for(i=0;i<16;i+=1){tail[i]=0}}tmp=n*8;tmp=tmp.toString(16).match(/(.*?)(.{0,8})$/);lo=parseInt(tmp[2],16);hi=parseInt(tmp[1],16)||0;tail[14]=lo;tail[15]=hi;md5cycle(state,tail);return state}function md51_array(a){var n=a.length,state=[1732584193,-271733879,-1732584194,271733878],i,length,tail,tmp,lo,hi;for(i=64;i<=n;i+=64){md5cycle(state,md5blk_array(a.subarray(i-64,i)))}a=i-64<n?a.subarray(i-64):new Uint8Array(0);length=a.length;tail=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];for(i=0;i<length;i+=1){tail[i>>2]|=a[i]<<(i%4<<3)}tail[i>>2]|=128<<(i%4<<3);if(i>55){md5cycle(state,tail);for(i=0;i<16;i+=1){tail[i]=0}}tmp=n*8;tmp=tmp.toString(16).match(/(.*?)(.{0,8})$/);lo=parseInt(tmp[2],16);hi=parseInt(tmp[1],16)||0;tail[14]=lo;tail[15]=hi;md5cycle(state,tail);return state}function rhex(n){var s="",j;for(j=0;j<4;j+=1){s+=hex_chr[n>>j*8+4&15]+hex_chr[n>>j*8&15]}return s}function hex(x){var i;for(i=0;i<x.length;i+=1){x[i]=rhex(x[i])}return x.join("")}if(hex(md51("hello"))!=="5d41402abc4b2a76b9719d911017c592"){add32=function(x,y){var lsw=(x&65535)+(y&65535),msw=(x>>16)+(y>>16)+(lsw>>16);return msw<<16|lsw&65535}}if(typeof ArrayBuffer!=="undefined"&&!ArrayBuffer.prototype.slice){(function(){function clamp(val,length){val=val|0||0;if(val<0){return Math.max(val+length,0)}return Math.min(val,length)}ArrayBuffer.prototype.slice=function(from,to){var length=this.byteLength,begin=clamp(from,length),end=length,num,target,targetArray,sourceArray;if(to!==undefined){end=clamp(to,length)}if(begin>end){return new ArrayBuffer(0)}num=end-begin;target=new ArrayBuffer(num);targetArray=new Uint8Array(target);sourceArray=new Uint8Array(this,begin,num);targetArray.set(sourceArray);return target}})()}function toUtf8(str){if(/[\u0080-\uFFFF]/.test(str)){str=unescape(encodeURIComponent(str))}return str}function utf8Str2ArrayBuffer(str,returnUInt8Array){var length=str.length,buff=new ArrayBuffer(length),arr=new Uint8Array(buff),i;for(i=0;i<length;i+=1){arr[i]=str.charCodeAt(i)}return returnUInt8Array?arr:buff}function arrayBuffer2Utf8Str(buff){return String.fromCharCode.apply(null,new Uint8Array(buff))}function concatenateArrayBuffers(first,second,returnUInt8Array){var result=new Uint8Array(first.byteLength+second.byteLength);result.set(new Uint8Array(first));result.set(new Uint8Array(second),first.byteLength);return returnUInt8Array?result:result.buffer}function hexToBinaryString(hex){var bytes=[],length=hex.length,x;for(x=0;x<length-1;x+=2){bytes.push(parseInt(hex.substr(x,2),16))}return String.fromCharCode.apply(String,bytes)}function SparkMD5(){this.reset()}SparkMD5.prototype.append=function(str){this.appendBinary(toUtf8(str));return this};SparkMD5.prototype.appendBinary=function(contents){this._buff+=contents;this._length+=contents.length;var length=this._buff.length,i;for(i=64;i<=length;i+=64){md5cycle(this._hash,md5blk(this._buff.substring(i-64,i)))}this._buff=this._buff.substring(i-64);return this};SparkMD5.prototype.end=function(raw){var buff=this._buff,length=buff.length,i,tail=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],ret;for(i=0;i<length;i+=1){tail[i>>2]|=buff.charCodeAt(i)<<(i%4<<3)}this._finish(tail,length);ret=hex(this._hash);if(raw){ret=hexToBinaryString(ret)}this.reset();return ret};SparkMD5.prototype.reset=function(){this._buff="";this._length=0;this._hash=[1732584193,-271733879,-1732584194,271733878];return this};SparkMD5.prototype.getState=function(){return{buff:this._buff,length:this._length,hash:this._hash.slice()}};SparkMD5.prototype.setState=function(state){this._buff=state.buff;this._length=state.length;this._hash=state.hash;return this};SparkMD5.prototype.destroy=function(){delete this._hash;delete this._buff;delete this._length};SparkMD5.prototype._finish=function(tail,length){var i=length,tmp,lo,hi;tail[i>>2]|=128<<(i%4<<3);if(i>55){md5cycle(this._hash,tail);for(i=0;i<16;i+=1){tail[i]=0}}tmp=this._length*8;tmp=tmp.toString(16).match(/(.*?)(.{0,8})$/);lo=parseInt(tmp[2],16);hi=parseInt(tmp[1],16)||0;tail[14]=lo;tail[15]=hi;md5cycle(this._hash,tail)};SparkMD5.hash=function(str,raw){return SparkMD5.hashBinary(toUtf8(str),raw)};SparkMD5.hashBinary=function(content,raw){var hash=md51(content),ret=hex(hash);return raw?hexToBinaryString(ret):ret};SparkMD5.ArrayBuffer=function(){this.reset()};SparkMD5.ArrayBuffer.prototype.append=function(arr){var buff=concatenateArrayBuffers(this._buff.buffer,arr,true),length=buff.length,i;this._length+=arr.byteLength;for(i=64;i<=length;i+=64){md5cycle(this._hash,md5blk_array(buff.subarray(i-64,i)))}this._buff=i-64<length?new Uint8Array(buff.buffer.slice(i-64)):new Uint8Array(0);return this};SparkMD5.ArrayBuffer.prototype.end=function(raw){var buff=this._buff,length=buff.length,tail=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],i,ret;for(i=0;i<length;i+=1){tail[i>>2]|=buff[i]<<(i%4<<3)}this._finish(tail,length);ret=hex(this._hash);if(raw){ret=hexToBinaryString(ret)}this.reset();return ret};SparkMD5.ArrayBuffer.prototype.reset=function(){this._buff=new Uint8Array(0);this._length=0;this._hash=[1732584193,-271733879,-1732584194,271733878];return this};SparkMD5.ArrayBuffer.prototype.getState=function(){var state=SparkMD5.prototype.getState.call(this);state.buff=arrayBuffer2Utf8Str(state.buff);return state};SparkMD5.ArrayBuffer.prototype.setState=function(state){state.buff=utf8Str2ArrayBuffer(state.buff,true);return SparkMD5.prototype.setState.call(this,state)};SparkMD5.ArrayBuffer.prototype.destroy=SparkMD5.prototype.destroy;SparkMD5.ArrayBuffer.prototype._finish=SparkMD5.prototype._finish;SparkMD5.ArrayBuffer.hash=function(arr,raw){var hash=md51_array(new Uint8Array(arr)),ret=hex(hash);return raw?hexToBinaryString(ret):ret};return SparkMD5});
 </script></body></html>
