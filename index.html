@@ -1017,6 +1017,53 @@ img.r6{transform:rotate(90deg)}img.r8{transform:rotate(-90deg)}img.r3{transform:
 @media (max-width:1500px){#dcTam{display:none}.dc-q{width:104px}}
 @media (max-width:1380px){.dc-fz button[data-fz="1"],.dc-fz button[data-fz="2"]{display:none}.dcb.go span{max-width:150px;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:760px){.dc-bar>span:not(:first-child):not(.okv):not(.nok){display:none}.dc-bar{white-space:normal;flex-wrap:wrap;gap:6px 10px;padding-bottom:84px}.dcv-tira button{width:64px;height:44px}.dcv-top{flex-wrap:wrap}#main.dcw{padding:6px}.dc-body{grid-template-columns:1fr}.dc-l,.dc-r{display:none}.dc-top{gap:5px}.dc-fz,.dc-fc,#dcTam,.dc-sel,#dcCsv{display:none}.dc-q{flex:1;width:auto}.dcg{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;padding:8px}.dcv-inf{display:none}#dcV.inf .dcv-ar.r{right:10px}}
+/* ----- painel do backup ----- */
+.dcseg.vis button{font-weight:600}.dcseg.vis button.vivo:not(.on){color:#ffd27a}.dcseg.vis button.vivo small{animation:dcpisca 1.2s infinite}@keyframes dcpisca{50%{opacity:.35}}
+.bkp{max-width:1100px;margin:0 auto;padding:16px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.bkp-hero{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.bkp-cd{flex:1 1 340px;display:flex;gap:14px;align-items:center;background:var(--p1);border-radius:14px;padding:14px 16px}
+.bkp-ic{width:52px;height:52px;border-radius:12px;background:#3e63dd22;display:grid;place-items:center;flex:none}.bkp-ic svg{width:28px;height:28px;stroke:#8ea4ff}
+.bkp-cd small,.bkp-dest>small,.bkp-now>small,.bkp-hi>small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--mu);font-weight:700;margin-bottom:3px}
+.bkp-cd b{display:block;font-size:22px;line-height:1.15;word-break:break-all}.bkp-cd span{color:var(--mu);font-size:12.5px}
+.bkp-st{flex:1 1 320px;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:3px;background:#5b606833;border:2px solid #5b6068}
+.bkp-st b{font-size:17px;letter-spacing:.02em}.bkp-st span{font-size:13px;opacity:.85}
+.bkp.e-go .bkp-st{background:#f5a52422;border-color:#f5a524;color:#ffd27a;animation:dcbor 1.6s infinite}@keyframes dcbor{50%{box-shadow:0 0 0 6px #f5a52422}}
+.bkp.e-ok .bkp-st{background:#30a46c26;border-color:#30a46c;color:#7ee2ad}.bkp.e-er .bkp-st,.bkp.e-no .bkp-st{background:#e5484d1f;border-color:#e5484d;color:#ff9a9d}.bkp.e-so .bkp-st{color:var(--tx)}
+.bkp-load{background:var(--p1);border-radius:16px;padding:18px 20px}
+.bkp-pct{display:flex;align-items:center;gap:18px;margin-bottom:14px}.bkp-pct>b{font-size:64px;line-height:.9;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#a9bbff);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:150px}
+.bkp-pct>b small{font-size:30px}.bkp.e-ok .bkp-pct>b{background:linear-gradient(180deg,#fff,#7ee2ad);-webkit-background-clip:text;background-clip:text}
+.bkp-pct strong{font-size:22px}.bkp-pct div{font-size:15px;color:var(--tx)}.bkp-pct div small{display:block;color:var(--mu);font-size:13px;margin-top:3px}
+.bkp-bar{position:relative;height:26px;border-radius:13px;background:#141517;overflow:hidden;box-shadow:inset 0 2px 6px #0008}
+.bkp-bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:13px;background:linear-gradient(90deg,#3e63dd,#5b8cff 60%,#8ea4ff);transition:width .6s cubic-bezier(.3,.9,.3,1);box-shadow:0 0 18px #5b8cffaa}
+.bkp.e-ok .bkp-bar>i{background:linear-gradient(90deg,#1f8a57,#30a46c,#5fd39a);box-shadow:0 0 18px #30a46c99}
+.bkp-bar.vivo>i:after{content:"";position:absolute;inset:0;border-radius:13px;background:repeating-linear-gradient(-45deg,#ffffff2e 0 12px,transparent 12px 24px);background-size:34px 34px;animation:dclist .8s linear infinite}@keyframes dclist{to{background-position:34px 0}}
+.bkp-bar em{position:absolute;top:5px;bottom:5px;width:2px;background:#ffffff22;border-radius:1px}.bkp-bar em.on{background:#ffffff66}
+.bkp-ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bkp-ch span{border:0;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:20px;background:var(--p2)}
+.bkp-ch .ok{color:#7ee2ad}.bkp-ch .go{color:#a9bbff}.bkp-ch .fi{color:#cfd3d8}.bkp-ch .er{color:#ff9a9d;background:#e5484d22}.bkp-ch .no{color:#ffd27a}
+.bkp-ac{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.bkp-ac .dcb{height:36px;padding:0 16px}
+.bkp-dest{background:var(--p1);border-radius:14px;padding:14px 16px}
+.bkp-path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13.5px;margin:4px 0 12px}.bkp-path span{background:var(--p2);padding:4px 9px;border-radius:6px}.bkp-path span.fo{background:#3e63dd33;color:#cdd7ff;font-weight:600}.bkp-path i{font-style:normal;color:var(--mu)}
+.bkp-path.vz{color:var(--mu)}.bkp-dest p{margin:0;color:var(--mu);font-size:12.5px}
+.bkp-lk{display:flex;gap:8px;flex-wrap:wrap}.bkp-lk a{text-decoration:none;height:38px;padding:0 15px;font-size:13.5px}
+.bkp-now{background:#3e63dd1a;border:1px solid #3e63dd55;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.bkn{display:flex;gap:12px;align-items:center}.bkn img,.bkn>span{width:84px;height:48px;border-radius:6px;object-fit:cover;background:#141517;display:grid;place-items:center;flex:none;color:#5b6068}
+.bkn>div{flex:1;min-width:0}.bkn b{display:block;font-size:14px}.bkn small{color:var(--mu);font-size:12px}.bkn>strong{font-size:22px;font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.bkn-b{height:8px;border-radius:4px;background:#141517;margin-top:6px;overflow:hidden}.bkn-b i{display:block;height:100%;background:linear-gradient(90deg,#3e63dd,#8ea4ff);transition:width .5s}
+.bkp-ls{background:var(--p1);border-radius:14px;overflow:hidden}
+.bkl{display:grid;grid-template-columns:70px 1fr 90px 140px 1fr;gap:12px;align-items:center;padding:7px 14px;border-top:1px solid #2f3237;font-size:13px}
+.bkl.h{border-top:0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:700;padding:9px 14px}
+.bkl-t img,.bkl-t i{width:64px;height:36px;border-radius:4px;object-fit:cover;display:grid;place-items:center;background:#141517;font-style:normal;color:#5b6068}
+.bkl-n b{display:block}.bkl-n small{color:var(--mu);font-size:11.5px}.bkl-p{color:var(--mu);font-size:12px}.bkl-p a{color:#8ea4ff;margin-left:6px;font-weight:600}
+.bkl.r-ok{background:#30a46c0d}.bkl.r-enviando,.bkl.r-conferindo{background:#3e63dd14}.bkl.r-erro{background:#e5484d14}
+.bp{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:104px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:700;overflow:hidden}
+.bp.ok{background:#30a46c;color:#fff}.bp.fi{background:var(--p2);color:#cfd3d8}.bp.er{background:#e5484d;color:#fff}.bp.no{background:#f5a52433;color:#ffd27a}
+.bp.go{background:#141517;color:#fff}.bp.go i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3e63dd,#5b8cff);transition:width .5s}.bp.go b{position:relative}.bp.cf{background:#3e63dd;animation:dcpisca 1.2s infinite}
+.bkp-fo{background:#f5a5241a;border:1px solid #f5a52455;color:#ffd27a;border-radius:12px;padding:11px 14px;font-size:13px}
+.bkp-hi{display:flex;flex-direction:column;gap:6px}.bkp-hi a{background-color:var(--p1)!important;display:block;background:var(--p1);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--tx);border-left:3px solid #30a46c}.bkp-hi a.erro,.bkp-hi a.incompleto,.bkp-hi a.enviando{border-left-color:#e5484d}
+.bkp-hi b{display:block;font-size:13px}.bkp-hi span{font-size:12px;color:var(--mu)}
+@media (max-width:760px){.bkl{grid-template-columns:56px 1fr 110px}.bkl>span:nth-child(3),.bkl>span:nth-child(5){display:none}.bkp-pct>b{font-size:46px;min-width:100px}}
+.dc.bk .dc-body{grid-template-columns:232px 1fr}.dc.bk .dc-r,.dc.bk #dcTipo,.dc.bk .dc-fz,.dc.bk .dc-fc,.dc.bk #dcSug,.dc.bk #dcQ,.dc.bk #dcOrd,.dc.bk #dcTam,.dc.bk .dcbar-k{display:none}
+.dc a.dcb{text-decoration:none;color:var(--tx)}.dc a.dcb.pri,.dc a.dcb.go{color:#fff}.dc .bkl-p a{color:#8ea4ff}
 
 </style></head><body>
 
@@ -2075,7 +2122,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-15e";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-15f";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -3932,7 +3979,7 @@ function ag(k,st,msg){const a=DC.ag[k];if(!a)return;a.st=st;if(msg&&msg!==a.msg)
 const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 const X_VID=/^(mp4|mov|mxf|mts|m2ts|avi|insv|braw|r3d|crm)$/i,X_RAW=/^(arw|cr2|cr3|nef|nrw|raf|dng|orf|rw2|pef|srw|3fr|iiq)$/i,X_FOT=/^(jpe?g|heic|hif|heif|png|tiff?)$/i,X_AUD=/^(wav|mp3|m4a|aac|aif|aiff|flac)$/i;
 const dcExt=n=>(String(n).split(".").pop()||"").toLowerCase(),dcBase=n=>String(n).replace(/\.[^.]+$/,"");
-const gb=b=>b>=1e9?(b/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})+" GB":b>=1e6?(b/1e6).toLocaleString("pt-BR",{maximumFractionDigits:0})+" MB":Math.max(1,Math.round(b/1e3))+" KB";
+const gb=b=>!b?"0 MB":b>=1e9?(b/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})+" GB":b>=1e6?(b/1e6).toLocaleString("pt-BR",{maximumFractionDigits:0})+" MB":Math.max(1,Math.round(b/1e3))+" KB";
 const dur=s=>{if(!(s>0))return"";s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}h${String(m).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 
@@ -4128,32 +4175,32 @@ function dcSupCheca(){const V=DC.it.filter(o=>o.tipo!="foto");if(!V.length){ag("
 /* ---------- o backup ---------- */
 async function dcBackup(dest){if(DC.busy)return;const L=DC.it.filter(o=>o.tipo!="foto"&&!(o.up&&o.up.st=="ok"));if(!L.length)return toast("Tudo já está no Drive");
  DC.busy=true;DC.bk={ini:Date.now(),tot:L.reduce((s,o)=>s+o.b,0),feito:0,vel:0,amostras:[],n:L.length,ok:0,erro:0,dest};dcWake(true);dcPintar();
- let reg=dcReg(),sess={id:Date.now(),em:Date.now(),quem:eu,cliente:dest.cliente,trab:dest.trab,data:dest.data,cam:"",pasta:"",link:"",it:[],st:"enviando"};reg.bk=reg.bk||[];reg.bk.unshift(sess);
+ let reg=dcReg(),sess={id:Date.now(),em:Date.now(),quem:eu,cartao:DC.nome,cliente:dest.cliente,trab:dest.trab,data:dest.data,cam:"",pasta:"",link:"",subs:{},it:[],st:"enviando"};DC.sess=sess;DC.vista="backup";L.forEach(o=>{if(!o.up||o.up.st!="ok")o.up={st:"fila",pct:0}});reg.bk=reg.bk||[];reg.bk.unshift(sess);
  try{ag("ges","trabalhando","Montando as pastas no LOG…");const {ano,mes}=await dvMes(dest.data);const cli=await dvPasta(mes.id,dest.cliente,true);const dd=dest.data.split("-"),tn=`${dd[2]}-${dd[1]} ${dest.trab}`.trim();const tb=await dvPasta(cli.id,tn);const br=await dvPasta(tb.id,"BRUTO");
-  sess.caminho=[CFG.drive.raiz,ano.name,mes.name,cli.name,tb.name,"BRUTO"];sess.pasta=br.id;sess.link=dvLink(tb.id);ag("ges","ok",`Pasta pronta: ${sess.caminho.slice(1).join(" › ")}`);
-  const sub={},existe={};const alvo=async o=>{const cam=CFG.drive.cam!==false?(camId(o)||(o.tipo=="audio"?"ÁUDIO":"OUTRA CÂMERA")):"";if(!cam)return br.id;if(!sub[cam])sub[cam]=dvPasta(br.id,cam.toUpperCase());return(await sub[cam]).id};
+  sess.caminho=[CFG.drive.raiz,ano.name,mes.name,cli.name,tb.name,"BRUTO"];sess.pasta=br.id;sess.link=dvLink(tb.id);sess.linkB=dvLink(br.id);dcPainelUpd(true);ag("ges","ok",`Pasta pronta: ${sess.caminho.slice(1).join(" › ")}`);
+  const sub={},existe={};const alvo=async o=>{const cam=CFG.drive.cam!==false?(camId(o)||(o.tipo=="audio"?"ÁUDIO":"OUTRA CÂMERA")):"";if(!cam)return br.id;if(!sub[cam])sub[cam]=dvPasta(br.id,cam.toUpperCase()).then(p=>{sess.subs[p.name]=p.id;dcPainelUpd(true);return p});const p=await sub[cam];o._pn=p.name;return p.id};
   const lista=async pid=>existe[pid]||(existe[pid]=dvFilhos(pid).then(a=>{const m={};a.forEach(x=>m[x.name]=x);return m}));
   let i=0;const fila=L.slice();
-  const trabalha=async()=>{while(fila.length&&DC.busy){const o=fila.shift();i++;const pid=await alvo(o);const ex=await lista(pid);o.up={st:"enviando",pct:0,feito:0};dcTileUpd(o);
+  const trabalha=async()=>{while(fila.length&&DC.busy){const o=fila.shift();i++;const pid=await alvo(o);const ex=await lista(pid);o.up={st:"enviando",pct:0,feito:0,pid,pn:o._pn||"BRUTO",ini:Date.now()};DC.atual=o;dcTileUpd(o);dcPainelUpd(true);
    const arqs=[o.main,...(o.xml?[o.xml]:[])],tot=arqs.reduce((s,r)=>s+r.f.size,0);let base=0,okAll=true,res0=null;
    for(const r of arqs){let nome=r.n;const j=ex[nome];
-    if(j&&+j.size==r.f.size&&j.md5Checksum){ag("sup","trabalhando",`${nome} já está no Drive — conferindo se é idêntico…`);const md=await md5Arquivo(r.f);if(md==j.md5Checksum){if(r===o.main)res0={id:j.id,md5:md,md5d:md};base+=r.f.size;DC.bk.feito+=r.f.size;continue}nome=dcBase(nome)+"_2."+dcExt(nome)}
+    if(j&&+j.size==r.f.size&&j.md5Checksum){ag("sup","trabalhando",`${nome} já está no Drive — conferindo se é idêntico…`);o.up.st="conferindo";dcPainelUpd(true);const md=await md5Arquivo(r.f);if(md==j.md5Checksum){if(r===o.main)res0={id:j.id,md5:md,md5d:md};base+=r.f.size;DC.bk.feito+=r.f.size;continue}nome=dcBase(nome)+"_2."+dcExt(nome)}
     else if(j)nome=dcBase(nome)+"_2."+dcExt(nome);
     ag("col","trabalhando",`Subindo ${nome} · ${Math.min(i,L.length)} de ${L.length}`);let ult=0;
-    try{const res=await upArquivo(r,pid,nome,b=>{const d=b-ult;ult=b;DC.bk.feito+=d;dcVel(d);o.up.feito=base+b;o.up.pct=Math.round((base+b)/tot*100);dcBarDraw();dcTileUpd(o,true)});
+    try{const res=await upArquivo(r,pid,nome,b=>{const d=b-ult;ult=b;DC.bk.feito+=d;dcVel(d);o.up.feito=base+b;o.up.pct=Math.round((base+b)/tot*100);dcBarDraw();dcTileUpd(o,true);dcPainelUpd()});
      const d=r.f.size-ult;if(d>0)DC.bk.feito+=d;base+=r.f.size;
      if(res.md5!==res.md5d||res.size!==r.f.size){okAll=false;o._tent=(o._tent||0)+1;o.up.erro=`${nome}: arquivo no Drive diferente do cartão (MD5)`;if(o._tent<3){ag("sup","alerta",`⚠ ${nome} chegou diferente no Drive. Vou mandar de novo.`);fila.push(o);o.up.st="fila"}else{o.up.st="erro";ag("sup","alerta",`⚠ ${nome} chegou diferente no Drive 3 vezes. NÃO formate: confira esse arquivo.`)}break}
      if(r===o.main)res0=res}catch(e){okAll=false;o.up.st="erro";o.up.erro=String(e.message||e);ag("col","alerta",o.up.erro);break}}
-   if(okAll&&res0){o.up={st:"ok",pct:100,did:res0.id,md5:res0.md5};DC.bk.ok++;sess.it.push({k:o.k,n:o.n,b:o.b,did:res0.id,md5:res0.md5,st:"ok"});ag("sup","trabalhando",`Conferido idêntico (MD5): ${DC.bk.ok} de ${L.length}`)}
+   if(okAll&&res0){o.up={st:"ok",pct:100,did:res0.id,md5:res0.md5,pid,pn:o._pn||"BRUTO",fim:Date.now()};DC.bk.ok++;sess.it.push({k:o.k,n:o.n,b:o.b,did:res0.id,md5:res0.md5,st:"ok",pn:o._pn||"BRUTO"});ag("sup","trabalhando",`Conferido idêntico (MD5): ${DC.bk.ok} de ${L.length}`)}
    else if(o.up.st=="erro"){DC.bk.erro++;sess.it.push({k:o.k,n:o.n,b:o.b,st:"erro",er:o.up.erro})}
-   dcTileUpd(o);dcBarDraw();try{sync()}catch(e){}}};
+   dcTileUpd(o);dcBarDraw();dcPainelUpd(true);try{sync()}catch(e){}}};
   await Promise.all([trabalha(),trabalha()]);
   sess.cam=Object.keys(DC.cams||{}).join(" + ");sess.st=DC.bk.erro?"incompleto":"ok";sess.fim=Date.now();
   const okT=L.filter(o=>o.up&&o.up.st=="ok").length;
   if(okT==L.length){ag("sup","ok",`✓ ${okT} de ${okT} conferidos no Drive, byte a byte (MD5). Pode formatar depois de importar as fotos.`);ag("col","ok",`Backup completo · ${gb(DC.bk.tot)} em ${dur((Date.now()-DC.bk.ini)/1000)}`);dcCardQuadro(sess);dcPronto(sess)}
   else{ag("sup","alerta",`${L.length-okT} arquivo(s) ainda sem backup. NÃO formate. Clique em Retomar backup.`);try{bip()}catch(e){}notif("⚠ Backup incompleto",`${L.length-okT} arquivo(s) ainda não subiram. Não formate o cartão.`,"decupagem")}
  }catch(e){sess.st="erro";sess.er=String(e.message||e);ag("ges","alerta",sess.er);ag("sup","alerta","Backup parou antes de terminar. NÃO formate. "+sess.er);notif("⚠ Backup parou",sess.er,"decupagem");L.forEach(o=>{if(o.up&&o.up.st!="ok")o.up.st="erro"})}
- finally{DC.busy=false;dcWake(false);try{sync()}catch(e){}dcPintar()}}
+ finally{DC.busy=false;DC.atual=null;dcWake(false);try{sync()}catch(e){}dcPintar()}}
 function dcVel(d){const b=DC.bk;if(!b)return;const t=Date.now();b.amostras.push([t,d]);while(b.amostras.length&&t-b.amostras[0][0]>20000)b.amostras.shift();const s=b.amostras.reduce((a,x)=>a+x[1],0),dt=(t-(b.amostras[0]?b.amostras[0][0]:t))/1000;if(dt>2)b.vel=s/dt}
 function dcCardQuadro(sess){const r=DC.ana||dcAnalista();const cli=Object.keys(CL).find(k=>nrmP(k)==nrmP(sess.cliente))||sess.cliente;const F=DC.it.filter(o=>o.tipo=="foto"),est=F.filter(o=>o.nota>0&&!o.rej).length;
  const t={id:Date.now(),n:`DECUPAR / EDITAR · ${sess.cliente} · ${sess.trab}`.toUpperCase(),s:"entrada",r:[],c:CL[cli]?cli:"",p:"normal",d:"",drive:sess.link,cm:[],tg:["Edição"],fl:[],by:eu||"Equipe",
@@ -4366,6 +4413,52 @@ function dcPronto(sess){try{bip()}catch(e){}notif("✓ Backup conferido",`${sess
 function dcAltura(){const r=$("#dcRoot");if(!r)return;const t=r.getBoundingClientRect().top+scrollY;r.style.height=Math.max(520,innerHeight-t-(innerWidth<760?70:14))+"px"}addEventListener("resize",()=>{if($("#dcRoot"))dcAltura()});
 
 window.__dcf={camNome,fpsNome,resNome,codNome,gamaNome,camId};
+
+/* ===================== DECUPAGEM · painel do backup (claro, animado, com links) ===================== */
+DC.vista=DC.vista||"arquivos";
+const fLink=id=>`https://drive.google.com/file/d/${id}/view`;
+function dcBkEstado(){const V=DC.it.filter(o=>o.tipo!="foto"),ok=V.filter(o=>o.up&&o.up.st=="ok").length,er=V.filter(o=>o.up&&o.up.st=="erro").length;
+ if(!V.length)return{k:"so",t:"SÓ FOTOS NESTE CARTÃO",s:"Nada vai pro Drive. Importe as fotos no Lightroom antes de formatar."};
+ if(DC.busy)return{k:"go",t:"SUBINDO · NÃO FORMATE O CARTÃO",s:"Deixe o computador ligado e esta aba aberta."};
+ if(ok==V.length)return{k:"ok",t:"TUDO CONFERIDO NO DRIVE",s:"Pode formatar depois de importar as fotos no Lightroom."};
+ if(er)return{k:"er",t:"BACKUP INCOMPLETO · NÃO FORMATE",s:`${V.length-ok} arquivo(s) ainda não estão no Drive. Clique em Retomar.`};
+ return{k:"no",t:"SEM BACKUP · NÃO FORMATE",s:`${V.length-ok} arquivo(s) só existem no cartão.`}}
+function dcPainel(){const el=$("#dcC");if(!el)return;const V=DC.it.filter(o=>o.tipo!="foto").sort((a,b)=>a.n.localeCompare(b.n)),F=DC.it.filter(o=>o.tipo=="foto"),E=dcBkEstado(),S=DC.sess;
+ const st=o=>o.up?o.up.st:"novo",c={ok:0,enviando:0,conferindo:0,fila:0,erro:0,novo:0};V.forEach(o=>c[st(o)]=(c[st(o)]||0)+1);
+ const bT=V.reduce((s,o)=>s+o.b,0),bF=V.reduce((s,o)=>s+(st(o)=="ok"?o.b:["enviando","conferindo"].includes(st(o))&&o.up.feito?Math.min(o.b,o.up.feito):0),0),pc=bT?Math.min(100,bF/bT*100):0;
+ const vel=DC.busy&&DC.bk&&DC.bk.vel?DC.bk.vel:0,rest=vel?(bT-bF)/vel:0;
+ const hist=[];DEC.forEach(r=>(r.bk||[]).forEach(b=>{if(r.sig==DC.sig)hist.push(b)}));hist.sort((a,b)=>b.em-a.em);
+ const ref=S||hist[0]||null,cam=Object.keys(DC.cams||{}).join(" + ")||"câmera não identificada",dias=(DC.dias||[]).slice(0,2).map(d=>d.split("-").reverse().slice(0,2).join("/")).join(", ");
+ const pasta=ref&&ref.caminho?ref.caminho:null,subs=S&&S.subs?Object.entries(S.subs):[];
+ const agora=V.filter(o=>["enviando","conferindo"].includes(st(o)));
+ const pill=o=>{const s=st(o),u=o.up||{};return s=="ok"?`<span class="bp ok">✓ No Drive</span>`:s=="enviando"?`<span class="bp go"><i style="width:${u.pct||0}%"></i><b>${u.pct||0}%</b></span>`:s=="conferindo"?`<span class="bp go cf">Conferindo…</span>`:s=="fila"?`<span class="bp fi">Na fila</span>`:s=="erro"?`<span class="bp er" title="${esc(u.erro||"")}">${/pausad/i.test(u.erro||"")?"❚❚ Pausado":"⚠ Falhou"}</span>`:`<span class="bp no">Só no cartão</span>`};
+ el.innerHTML=`<div class="bkp e-${E.k}">
+ <div class="bkp-hero"><div class="bkp-cd"><span class="bkp-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v4M12 3v4M15 3v4"/></svg></span><div><small>CARTÃO</small><b>${esc(DC.nome||"Cartão")}</b><span>${esc(cam)}${dias?` · gravado em ${dias}`:""} · ${V.length} vídeo(s)/áudio(s) · ${F.length} foto(s)</span></div></div>
+  <div class="bkp-st"><b>${E.t}</b><span>${E.s}</span></div></div>
+ ${V.length?`<div class="bkp-load"><div class="bkp-pct"><b id="bkPct">${pc.toFixed(0)}<small>%</small></b><div><strong><span id="bkOk">${c.ok}</span> de ${V.length}</strong> arquivos conferidos no Drive<small>${gb(bF)} de ${gb(bT)}${vel?` · ${(vel/1e6).toFixed(1).replace(".",",")} MB/s · faltam ${dur(rest)||"menos de 1 min"}`:DC.busy?" · medindo a velocidade…":""}</small></div></div>
+  <div class="bkp-bar${DC.busy?" vivo":""}"><i style="width:${pc.toFixed(2)}%"></i>${[25,50,75].map(x=>`<em style="left:${x}%" class="${pc>=x?"on":""}"></em>`).join("")}</div>
+  <div class="bkp-ch"><span class="ok">✓ ${c.ok} conferidos</span><span class="go">↑ ${c.enviando+c.conferindo} subindo</span><span class="fi">⏳ ${c.fila} na fila</span>${c.erro?`<span class="er">⚠ ${c.erro} com problema</span>`:""}${c.novo?`<span class="no">☁ ${c.novo} só no cartão</span>`:""}</div>
+  <div class="bkp-ac">${DC.busy?`<button class="dcb" data-bkx="pausa">❚❚ Pausar</button>`:c.ok<V.length?`<button class="dcb go" data-bkx="ir">${c.erro||c.fila?"↻ Retomar backup":"☁ Começar backup"}</button>`:""}<button class="dcb" data-vs="arquivos">Ver as miniaturas</button></div></div>`:""}
+ <div class="bkp-dest"><small>${pasta?(DC.busy?"ESTÁ SUBINDO PARA":"ESTÁ NO DRIVE EM"):"VAI PARA (SUGESTÃO)"}</small>
+  ${pasta?`<div class="bkp-path">${pasta.map((p,i)=>`<span class="${i>=3?"fo":""}">${esc(p)}</span>`).join("<i>›</i>")}</div>
+  <div class="bkp-lk"><a class="dcb pri" href="${ref.link}" target="_blank" rel="noopener">📂 Abrir a pasta no Drive</a>${ref.linkB?`<a class="dcb" href="${ref.linkB}" target="_blank" rel="noopener">BRUTO</a>`:""}${subs.map(([n,id])=>`<a class="dcb" href="${dvLink(id)}" target="_blank" rel="noopener">🎥 ${esc(n)}</a>`).join("")}</div>`
+  :(()=>{const sg=DC.sugs&&DC.sugs[0],d=(DC.dias&&DC.dias[0])||iso(new Date()),dd=d.split("-");return sg?`<div class="bkp-path">${[CFG.drive.raiz,dd[0],dd[1].padStart(3,"0")+". "+MESES_DC[+dd[1]-1],(sg.c||"cliente").toUpperCase(),dd[2]+"-"+dd[1]+" "+sg.t,"BRUTO"].map((p,i)=>`<span class="${i>=3?"fo":""}">${esc(p)}</span>`).join("<i>›</i>")}</div><p>Sugestão da Identificação (achou no ${sg.de} desse dia). Você confirma ou troca quando clicar em Começar backup.</p>`:`<div class="bkp-path vz">${esc(CFG.drive.raiz)} <i>›</i> ano <i>›</i> mês <i>›</i> cliente <i>›</i> data + trabalho <i>›</i> BRUTO <i>›</i> câmera</div><p>Você escolhe o cliente e o trabalho quando clicar em Começar backup.</p>`})()}</div>
+ ${agora.length?`<div class="bkp-now"><small>SUBINDO AGORA</small>${agora.map(o=>`<div class="bkn">${o.th?`<img src="${o.th}" alt="">`:`<span>▶</span>`}<div><b>${esc(o.n)}</b><small>${gb(o.b)}${o.m.dur?` · ${dur(o.m.dur)}`:""} → ${esc(o.up.pn||"BRUTO")}</small><div class="bkn-b"><i style="width:${o.up.pct||0}%"></i></div></div><strong>${o.up.st=="conferindo"?"conferindo":(o.up.pct||0)+"%"}</strong></div>`).join("")}</div>`:""}
+ ${V.length?`<div class="bkp-ls"><div class="bkl h"><span></span><span>Arquivo</span><span>Tamanho</span><span>Situação</span><span>Pasta no Drive</span></div>${V.map(o=>{const u=o.up||{},lk=u.did?fLink(u.did):u.link||"";return `<div class="bkl r-${st(o)}"><span class="bkl-t">${o.th?`<img src="${o.th}" alt="">`:`<i>${o.tipo=="audio"?"♪":"▶"}</i>`}</span><span class="bkl-n"><b>${esc(o.n)}</b><small>${o.xml?"+ XML da câmera · ":""}${o.m.dur?dur(o.m.dur):""}</small></span><span>${gb(o.b)}</span><span>${pill(o)}</span><span class="bkl-p">${st(o)=="ok"?`${esc(u.pn||"BRUTO")}${lk?` <a href="${lk}" target="_blank" rel="noopener">abrir ↗</a>`:""}`:u.pn?esc(u.pn):"—"}</span></div>`}).join("")}</div>`:""}
+ ${F.length?`<div class="bkp-fo">📷 <b>${F.length} foto(s)</b> ficam só no cartão (não sobem pro Drive). ${F.filter(o=>o.nota&&!o.rej).length} com estrela. Importe no Lightroom antes de formatar.</div>`:""}
+ ${hist.length>1||(hist.length&&!S)?`<div class="bkp-hi"><small>BACKUPS DESTE CARTÃO</small>${hist.map(b=>`<a ${b.link?`href="${b.link}" target="_blank" rel="noopener"`:""} class="${b.st}"><b>${esc(b.cliente||"")} · ${esc(b.trab||"")}</b><span>${b.st=="ok"?"✓ conferido":b.st=="enviando"?"parou no meio":"⚠ incompleto"} · ${(b.it||[]).filter(x=>x.st=="ok").length} arquivo(s) · ${esc(b.quem||"")} · ${new Date(b.em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</span></a>`).join("")}</div>`:""}
+ </div>`}
+let dcPT=0,dcPQ=null;
+function dcPainelUpd(forte){if(DC.vista!="backup"||!$("#dcC")||DC.v)return;const t=Date.now();if(!forte&&t-dcPT<450){if(!dcPQ)dcPQ=setTimeout(()=>{dcPQ=null;dcPainelUpd(true)},460);return}dcPT=t;try{dcPainel();dcTopDraw()}catch(e){}}
+{const _g=dcGrid;dcGrid=function(){if(DC.vista=="backup"&&DC.it.length)return dcPainel();return _g()}}
+{const _t=dcTopDraw;dcTopDraw=function(){_t();const tp=$(".dc-top");if(!tp)return;let v=$("#dcVis");if(!v){v=document.createElement("div");v.id="dcVis";v.className="dcseg vis";$("#dcBk").after(v)}const V=DC.it.filter(o=>o.tipo!="foto"),ok=V.filter(o=>o.up&&o.up.st=="ok").length;
+ $("#dcRoot").classList.toggle("bk",DC.vista=="backup"&&DC.it.length>0);v.innerHTML=`<button data-vs="arquivos" class="${DC.vista!="backup"?"on":""}">▦ Arquivos</button><button data-vs="backup" class="${DC.vista=="backup"?"on":""}${DC.busy?" vivo":""}">☁ Backup <small>${V.length?`${ok}/${V.length}`:"—"}</small></button>`}}
+{const _s=dcSupCheca;dcSupCheca=function(){_s();DC.it.forEach(o=>{if(o.up&&o.up.ja){const j=dcJaTem(o);if(j){o.up.link=j.b.link;o.up.pn=j.pn||"BRUTO";o.up.did=j.did}}})}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vs],[data-bkx]");if(!b||!$("#dcRoot"))return;if(b.dataset.vs){DC.vista=b.dataset.vs;dcPintar();const c=$("#dcC");if(c)c.scrollTop=0;return}
+ if(b.dataset.bkx=="pausa")return dcPausa();if(b.dataset.bkx=="ir")return dcBkM()});
+{const _m=dcBkM;dcBkM=async function(){await _m();const c=dcReg(),u=c&&(c.bk||[]).find(b=>b.st!="ok");if(u&&$("#dcCli")&&$("#dcTr")){$("#dcCli").value=u.cliente||"";$("#dcTr").value=u.trab||"";if(u.data)$("#dcDt").value=u.data;$("#dcCli").dispatchEvent(new Event("input"))}}}
+{const _b=dcBackup;dcBackup=async function(d){DC.vista="backup";setTimeout(()=>{const c=$("#dcC");if(c)c.scrollTop=0},50);const r=await _b(d);DC.vista="backup";dcPintar();return r}}
+{const _c=dcCarregar;dcCarregar=async function(h,l){await _c(h,l);if(DC.it.some(o=>o.tipo!="foto")){DC.vista="backup";dcPintar();const c=$("#dcC");if(c)c.scrollTop=0}}}
 
 if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
