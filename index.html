@@ -2127,7 +2127,7 @@ async function sync(){if(!pronto||TOKC||salvando)return;salvando=true;try{const 
 if(up.length){const {error}=await sb.from("itens").upsert(up.map(([k,v])=>({id:k,tipo:v.tipo,dados:v.dados,atualizado:new Date().toISOString()})));if(error)toast("Não salvou: "+error.message);else up.forEach(([k,,j])=>snap[k]=j)}
 if(del.length){const {error}=await sb.from("itens").delete().in("id",del);if(!error)del.forEach(k=>delete snap[k])}}finally{salvando=false}}
 setInterval(sync,1000);
-const APPV="2026-12-16c";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
+const APPV="2026-12-16d";const checaV=async()=>{try{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV&&!COL){const oc=$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(oc)return;toast("Nova versão do app — atualizando…");setTimeout(()=>(()=>{const q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString()+location.hash)})(),1200)}}catch(e){}};setInterval(checaV,60000);addEventListener("focus",checaV);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checaV()});setTimeout(checaV,5000);
 function ordenar(){T.sort((a,b)=>b.id-a.id);POSTS.sort((a,b)=>b.id-a.id);PEDIDOS.sort((a,b)=>b.id-a.id)}
 function aplicarRow(r,del){const d=r.dados;if(r.tipo=="cfg"){if(!del&&CFG[d.id]){const o=CFG[d.id];for(const k in o)delete o[k];Object.assign(o,d.v)}}else if(COLS[r.tipo]){const a=COLS[r.tipo](),i=a.findIndex(x=>r.tipo+":"+x.id==r.id);if(del){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)}if(del)delete snap[r.id];else snap[r.id]=JSON.stringify(d)}
 let pend=false;function rerender(){const ocupado=ARR||(view=="quadro"&&Date.now()-QT<4000)||Date.now()-UI_T<2500||$("#md").classList.contains("on")||$("#dr").classList.contains("on")||(document.activeElement&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName));if(ocupado){pend=true;return}pend=false;if(mode=="equipe"&&view=="painel")return;go()}
@@ -4679,6 +4679,71 @@ function csEscolher(c,t){const M=csModelos();modal(`<div class="mh"><h2>Mandar m
  $("#csEw").addEventListener("click",()=>{const m=M.find(x=>x.t==$("#csEm").value)||{};csRegistrar({c:$("#csEc").value,tipo:"envio",modelo:m.t||"Mensagem livre",cat:m.cat||"",txt:$("#csEx").value});setTimeout(()=>{fecharM();if(view=="sucesso")Sucesso()},300)})}
 ET.splice(Math.max(0,ET.findIndex(e=>e[0]=="clientes")+1),0,["sucesso","Sucesso"]);
 {const _goCs=go;go=function(){if(mode=="equipe"&&view=="sucesso"&&!TOKC){const _sc=guardarScroll();document.body.classList.remove("finmode","tvmode");tabs();try{bnav()}catch(e){}clearInterval(tick);return Sucesso()}return _goCs.apply(this,arguments)}}
+
+/* ===================== Piloto do Cliente Teste + áudio e arquivos em todos os pedidos ===================== */
+(function(){const css=`.pd-anx{display:flex;flex-direction:column;gap:8px;border:1px dashed rgba(127,127,127,.35);border-radius:14px;padding:12px;margin:6px 0 12px}.pd-anx b{font-size:14px}.pd-anx small{opacity:.7}
+.pd-anxb{display:flex;gap:8px;flex-wrap:wrap}.pd-anxb button,.pd-anxb label{border:1px solid rgba(127,127,127,.3);background:transparent;border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pd-anxb .rec{background:#e5484d;color:#fff;border-color:#e5484d;animation:pdp 1.2s infinite}@keyframes pdp{50%{opacity:.7}}
+.pd-al{display:flex;align-items:center;gap:8px}.pd-al audio{flex:1;height:36px;max-width:100%}.pd-al button{border:0;background:transparent;font-size:16px;cursor:pointer}
+.pd-ths{display:flex;gap:6px;flex-wrap:wrap}.pd-ths span{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;background:#111}.pd-ths img,.pd-ths video{width:100%;height:100%;object-fit:cover}.pd-ths button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:20px;height:20px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;cursor:pointer}`;try{document.head.insertAdjacentHTML("beforeend",`<style>${css}</style>`)}catch(e){}})();
+
+/* envia áudio, foto ou vídeo do cliente (mesma porta das imagens de referência) */
+async function cxSubirArq(blob,tipo){const tk=TOKC||(CFG.tok||{})[cliente];if(!tk)return{erro:"Sem link do cliente"};try{const r=await fetch(SB_URL+"/functions/v1/"+IG_FN,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"x-acao":"cli_ref","x-tok":tk,"content-type":tipo},body:blob});const j=await r.json();if(j&&j.ok)return{url:j.url};return{erro:(j&&j.erro)||"não enviou"}}catch(e){return{erro:"sem internet"}}}
+const PDR={mr:null,partes:[],ini:0,t:null,stream:null};
+function pdAnxHtml(R){const A=R.audios||[],F=R.arqs||[];
+ return `<div class="pd-anx"><b>🎙 Prefere explicar por áudio? 📎 Tem foto ou vídeo?</b><small>Grave um áudio contando o que precisa e anexe fotos ou vídeos do material. Não precisa de link.</small>
+ ${A.map((a,n)=>`<div class="pd-al"><audio controls src="${a.url}"></audio><small>${a.dur?Math.round(a.dur)+"s":""}</small><button data-adel="${n}" aria-label="Apagar áudio">✕</button></div>`).join("")}
+ ${F.length?`<div class="pd-ths">${F.map((f,n)=>`<span>${/^video/.test(f.type)?`<video src="${f.url}#t=0.3" muted playsinline preload="metadata"></video>`:`<img src="${f.url}" alt="">`}<button data-fdel="${n}">✕</button></span>`).join("")}</div>`:""}
+ <div class="pd-anxb">${PDR.mr?`<button class="rec" id="pdRec">■ Parar gravação <span id="pdRecT">0s</span></button>`:`<button id="pdRec">🎙 Gravar áudio</button>`}<label>📎 Foto ou vídeo<input type="file" accept="image/*,video/*" multiple hidden id="pdArq"></label></div></div>`}
+function pdAnxLigar(R,salva){const rb=$("#pdRec");if(rb)rb.onclick=async()=>{salva();if(PDR.mr){try{PDR.mr.stop()}catch(e){}return}
+  try{PDR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){return toast("Libere o microfone para gravar o áudio")}
+  const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+  PDR.partes=[];PDR.mr=new MediaRecorder(PDR.stream,mime?{mimeType:mime,audioBitsPerSecond:48000}:{});PDR.ini=Date.now();PDR.mr.ondataavailable=e=>{if(e.data&&e.data.size)PDR.partes.push(e.data)};
+  PDR.mr.onstop=async()=>{clearInterval(PDR.t);try{PDR.stream.getTracks().forEach(t=>t.stop())}catch(e){}const dur=(Date.now()-PDR.ini)/1000;const tipo=(PDR.mr.mimeType||mime||"audio/webm").split(";")[0];PDR.mr=null;Cliente();
+   if(dur<1)return toast("Áudio curto demais");toast("Enviando áudio…");const b=new Blob(PDR.partes,{type:tipo});const r=await cxSubirArq(b,tipo);if(!r.url)return toast("Não consegui enviar o áudio: "+r.erro);R.audios=[...(R.audios||[]),{url:r.url,dur,type:tipo}];toast("Áudio anexado ✓");Cliente()};
+  PDR.mr.start(1000);setTimeout(()=>{if(PDR.mr&&Date.now()-PDR.ini>=295e3)PDR.mr.stop()},300e3);Cliente();PDR.t=setInterval(()=>{const e=$("#pdRecT");if(e)e.textContent=Math.round((Date.now()-PDR.ini)/1000)+"s"},500)};
+ const fa=$("#pdArq");if(fa)fa.onchange=async()=>{salva();const fs=[...fa.files];for(const f of fs){if(/^image/.test(f.type)){const u=await cxComprimir(f,1600);if(!u){toast("Não li "+f.name);continue}toast("Enviando foto…");const r=await cxSubirArq(await (await fetch(u)).blob(),"image/jpeg");if(r.url)R.arqs=[...(R.arqs||[]),{url:r.url,type:"image/jpeg",name:f.name}];else toast("Não enviou: "+r.erro)}
+   else if(/^video/.test(f.type)){if(f.size>60*1048576){toast(f.name+": vídeo acima de 60 MB. Mande um trecho menor.");continue}toast("Enviando vídeo… pode levar um pouco");const r=await cxSubirArq(f,f.type);if(r.url)R.arqs=[...(R.arqs||[]),{url:r.url,type:f.type,name:f.name}];else toast("Não enviou o vídeo: "+r.erro)}}Cliente()};
+ document.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>{salva();R.audios.splice(+b.dataset.adel,1);Cliente()});
+ document.querySelectorAll("[data-fdel]").forEach(b=>b.onclick=()=>{salva();R.arqs.splice(+b.dataset.fdel,1);Cliente()})}
+/* injeta o bloco de áudio/arquivos no passo 1 de todos os tipos (menos studio) e leva tudo junto no pedido */
+const _cxPedirA=cxPedir;
+cxPedir=function(){let h=_cxPedirA.apply(this,arguments);const P=CX.ped;if(P.passo==1&&P.tipo!="studio"){h=h.replace('<button class="ca-ok" id="pdNext">',pdAnxHtml(P.r)+'<button class="ca-ok" id="pdNext">')}
+ if(P.passo==3){const R=P.r,n=(R.audios||[]).length,f=(R.arqs||[]).length;if(n||f)h=h.replace('<button class="ca-ok" id="pdSend">',`<div class="pd-anx"><b>Anexos</b><small>${n?n+" áudio"+(n>1?"s":""):""}${n&&f?" · ":""}${f?f+" foto"+(f>1?"s/vídeos":"/vídeo"):""}</small>${(R.audios||[]).map(a=>`<audio controls src="${a.url}"></audio>`).join("")}</div><button class="ca-ok" id="pdSend">`)}return h};
+const _cxLigarPedirA=cxLigarPedir;
+cxLigarPedir=function(m,nome){const P=CX.ped,R=P.r;const salva=()=>m.querySelectorAll("[data-f]").forEach(i=>R[i.dataset.f]=i.value);
+ if(P.passo==1&&((R.audios||[]).length||(R.arqs||[]).length)){const q0=(PED_Q[P.tipo]||[])[0];const inp=q0&&m.querySelector(`[data-f="${q0.k}"]`);if(inp&&!inp.value.trim())inp.value=(R.audios||[]).length?"(explicado no áudio)":"(veja os anexos)"}
+ const sd=$("#pdSend");const anx=[...(R.audios||[]).map((a,n)=>({name:`audio-${n+1}.${/mp4/.test(a.type)?"m4a":"webm"}`,type:a.type||"audio/webm",url:a.url})),...(R.arqs||[]).map(f=>({name:f.name||"arquivo",type:f.type,url:f.url}))];
+ const r=_cxLigarPedirA.apply(this,arguments);
+ if(sd&&anx.length){const orig=sd.onclick;sd.onclick=function(){const antes=PEDIDOS[0];orig.apply(this,arguments);const np=PEDIDOS[0];if(np&&np!==antes){np.anx=[...(np.anx||[]),...anx];if(np.det){delete np.det.audios;delete np.det.arqs}if(anx.some(a=>/^audio/.test(a.type)))np.brief=(np.brief||"")+`\nÁudio do cliente: ${(R.audios||[]).length} anexo(s)`}}}
+ pdAnxLigar(R,salva);return r};
+/* ajuste em algo pronto: sem link, o cliente manda foto/vídeo/áudio */
+try{const q=(PED_Q.ajuste||[]).find(x=>x.k=="peca");if(q)q.l="Qual material? (escolha ou mande a foto/vídeo abaixo)"}catch(e){}
+
+/* ---------- Piloto: conteúdos de exemplo no Cliente Teste (só sócios, pela ponte dos agentes) ---------- */
+const DEMO_C="Cliente Teste";
+function demoCriar(){const img=(id,w,h)=>`https://picsum.photos/id/${id}/${w||1080}/${h||1350}`;const vid="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";const now=new Date(),dia=n=>iso(new Date(now.getTime()+n*864e5));const agora=now.toISOString();
+ const F=(n,ids,t)=>ids.map((id,i)=>({name:`${n}-${i+1}.jpg`,type:"image/jpeg",url:img(id)}));let k=0;const P=(o)=>({id:Date.now()+(k++),c:DEMO_C,e:"",obs:"",link:"",demo:true,env:agora,log:[],...o});
+ const L=[
+  P({f:"Carrossel",t:"5 dicas para aproveitar o fim de ano",cap:"Fim de ano chegando! Separamos 5 dicas para você aproveitar cada momento. Arrasta para o lado 👉",dia:dia(2),fl:F("carrossel",[1015,1016,1018,1019,1025]),st:"com o cliente"}),
+  P({f:"Reels",t:"Bastidores da gravação de dezembro",cap:"Um pouquinho do que rolou nos bastidores 🎬 #bastidores",dia:dia(3),fl:[{name:"reels-bastidores.mp4",type:"video/mp4",url:vid}],st:"com o cliente"}),
+  P({f:"Post",t:"Aviso de horário especial de Natal",cap:"Atenção para o nosso horário especial nesta semana de Natal 🎄",dia:dia(1),fl:F("post",[1039]),st:"com o cliente"}),
+  P({f:"Stories",t:"Sequência: contagem para o evento",cap:"",dia:dia(4),fl:F("stories",[1043,1044,1047]).map(x=>({...x,url:x.url.replace("1080/1350","1080/1920")})),st:"com o cliente"}),
+  P({f:"Post",t:"Depoimento de cliente",cap:"Nada melhor do que ouvir quem viveu a experiência 💬",dia:dia(-6),fl:F("dep",[1050]),st:"publicado",log:[{st:"aprovado",em:dia(-8),por:"Cliente"}]}),
+  P({f:"Carrossel",t:"Antes e depois do projeto",cap:"O antes e depois que mostra o cuidado em cada detalhe ✨",dia:dia(-4),fl:F("antes",[1056,1057,1059]),st:"publicado",log:[{st:"aprovado",em:dia(-6),por:"Cliente"}]}),
+  P({f:"Reels",t:"Tour rápido em 15 segundos",cap:"Vem com a gente nesse tour rapidinho 🏃",dia:dia(-2),fl:[{name:"tour.mp4",type:"video/mp4",url:vid}],st:"aprovado",log:[{st:"aprovado",em:dia(-3),por:"Cliente"}]}),
+  P({f:"Post",t:"Frase da semana",cap:"Uma frase para começar a semana com o pé direito.",dia:dia(-1),fl:F("frase",[1062]),st:"aprovado",log:[{st:"aprovado",em:dia(-2),por:"Cliente"}]}),
+  P({f:"Post",t:"Lançamento da nova coleção",cap:"Chegou! Conheça a nova coleção 🔥",dia:dia(5),fl:F("lanc",[1067]),st:"ajuste",aj:"Trocar a cor do título para o azul da marca e aumentar o logo.",log:[{st:"ajuste",em:agora,por:"Cliente"}]}),
+  P({f:"Post",t:"Promoção de dezembro",cap:"Só até o fim do mês: condições especiais para você 🎁",dia:dia(-9),fl:F("promo",[1069]),st:"publicado",log:[{st:"aprovado",em:dia(-11),por:"Cliente"}]})];
+ POSTS.unshift(...L);
+ const ym=d=>iso(d).slice(0,7),m1=new Date(now.getFullYear(),now.getMonth()-1,15),m2=new Date(now.getFullYear(),now.getMonth()-2,15);
+ const rel=(d,k,prev,top,texto)=>({id:DEMO_C+"|"+ym(d),c:DEMO_C,mes:ym(d),ig:"clienteteste",k,prev,top,texto,em:agora,por:"Piloto",demo:true});
+ RELCLI.push(rel(m2,{seguidores:4310,alcance:29800,visualizacoes:70400,interacoes:2380},{seguidores:4120,alcance:25100,visualizacoes:61200,interacoes:2010},[{legenda:"Promoção de outubro",tipo:"Post",curtidas:412,comentarios:38},{legenda:"Bastidores do studio",tipo:"Reels",curtidas:388,comentarios:22}],"## O que funcionou\n- Os Reels de bastidores puxaram o alcance\n- Carrosséis com dicas tiveram mais salvamentos\n## Para o próximo mês\n- Manter 2 Reels por semana\n- Testar um carrossel de perguntas frequentes"),
+  rel(m1,{seguidores:4820,alcance:38200,visualizacoes:91500,interacoes:3120},{seguidores:4310,alcance:29800,visualizacoes:70400,interacoes:2380},[{legenda:"Tour rápido em 15 segundos",tipo:"Reels",curtidas:654,comentarios:51},{legenda:"Antes e depois do projeto",tipo:"Carrossel",curtidas:529,comentarios:44},{legenda:"Depoimento de cliente",tipo:"Post",curtidas:301,comentarios:19}],"## Resumo do mês\n- **+510 seguidores** (+11,8%), o melhor mês do ano\n- Alcance cresceu 28% com os Reels de tour\n## O que funcionou\n- Vídeos curtos com gancho nos 2 primeiros segundos\n- Antes e depois: campeão de compartilhamentos\n## Próximos passos\n- Série semanal de tours\n- Stories com enquete toda sexta"));
+ return L.length}
+function demoLimpar(){const a=POSTS.length,b=RELCLI.length;for(let i=POSTS.length-1;i>=0;i--)if(POSTS[i].demo&&POSTS[i].c==DEMO_C)POSTS.splice(i,1);for(let i=RELCLI.length-1;i>=0;i--)if(RELCLI[i].demo&&RELCLI[i].c==DEMO_C)RELCLI.splice(i,1);return (a-POSTS.length)+(b-RELCLI.length)}
+const _estPonteD=estPonte;
+estPonte=async function(q){if(q.op=="est_demo"){if(!souSocio())return{ok:false,txt:"Só os sócios"};if(q.acao=="limpar"){const n=demoLimpar();await salvarJa();return{ok:true,removidos:n}}if(POSTS.some(p=>p.demo&&p.c==DEMO_C))demoLimpar();const n=demoCriar();await salvarJa();return{ok:true,criados:n,link:linkCliente(DEMO_C)}}return _estPonteD.apply(this,arguments)};
 
 if(TOKG)galeriaCliente();else if(TOKC)iniciarCliente();else iniciar();
 
